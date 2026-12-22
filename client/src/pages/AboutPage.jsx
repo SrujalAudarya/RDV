@@ -57,12 +57,12 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
       </section>
 
       {/* Story & Philosophy Section */}
-      <section className="about-story-section">
+      <section className="about-story-section section-flow">
         <div className="container">
           <div className="about-story-grid">
             <div className="about-story-text">
-              <span className="section-eyebrow">The RDV Story</span>
-              <h2 className="section-title">Built On The Belief That Good Food Deserves Clean Packaging</h2>
+              <div className="section-flow-label reveal">The RDV Story</div>
+              <h2 className="section-title reveal delay-100">Built On The Belief That Good Food Deserves Clean Packaging</h2>
               <p className="story-paragraph">
                 For decades, Indian hospitality and street food culture relied heavily on single-use plastics, toxic thermocol thalis, and non-recyclable coated papers. These materials leach carcinogenic microplastics into hot curries, clog urban drainage, and remain in landfills for a millennium.
               </p>
@@ -70,7 +70,7 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
                 <strong>Renuka Designers Villa</strong> was established to provide restaurant owners, cloud kitchens, and banquet caterers with an uncompromising, superior alternative: <strong>100% Sugarcane Bagasse Tableware</strong> that is sturdier than plastic, withstands boiling gravies without leaking, is microwave safe up to 140°C, and decomposes naturally into organic soil humus within 90 to 180 days.
               </p>
 
-              <div className="story-highlights-box">
+              <div className="story-highlights-box reveal delay-300">
                 <div className="highlight-item">
                   <strong>500+</strong>
                   <span>Active Institutional Clients</span>
@@ -86,8 +86,8 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
               </div>
             </div>
 
-            <div className="about-story-media">
-              <div className="story-img-card">
+            <div className="about-story-media reveal-right">
+              <div className="story-img-card hover-lift hover-shine card-stack-wrapper">
                 <img src={restaurantHero} alt="RDV Sustainable Dining Tableware" className="story-img" />
                 <div className="story-badge-overlay">
                   <img src={rdvEmblem} alt="RDV Emblem" className="story-emblem-icon" />
@@ -103,19 +103,19 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
       </section>
 
       {/* Core Operational Pillars */}
-      <section className="about-pillars-section">
+      <section className="about-pillars-section section-flow">
         <div className="container">
           <div className="section-header text-center">
-            <span className="section-eyebrow">Why Hoteliers Rely On Us</span>
-            <h2 className="section-title">Our Institutional Commitments</h2>
-            <p className="section-subtitle">
+            <div className="section-flow-label reveal">Why Hoteliers Rely On Us</div>
+            <h2 className="section-title reveal delay-100">Our Institutional Commitments</h2>
+            <p className="section-subtitle reveal delay-200">
               We understand that running a restaurant or banquet hall requires dependable supply, reliable quality, and honest wholesale pricing.
             </p>
           </div>
 
           <div className="about-pillars-grid">
             {pillars.map((pillar, idx) => (
-              <div key={idx} className="about-pillar-card">
+              <div key={idx} className={`about-pillar-card hover-lift hover-shine reveal-scale delay-${(idx + 1) * 100}`}>
                 <div className="pillar-icon-box">{pillar.icon}</div>
                 <h3 className="pillar-title">{pillar.title}</h3>
                 <p className="pillar-desc">{pillar.desc}</p>
@@ -126,16 +126,16 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
       </section>
 
       {/* Milestones Timeline */}
-      <section className="about-timeline-section">
+      <section className="about-timeline-section section-flow">
         <div className="container">
           <div className="section-header text-center">
-            <span className="section-eyebrow">Evolution</span>
-            <h2 className="section-title">Milestones on Our Green Journey</h2>
+            <div className="section-flow-label reveal">Evolution</div>
+            <h2 className="section-title reveal delay-100">Milestones on Our Green Journey</h2>
           </div>
 
           <div className="timeline-grid">
             {milestones.map((m, idx) => (
-              <div key={idx} className="timeline-card">
+              <div key={idx} className={`timeline-card hover-lift reveal delay-${(idx + 1) * 100}`}>
                 <span className="timeline-year-tag">{m.year}</span>
                 <h3 className="timeline-title">{m.title}</h3>
                 <p className="timeline-desc">{m.desc}</p>
@@ -177,7 +177,7 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
                 {onOpenSampleKit && (
                   <button 
                     type="button" 
-                    className="btn-pill btn-pill-coral"
+                    className="btn-pill btn-pill-coral btn-motion btn-magnetic hover-glow-border"
                     onClick={onOpenSampleKit}
                   >
                     Request Physical Sample Box

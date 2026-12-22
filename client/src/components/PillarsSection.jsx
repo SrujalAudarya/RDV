@@ -1,6 +1,8 @@
 import React from 'react';
 import stackImg from '../assets/rdv-tableware-stack.jpg';
 
+const staggerClasses = ['delay-100', 'delay-200', 'delay-300', 'delay-400'];
+
 export default function PillarsSection() {
   const advantages = [
     {
@@ -42,32 +44,37 @@ export default function PillarsSection() {
   ];
 
   return (
-    <section className="why-rdv-section" id="why-rdv">
+    <section className="why-rdv-section section-flow" id="why-rdv">
       <div className="container">
         <div className="why-rdv-grid">
-          {/* Left Generated Visual Showcase */}
-          <div className="why-rdv-image-wrapper">
-            <img 
-              src={stackImg} 
-              alt="Renuka Designers Villa Eco Tableware Stack" 
-              className="why-rdv-image"
-            />
+          {/* Left: Image with card-stack and reveal */}
+          <div className="why-rdv-image-wrapper reveal-left">
+            <div className="card-stack-wrapper hover-lift">
+              <div className="stacked-card-shadow-2" />
+              <div className="stacked-card-shadow-1" />
+              <img
+                src={stackImg}
+                alt="Renuka Designers Villa Eco Tableware Stack"
+                className="why-rdv-image hover-shine"
+                style={{ borderRadius: 'var(--radius-lg)', display: 'block' }}
+              />
+            </div>
           </div>
 
-          {/* Right Content */}
+          {/* Right: Content with stagger */}
           <div className="why-rdv-content">
-            <span className="section-eyebrow">The RDV Advantage</span>
-            <h2 className="section-title">
+            <div className="section-flow-label reveal delay-100">The RDV Advantage</div>
+            <h2 className="section-title reveal delay-200">
               Why Central India Chooses Renuka Designers Villa
             </h2>
-            <p className="section-subtitle">
+            <p className="section-subtitle reveal delay-300">
               We empower food businesses to transition away from single-use plastics without sacrificing strength, customer presentation, or commercial margins.
             </p>
 
             <div className="advantages-list">
               {advantages.map((adv, index) => (
-                <div key={index} className="advantage-item">
-                  <div className="adv-icon-circle">
+                <div key={index} className={`advantage-item hover-lift reveal ${staggerClasses[index]}`}>
+                  <div className="adv-icon-circle hover-icon-pulse">
                     {adv.icon}
                   </div>
                   <div>
@@ -78,11 +85,11 @@ export default function PillarsSection() {
               ))}
             </div>
 
-            <div style={{ marginTop: '32px', display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-              <a href="#inquiry" className="btn btn-primary">
+            <div className="reveal delay-500" style={{ marginTop: '32px', display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+              <a href="#inquiry" className="btn btn-primary btn-motion btn-magnetic hover-glow-border">
                 Get a Custom Wholesale Quotation
               </a>
-              <a href="#showroom" className="btn btn-secondary">
+              <a href="#showroom" className="btn btn-secondary btn-motion btn-magnetic">
                 View Showroom Inventory
               </a>
             </div>

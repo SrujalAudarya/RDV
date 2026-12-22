@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import MotionLayer from './components/MotionLayer';
 import Navbar from './components/Navbar';
 import WebsitePreloader from './components/WebsitePreloader';
 import Hero from './components/Hero';
@@ -96,6 +97,8 @@ export default function App() {
 
   return (
     <div className="rdv-app-wrapper">
+      {/* Global Motion System: scroll progress, cursor, reveals */}
+      <MotionLayer />
       {/* First-time Website Loading Animation */}
       <WebsitePreloader 
         key={preloaderTrigger}
@@ -113,7 +116,7 @@ export default function App() {
       <main className="main-content-area">
         {/* Page View 1: Home Landing Page */}
         {currentPage === 'home' && (
-          <div className="home-view-wrapper fade-in-page">
+          <div className="home-view-wrapper page-motion-enter">
             <Hero onOpenSampleKit={() => setIsSampleKitOpen(true)} />
             <CertificationsTicker />
             <SmartDesignSlider 
@@ -154,7 +157,7 @@ export default function App() {
 
         {/* Page View 2: Dedicated Products Page */}
         {currentPage === 'products' && (
-          <div className="page-view-wrapper fade-in-page">
+          <div className="page-view-wrapper page-motion-enter">
             <ProductsPage 
               initialCategory={activeCategory}
               onSelectProductForQuote={handleSelectProductForQuote}
