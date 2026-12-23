@@ -1,57 +1,104 @@
 -- ===================================================================
 -- RDV - Renuka Designers Villa
--- Supabase / PostgreSQL Database Schema
+-- Hardened Supabase / PostgreSQL SaaS Schema
 -- ===================================================================
 
--- 1. Table for Wholesale Inquiries & RFQs
+-- 1. Wholesale Inquiries & RFQs
 CREATE TABLE IF NOT EXISTS wholesale_inquiries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  full_name TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  business_name TEXT NOT NULL,
-  city TEXT DEFAULT 'Nagpur',
-  product_category TEXT NOT NULL,
-  order_volume TEXT,
-  notes TEXT,
-  status TEXT DEFAULT 'new', -- new, contacted, quoted, fulfilled
-  created_at TIMESTAMPTZ DEFAULT NOW()
+  owner_email TEXT,
+  full_name TEXT NOT NULL CHECK (char_length(full_name) BETWEEN 2 AND 100),
+  phone TEXT NOT NULL CHECK (char_length(phone) BETWEEN 7 AND 20),
+  business_name TEXT NOT NULL CHECK (char_length(business_name) BETWEEN 2 AND 120),
+  city TEXT DEFAULT 'Nagpur' CHECK (char_length(city) <= 80),
+  product_category TEXT NOT NULL CHECK (char_length(product_category) <= 120),
+  order_volume TEXT CHECK (char_length(order_volume) <= 80),
+  notes TEXT DEFAULT '' CHECK (char_length(notes) <= 1200),
+  status TEXT NOT NULL DEFAULT 'new'
+    CHECK (status IN ('new', 'contacted', 'quoted', 'fulfilled', 'archived')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ
 );
 
--- Enable Row Level Security (RLS)
+CREATE INDEX IF NOT EXISTS idx_inquiries_status ON wholesale_inquiries(status);
+CREATE INDEX IF NOT EXISTS idx_inquiries_created ON wholesale_inquiries(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_inquiries_owner ON wholesale_inquiries(owner_email);
+
 ALTER TABLE wholesale_inquiries ENABLE ROW LEVEL SECURITY;
 
--- Allow public insert (for website form submissions)
-CREATE POLICY "Allow public insert on inquiries" 
-ON wholesale_inquiries FOR INSERT 
-TO anon 
-WITH CHECK (true);
+-- Public website form submissions may INSERT only with status forced to 'new'
+CREATE POLICY "Public insert new inquiries only"
+ON wholesale_inquiries FOR INSERT
+TO anon
+WITH CHECK (status = 'new');
 
--- Allow authenticated read (for admin / dashboard)
-CREATE POLICY "Allow authenticated read on inquiries" 
-ON wholesale_inquiries FOR SELECT 
-TO authenticated 
-USING (true);
+-- Only authenticated admin / service role should read or modify
+CREATE POLICY "Authenticated read own or admin inquiries"
+ON wholesale_inquiries FOR SELECT
+TO authenticated
+USING (
+  owner_email = auth.jwt() ->> 'email'
+  OR (auth.jwt() ->> 'role') = 'admin'
+);
+
+CREATE POLICY "Admin update inquiries"
+ON wholesale_inquiries FOR UPDATE
+TO authenticated
+USING ((auth.jwt() ->> 'role') = 'admin')
+WITH CHECK ((auth.jwt() ->> 'role') = 'admin');
 
 
--- 2. Table for Sample Kit Requests
+-- 2. Sample Kit Requests
 CREATE TABLE IF NOT EXISTS sample_requests (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  contact_name TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  establishment_type TEXT,
-  delivery_address TEXT,
-  status TEXT DEFAULT 'pending',
-  created_at TIMESTAMPTZ DEFAULT NOW()
+  owner_email TEXT,
+  contact_name TEXT NOT NULL CHECK (char_length(contact_name) BETWEEN 2 AND 100),
+  phone TEXT NOT NULL CHECK (char_length(phone) BETWEEN 7 AND 20),
+  business_name TEXT DEFAULT '' CHECK (char_length(business_name) <= 120),
+  establishment_type TEXT CHECK (char_length(establishment_type) <= 80),
+  city TEXT DEFAULT 'Nagpur' CHECK (char_length(city) <= 80),
+  delivery_address TEXT DEFAULT '' CHECK (char_length(delivery_address) <= 300),
+  items JSONB NOT NULL DEFAULT '[]'::jsonb,
+  status TEXT NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'packed', 'dispatched', 'delivered')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ
 );
+
+CREATE INDEX IF NOT EXISTS idx_samples_status ON sample_requests(status);
+CREATE INDEX IF NOT EXISTS idx_samples_created ON sample_requests(created_at DESC);
 
 ALTER TABLE sample_requests ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Allow public insert on sample_requests" 
-ON sample_requests FOR INSERT 
-TO anon 
-WITH CHECK (true);
+CREATE POLICY "Public insert pending sample requests only"
+ON sample_requests FOR INSERT
+TO anon
+WITH CHECK (status = 'pending');
 
-CREATE POLICY "Allow authenticated read on sample_requests" 
-ON sample_requests FOR SELECT 
-TO authenticated 
-USING (true);
+CREATE POLICY "Authenticated read own or admin samples"
+ON sample_requests FOR SELECT
+TO authenticated
+USING (
+  owner_email = auth.jwt() ->> 'email'
+  OR (auth.jwt() ->> 'role') = 'admin'
+);
+
+
+-- 3. Security & Activity Audit Logs (Service-role write / Admin read only)
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  actor_email TEXT NOT NULL,
+  actor_role TEXT NOT NULL,
+  action TEXT NOT NULL,
+  resource TEXT,
+  ip TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at DESC);
+ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Admin read audit logs"
+ON audit_logs FOR SELECT
+TO authenticated
+USING ((auth.jwt() ->> 'role') = 'admin');

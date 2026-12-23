@@ -1,41 +1,77 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import cookieParser from 'cookie-parser';
 import apiRoutes from './routes/api.js';
-
-dotenv.config();
+import {
+  corsOptions,
+  securityHeaders,
+  globalLimiter,
+  verifySameOriginHeader,
+  safeErrorHandler,
+} from './middleware/security.js';
+import { seedEnvAdmin } from './services/authService.js';
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = Number(process.env.PORT) || 5001;
 
-// Middleware
-app.use(cors({ origin: '*' }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// Hardening: hide Express fingerprint & trust first proxy in production
+app.disable('x-powered-by');
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 
-// Request logger
+// Security headers (CSP, HSTS in prod, X-Frame-Options: DENY, X-Content-Type-Options)
+app.use(securityHeaders);
+
+// Strict CORS allowlist (no wildcard '*')
+app.use(cors(corsOptions));
+
+// Cookies & bounded body parsers (DoS protection; banner upload uses its own 3mb admin-only parser)
+const defaultJsonParser = express.json({ limit: '100kb' });
+app.use(cookieParser());
 app.use((req, res, next) => {
-  console.log(`[${new Date().toLocaleTimeString()}] ${req.method} ${req.originalUrl}`);
+  if (req.path === '/api/admin/upload-banner') return next();
+  return defaultJsonParser(req, res, next);
+});
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+
+// Global rate limit & origin check for state-changing requests
+app.use('/api', globalLimiter);
+app.use('/api', verifySameOriginHeader);
+
+// Compact safe request logger
+app.use((req, _res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
   next();
 });
+
+// Initialize optional env-configured admin account (never hardcoded)
+seedEnvAdmin();
 
 // API Routes
 app.use('/api', apiRoutes);
 
-// Root route
-app.get('/', (req, res) => {
+// Root info endpoint (minimal public surface)
+app.get('/', (_req, res) => {
   res.json({
-    message: 'Welcome to RDV - Renuka Designers Villa Backend API',
-    endpoints: {
-      products: '/api/products',
-      inquiries: '/api/inquiries (POST)',
-      samples: '/api/samples (POST)',
-      health: '/api/health'
-    }
+    service: 'RDV - Renuka Designers Villa API',
+    status: 'operational',
+    docs: '/api/health',
   });
 });
 
-// Start listening
+// Safe 404 handler
+app.use((_req, res) => {
+  res.status(404).json({ success: false, message: 'Endpoint not found.' });
+});
+
+// Global safe error handler
+app.use(safeErrorHandler);
+
 app.listen(PORT, () => {
-  console.log(`🚀 RDV Backend Server is running on http://localhost:${PORT}`);
+  console.log(`🚀 RDV Secured SaaS API running on http://localhost:${PORT}`);
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+    console.log('ℹ️  Admin CMS tip: set ADMIN_EMAIL & ADMIN_PASSWORD in server/.env to enable /#/admin sign-in.');
+  }
 });
