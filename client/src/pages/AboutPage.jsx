@@ -1,202 +1,223 @@
-import React from 'react';
-import rdvEmblem from '../assets/rdv-emblem-clean.png';
+import React, { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { ScrollReveal, MOTION_EASE } from '../components/motion/MotionPrimitives';
+import Product3DFocusModal from '../components/Product3DFocusModal';
+import { useSiteContent } from '../context/SiteContentContext';
+import { clientSuiteToFocusProduct } from '../data/clientSuites';
 import restaurantHero from '../assets/rdv-restaurant-hero.jpg';
+import stackImg from '../assets/rdv-tableware-stack.jpg';
+import smartPlateImg from '../assets/rdv-smart-compartment-plate.jpg';
+import banquetImg from '../assets/visuals/sector-banquet.jpg';
+import hotelImg from '../assets/visuals/sector-hotel.jpg';
+import bakeryImg from '../assets/visuals/sector-bakery.jpg';
+import hospitalImg from '../assets/visuals/sector-hospital.jpg';
+import lifecycleImg from '../assets/visuals/bagasse-lifecycle.jpg';
 
-export default function AboutPage({ onOpenSampleKit, onNavigateInquiry }) {
-  const pillars = [
-    {
-      icon: '🌿',
-      title: '100% Bio-Circular Commitment',
-      desc: 'We strictly refuse petroleum plastics and toxic styrofoam. Every tableware unit we produce upcycles natural sugarcane agricultural residue and safely returns to the soil.'
-    },
-    {
-      icon: '🏭',
-      title: 'Central India Mega Distribution Hub',
-      desc: 'Based out of Nagpur—the logistical heart of India—we maintain deep ready inventory to fulfill same-day and next-day dispatches for hotels, QSRs, and caterers across Maharashtra, MP, and Chhattisgarh.'
-    },
-    {
-      icon: '🛡️',
-      title: 'Regulatory & CPCB Compliance',
-      desc: 'We insulate our commercial clients from single-use plastic penalty enforcement with certified biodegradable documentation, CIPET migration test certificates, and full GST input invoicing.'
-    },
-    {
-      icon: '🤝',
-      title: 'Factory-Direct Wholesaling',
-      desc: 'By eliminating predatory middlemen markups, we offer competitive bulk peti rates that allow restaurant owners to switch to sustainable packaging without inflating operating costs.'
+export default function AboutPage({ onOpenSampleKit, onNavigateInquiry, onSelectProductForQuote }) {
+  const { oemSuites } = useSiteContent();
+  const [focusedSuite, setFocusedSuite] = useState(null);
+  const focusSuites = useMemo(() => oemSuites.map(clientSuiteToFocusProduct), [oemSuites]);
+  const heroStats = [
+    { val: '500+', label: 'Active Partners' },
+    { val: '119', label: 'Live Store SKUs' },
+    { val: '10M+', label: 'Plastics Replaced' },
+    { val: '24–48h', label: 'Nagpur Dispatch' },
+  ];
+
+  const mosaic = [
+    { img: stackImg, label: 'Sugarcane Stacks' },
+    { img: banquetImg, label: 'Banquet Scale' },
+    { img: hotelImg, label: 'Hotel Amenities' },
+    { img: bakeryImg, label: 'Custom Packaging' },
+  ];
+
+  const journey = [
+    { step: '01', title: 'Eco Vision', desc: 'Started to replace thermocol & plastic in Indian dining.', img: lifecycleImg },
+    { step: '02', title: 'Nagpur Hub', desc: 'Experience showroom in Dev Nagar, Khamla.', img: restaurantHero },
+    { step: '03', title: '7 Divisions', desc: 'Bagasse, paper, kulhads, boxes, glass & hygiene.', img: smartPlateImg },
+    { step: '04', title: '500+ Partners', desc: 'Powering hotels, hospitals & cloud kitchens.', img: hospitalImg },
+  ];
+
+  const handleSuiteQuote = (label) => {
+    if (onSelectProductForQuote) {
+      onSelectProductForQuote(label);
+    } else if (onNavigateInquiry) {
+      onNavigateInquiry();
     }
-  ];
-
-  const milestones = [
-    { year: 'Vision', title: 'The Green Transition', desc: 'Identified the urgent crisis of single-use plastic pollution in Indian catering and committed to establishing a premier bagasse supply chain in Central India.' },
-    { year: 'Infrastructure', title: 'Nagpur Experience Center', desc: 'Inaugurated our central showroom in Dev Nagar, Khamla, displaying over 200+ specialized commercial tableware and guest amenity samples.' },
-    { year: 'Scale', title: '20+ Product Series', desc: 'Expanded into 7 specialized institutional divisions: sugarcane bagasse thalis, leak-proof delivery containers, clay kulhads, and hotel amenities.' },
-    { year: 'Today', title: 'Trusted Partner to 500+ Hoteliers', desc: 'Proudly supplying top banquet halls, cloud kitchens, hospital canteens, and luxury resort properties across the nation.' }
-  ];
+  };
 
   return (
-    <div className="page-container about-page-view">
-      {/* Page Hero Banner */}
-      <section className="page-hero-banner about-hero-banner">
-        <div className="page-hero-bg-blur" aria-hidden="true" />
-        <div className="page-hero-overlay" aria-hidden="true" />
-        <div className="container">
-          <div className="page-hero-content">
-            <span className="page-eyebrow">Our Mission & Heritage</span>
-            <h1 className="page-hero-title">Redefining Sustainable Food Service Across Central India</h1>
-            <p className="page-hero-subtitle">
-              Renuka Designers Villa (Smita Disposable & Plastics) is Central India's premier B2B manufacturer and distributor of 100% backyard-compostable tableware, commercial packaging, and luxury guest amenities.
-            </p>
+    <div className="page-container">
+      {/* Full-Bleed Pictorial Hero */}
+      <section className="vp-hero">
+        <img src={restaurantHero} alt="Renuka Designers Villa eco tableware" className="vp-hero-img" />
+        <div className="vp-hero-scrim" aria-hidden="true" />
+        <div className="container vp-hero-inner">
+          <span className="vp-eyebrow">Renuka Designers Villa &bull; Nagpur</span>
+          <h1 className="vp-hero-title">Central India&apos;s Eco-Tableware Hub</h1>
 
-            <div className="about-hero-credentials">
-              <span>🏛️ GSTIN: 27AVPPT8792E1ZN</span>
-              <span>📍 Dev Nagar, Khamla, Nagpur</span>
-              <span>⭐ Certified CPCB Plastic-Ban Compliant</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Story & Philosophy Section */}
-      <section className="about-story-section section-flow">
-        <div className="container">
-          <div className="about-story-grid">
-            <div className="about-story-text">
-              <div className="section-flow-label reveal">The RDV Story</div>
-              <h2 className="section-title reveal delay-100">Built On The Belief That Good Food Deserves Clean Packaging</h2>
-              <p className="story-paragraph">
-                For decades, Indian hospitality and street food culture relied heavily on single-use plastics, toxic thermocol thalis, and non-recyclable coated papers. These materials leach carcinogenic microplastics into hot curries, clog urban drainage, and remain in landfills for a millennium.
-              </p>
-              <p className="story-paragraph">
-                <strong>Renuka Designers Villa</strong> was established to provide restaurant owners, cloud kitchens, and banquet caterers with an uncompromising, superior alternative: <strong>100% Sugarcane Bagasse Tableware</strong> that is sturdier than plastic, withstands boiling gravies without leaking, is microwave safe up to 140°C, and decomposes naturally into organic soil humus within 90 to 180 days.
-              </p>
-
-              <div className="story-highlights-box reveal delay-300">
-                <div className="highlight-item">
-                  <strong>500+</strong>
-                  <span>Active Institutional Clients</span>
-                </div>
-                <div className="highlight-item">
-                  <strong>10M+</strong>
-                  <span>Plastic Pieces Diverted From Landfills</span>
-                </div>
-                <div className="highlight-item">
-                  <strong>100%</strong>
-                  <span>Backyard Compostable Range</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="about-story-media reveal-right">
-              <div className="story-img-card hover-lift hover-shine card-stack-wrapper">
-                <img src={restaurantHero} alt="RDV Sustainable Dining Tableware" className="story-img" />
-                <div className="story-badge-overlay">
-                  <img src={rdvEmblem} alt="RDV Emblem" className="story-emblem-icon" />
-                  <div>
-                    <h4>Renuka Designers Villa</h4>
-                    <p>Smita Disposable & Plastics</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Operational Pillars */}
-      <section className="about-pillars-section section-flow">
-        <div className="container">
-          <div className="section-header text-center">
-            <div className="section-flow-label reveal">Why Hoteliers Rely On Us</div>
-            <h2 className="section-title reveal delay-100">Our Institutional Commitments</h2>
-            <p className="section-subtitle reveal delay-200">
-              We understand that running a restaurant or banquet hall requires dependable supply, reliable quality, and honest wholesale pricing.
-            </p>
-          </div>
-
-          <div className="about-pillars-grid">
-            {pillars.map((pillar, idx) => (
-              <div key={idx} className={`about-pillar-card hover-lift hover-shine reveal-scale delay-${(idx + 1) * 100}`}>
-                <div className="pillar-icon-box">{pillar.icon}</div>
-                <h3 className="pillar-title">{pillar.title}</h3>
-                <p className="pillar-desc">{pillar.desc}</p>
+          <div className="vp-kpi-strip">
+            {heroStats.map((s) => (
+              <div key={s.label} className="vp-kpi-box">
+                <strong>{s.val}</strong>
+                <span>{s.label}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Milestones Timeline */}
-      <section className="about-timeline-section section-flow">
+      {/* Photo Mosaic + Visual Facts Split */}
+      <section className="vp-section">
         <div className="container">
-          <div className="section-header text-center">
-            <div className="section-flow-label reveal">Evolution</div>
-            <h2 className="section-title reveal delay-100">Milestones on Our Green Journey</h2>
-          </div>
-
-          <div className="timeline-grid">
-            {milestones.map((m, idx) => (
-              <div key={idx} className={`timeline-card hover-lift reveal delay-${(idx + 1) * 100}`}>
-                <span className="timeline-year-tag">{m.year}</span>
-                <h3 className="timeline-title">{m.title}</h3>
-                <p className="timeline-desc">{m.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Nagpur Showroom & Experience Center */}
-      <section className="about-showroom-cta-section">
-        <div className="container">
-          <div className="showroom-cta-card">
-            <div className="showroom-cta-content">
-              <span className="section-eyebrow">Visit Us in Nagpur</span>
-              <h2 className="showroom-cta-title">Experience 200+ Samples in Person</h2>
-              <p className="showroom-cta-desc">
-                Visit our central display showroom at Dev Nagar, Khamla, Nagpur. Inspect compartment rigidity, test hot oil resistance, and take home sample packs customized for your catering menu.
-              </p>
-
-              <div className="showroom-contact-chips">
-                <a href="tel:8378965139" className="showroom-chip">
-                  📞 +91 8378965139
-                </a>
-                <a href="tel:9860544366" className="showroom-chip">
-                  📞 +91 9860544366
-                </a>
-                <a 
-                  href="https://maps.google.com/?q=Dev+Nagar+Khamla+Nagpur" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="showroom-chip"
+          <div className="vp-mosaic-split">
+            <div className="vp-photo-mosaic">
+              {mosaic.map((m, idx) => (
+                <motion.div
+                  key={m.label}
+                  className="vp-mosaic-card"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: MOTION_EASE }}
                 >
-                  📍 Open in Google Maps
-                </a>
-              </div>
+                  <img src={m.img} alt={m.label} loading="lazy" />
+                  <span className="vp-mosaic-chip">{m.label}</span>
+                </motion.div>
+              ))}
+            </div>
 
-              <div className="showroom-action-buttons">
-                {onOpenSampleKit && (
-                  <button 
-                    type="button" 
-                    className="btn-pill btn-pill-coral btn-motion btn-magnetic hover-glow-border"
-                    onClick={onOpenSampleKit}
-                  >
-                    Request Physical Sample Box
-                  </button>
-                )}
-                {onNavigateInquiry && (
-                  <button 
-                    type="button" 
-                    className="btn-pill btn-pill-outline-white"
-                    onClick={onNavigateInquiry}
-                  >
-                    Book Showroom Appointment
-                  </button>
-                )}
+            <div>
+              <div className="section-flow-label">Who We Are</div>
+              <h2 className="section-title" style={{ marginBottom: 10 }}>
+                Built for Speed, Hygiene &amp; Zero Plastic
+              </h2>
+              <p style={{ color: '#5C554F', fontSize: '0.94rem', lineHeight: 1.55 }}>
+                Factory-direct wholesale supply from <strong>Smita Disposable &amp; Plastics (RDV)</strong> with ready Central India inventory and CPCB-compliant documentation.
+              </p>
+
+              <div className="vp-stat-stack">
+                <div className="vp-stat-tile">
+                  <strong>0%</strong>
+                  <span>Toxic Plastic / Styrofoam</span>
+                </div>
+                <div className="vp-stat-tile">
+                  <strong>7</strong>
+                  <span>Product Divisions Ready</span>
+                </div>
+                <div className="vp-stat-tile">
+                  <strong>500</strong>
+                  <span>Minimum Custom OEM MOQ</span>
+                </div>
+                <div className="vp-stat-tile">
+                  <strong>100%</strong>
+                  <span>GST Input Billing</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Pictorial Brand Journey Timeline */}
+      <section className="vp-section is-white">
+        <div className="container">
+          <ScrollReveal variant="up" className="section-header text-center">
+            <div className="section-flow-label">Our Journey</div>
+            <h2 className="section-title">From Idea to 500+ Kitchens</h2>
+          </ScrollReveal>
+
+          <div className="vp-timeline-grid">
+            {journey.map((item, idx) => (
+              <motion.article
+                key={item.step}
+                className="vp-timeline-card hover-lift"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: MOTION_EASE }}
+              >
+                <div className="vp-timeline-media">
+                  <img src={item.img} alt={item.title} loading="lazy" />
+                  <span className="vp-step-badge">{item.step}</span>
+                </div>
+                <div className="vp-timeline-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real Client Packaging Strip */}
+      <section className="vp-section">
+        <div className="container">
+          <ScrollReveal variant="up" className="section-header text-center">
+            <div className="section-flow-label">Real Client Work</div>
+            <h2 className="section-title">Brands We Package Every Day</h2>
+          </ScrollReveal>
+
+          <div className="vp-client-strip">
+            {oemSuites.map((suite, idx) => (
+              <button
+                key={suite.id}
+                type="button"
+                className="vp-client-tile"
+                onClick={() => setFocusedSuite(focusSuites[idx])}
+                aria-label={`Open ${suite.name} in 3D Focus Mode`}
+              >
+                <div className="vp-client-media">
+                  <img src={suite.image} alt={suite.name} loading="lazy" />
+                  <span className="vp-client-focus-pill" aria-hidden="true">🔍 Focus</span>
+                </div>
+                <span className="vp-client-name">{suite.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Showroom & Contact Action Strip */}
+      <section className="vp-section is-white" style={{ paddingTop: 42, paddingBottom: 70 }}>
+        <div className="container">
+          <div className="vp-loc-bar">
+            <div>
+              <h3>Visit Our Nagpur Showroom &amp; Warehouse</h3>
+              <p>
+                📍 23/A Dev Nagar, Opp. Sanjay Traders, Khamla, Nagpur – 440015 &bull; GSTIN: <strong>27AVPPT8792E1ZN</strong>
+              </p>
+            </div>
+            <div className="trust-action-btns">
+              {onOpenSampleKit && (
+                <button type="button" className="trust-btn-coral" onClick={onOpenSampleKit}>
+                  Request Sample Kit
+                </button>
+              )}
+              {onNavigateInquiry ? (
+                <button type="button" className="trust-btn-outline" onClick={onNavigateInquiry}>
+                  Get Wholesale Quote →
+                </button>
+              ) : (
+                <a href="tel:8378965139" className="trust-btn-outline">
+                  Call +91 8378965139
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+      <Product3DFocusModal
+        product={focusedSuite}
+        siblings={focusSuites}
+        sizesLabel="Client Packaging Suites"
+        primaryLabel="WhatsApp Setup ↗"
+        secondaryLabel="Request Quote"
+        onSelectProduct={setFocusedSuite}
+        onClose={() => setFocusedSuite(null)}
+        onRequestQuote={handleSuiteQuote}
+      />
     </div>
   );
 }

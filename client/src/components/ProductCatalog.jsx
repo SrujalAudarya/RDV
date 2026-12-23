@@ -1,17 +1,21 @@
-import React, { useState, useMemo, useRef } from 'react';
-import { CATEGORIES, MASTER_PRODUCTS } from '../data/masterCatalog.js';
+import React, { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { CATEGORIES } from '../data/masterCatalog.js';
+import { ScrollReveal, ScrollScaleBanner, MOTION_EASE } from './motion/MotionPrimitives';
+import { useSiteContent } from '../context/SiteContentContext';
+import { get3DRenderUrl } from '../data/renders3D.js';
+import Product3DFocusModal from './Product3DFocusModal';
 
-export default function ProductCatalog({ 
-  onSelectProductForQuote, 
-  externalCategory = 'all', 
+export default function ProductCatalog({
+  onSelectProductForQuote,
+  externalCategory = 'all',
   onCategoryChange,
-  onViewAllProducts 
+  onViewAllProducts,
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const tabsScrollRef = useRef(null);
-  const isDraggingRef = useRef(false);
-  const startXRef = useRef(0);
-  const scrollLeftRef = useRef(0);
+  const { products: allProducts, homeProducts, siteConfig } = useSiteContent();
+  const catalogSection = siteConfig.catalogSection;
+  const [homeVariantMap, setHomeVariantMap] = useState({});
+  const [focus3DProduct, setFocus3DProduct] = useState(null);
 
   const activeCategory = externalCategory || 'all';
 
@@ -21,286 +25,199 @@ export default function ProductCatalog({
     }
   };
 
-  const scrollTabs = (direction) => {
-    if (tabsScrollRef.current) {
-      const step = 280;
-      tabsScrollRef.current.scrollBy({
-        left: direction === 'left' ? -step : step,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  const handleWheel = (e) => {
-    if (!tabsScrollRef.current || e.deltaY === 0) return;
-    tabsScrollRef.current.scrollLeft += e.deltaY;
-  };
-
-  const handleMouseDown = (e) => {
-    if (!tabsScrollRef.current) return;
-    isDraggingRef.current = true;
-    startXRef.current = e.pageX - tabsScrollRef.current.offsetLeft;
-    scrollLeftRef.current = tabsScrollRef.current.scrollLeft;
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isDraggingRef.current || !tabsScrollRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - tabsScrollRef.current.offsetLeft;
-    const walk = (x - startXRef.current) * 1.4;
-    tabsScrollRef.current.scrollLeft = scrollLeftRef.current - walk;
-  };
-
-  const handleMouseUp = () => {
-    isDraggingRef.current = false;
-  };
-
-  // Curated 6 flagship items for minimal, high-impact Home page presentation
-  const SIGNATURE_FLAGSHIP_IDS = ['bg-1', 'bg-2', 'fc-1', 'pp-1', 'tc-1', 'am-1'];
-
+  // Show curated Home products (controlled via Admin "On Home" toggle) when viewing "all";
+  // when filtering a specific category pill, show up to 6 matching items so the grid stays crisp & visual.
   const displayedProducts = useMemo(() => {
-    if (activeCategory === 'all' && !searchQuery.trim()) {
-      // Show curated minimal 6 flagship items on default view
-      return MASTER_PRODUCTS.filter(p => SIGNATURE_FLAGSHIP_IDS.includes(p.id));
+    if (activeCategory === 'all') {
+      return homeProducts;
     }
+    const matching = homeProducts.filter((p) => p.category === activeCategory);
+    if (matching.length > 0) return matching;
+    // Fallback to unique families in allProducts if that category has none pinned to Home yet
+    const seen = new Set();
+    return allProducts
+      .filter((p) => {
+        if (p.category !== activeCategory) return false;
+        const key = p.familyId || p.id;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, 6);
+  }, [homeProducts, allProducts, activeCategory]);
 
-    // If searching or category selected, show max 6 matching items to keep homepage minimal
-    return MASTER_PRODUCTS.filter(product => {
-      const matchesCategory = activeCategory === 'all' || product.category === activeCategory;
-      const matchesSearch = !searchQuery.trim() ||
-        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.spec.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.features.some(f => f.toLowerCase().includes(searchQuery.toLowerCase()));
-
-      return matchesCategory && matchesSearch;
-    }).slice(0, 6);
-  }, [activeCategory, searchQuery]);
+  // 3 live thumbnails for the bottom visual photo-fan CTA banner
+  const fanThumbs = useMemo(() => {
+    const pool = homeProducts.length >= 3 ? homeProducts : allProducts;
+    return pool.slice(0, 3);
+  }, [homeProducts, allProducts]);
 
   return (
-    <section className="catalog-section" id="products">
+    <section className="home-showcase-section section-flow" id="products">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Institutional Product Showcase</span>
-          <h2 className="section-title">Signature Commercial Eco Tableware</h2>
-          <p className="section-subtitle">
-            A curated selection of our flagship 100% sugarcane bagasse compartment plates, leak-proof food delivery containers, traditional clay kulhads, and hotel guest amenities.
-          </p>
+        {/* Clean Minimal Heading (No text wall!) */}
+        <ScrollReveal variant="up" className="home-showcase-head">
+          <div className="section-flow-label">{catalogSection.eyebrow}</div>
+          <h2 className="section-title">{catalogSection.title}</h2>
+        </ScrollReveal>
+
+        {/* Sleek Single-Row Category Pills */}
+        <div className="home-cat-pills" role="tablist" aria-label="Product divisions">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat.id}
+              className={`home-cat-pill ${activeCategory === cat.id ? 'is-active' : ''}`}
+              onClick={() => handleCategoryClick(cat.id)}
+            >
+              {cat.label}
+            </button>
+          ))}
         </div>
 
-        {/* Filter & Search Bar with full-width scrollable tabs and smooth navigation */}
-        <div className="catalog-filter-bar">
-          <div className="category-scroll-outer">
-            <button 
-              type="button" 
-              className="tabs-scroll-arrow arrow-left" 
-              onClick={() => scrollTabs('left')}
-              title="Scroll categories left"
-              aria-label="Scroll categories left"
-            >
-              ‹
-            </button>
-
-            <div 
-              ref={tabsScrollRef}
-              className="category-tabs-scroll" 
-              role="tablist" 
-              aria-label="Product categories"
-              onWheel={handleWheel}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-            >
-              {CATEGORIES.slice(0, 6).map(cat => (
-                <button
-                  key={cat.id}
-                  role="tab"
-                  aria-selected={activeCategory === cat.id}
-                  className={`category-tab-btn ${activeCategory === cat.id ? 'active' : ''}`}
-                  onClick={() => handleCategoryClick(cat.id)}
-                >
-                  {cat.label}
-                </button>
-              ))}
-              {onViewAllProducts && (
-                <button
-                  type="button"
-                  className="category-tab-btn tab-btn-more"
-                  onClick={onViewAllProducts}
-                  title="View all 7 product divisions in Master Catalog"
-                >
-                  + More Categories...
-                </button>
-              )}
-            </div>
-
-            <button 
-              type="button" 
-              className="tabs-scroll-arrow arrow-right" 
-              onClick={() => scrollTabs('right')}
-              title="Scroll categories right"
-              aria-label="Scroll categories right"
-            >
-              ›
-            </button>
-          </div>
-
-          <div className="catalog-search-row">
-            <div className="search-box-wrapper">
-              <svg className="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-              <input
-                type="text"
-                className="search-input"
-                placeholder="Quick search featured items..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search featured products"
-              />
-              {searchQuery && (
-                <button 
-                  type="button" 
-                  className="search-clear-btn" 
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                >
-                  &times;
-                </button>
-              )}
-            </div>
-            {onViewAllProducts && (
-              <button 
-                type="button" 
-                className="btn-pill btn-pill-outline-dark btn-sm catalog-all-btn"
-                onClick={onViewAllProducts}
-              >
-                Explore Full Master Catalog &rarr;
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Minimal Products Grid */}
+        {/* Pictorial Product Gallery Grid */}
         {displayedProducts.length > 0 ? (
-          <div className="products-grid" key={activeCategory}>
-            {displayedProducts.map((product, idx) => (
-              <article 
-                key={product.id} 
-                className="product-card animated-card"
-                style={{ animationDelay: `${Math.min(idx * 0.05, 0.3)}s` }}
-              >
-                <div className="product-img-box">
-                  <img 
-                    src={product.image} 
-                    alt={product.name} 
-                    className="product-img" 
-                    loading="lazy" 
-                  />
-                  <div className="product-badge-wrapper">
-                    <span className={`product-badge-pill ${product.badgeClass}`}>
-                      {product.badge}
-                    </span>
-                  </div>
-                  <div className="product-overlay-eco">
-                    <span>100% Bagasse</span>
-                  </div>
-                </div>
+          <div className="home-pic-grid" key={activeCategory}>
+            {displayedProducts.map((baseProduct, idx) => {
+              const siblings = baseProduct.familyId
+                ? allProducts
+                    .filter((p) => p.familyId === baseProduct.familyId)
+                    .sort((a, b) => (a.sortKey || 0) - (b.sortKey || 0))
+                : [baseProduct];
+              const activeVariantId = homeVariantMap[baseProduct.id];
+              const product = siblings.find((s) => s.id === activeVariantId) || baseProduct;
+              const title = siblings.length > 1 ? baseProduct.familyName || product.name : product.name;
 
-                <div className="product-body">
-                  <h3 className="product-name">{product.name}</h3>
-                  <p className="product-spec">{product.spec}</p>
-
-                  <ul className="product-features-list">
-                    {product.features.slice(0, 2).map((feat, fIdx) => (
-                      <li key={fIdx}>
-                        <svg className="feature-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        {feat}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="product-pricing-row">
-                    <span className="product-price">{product.price}</span>
-                    <span className="product-unit">{product.unit}</span>
+              return (
+                <motion.article
+                  key={baseProduct.id}
+                  className="home-pic-card"
+                  initial={{ opacity: 0, y: 26, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.45, delay: (idx % 3) * 0.06, ease: MOTION_EASE }}
+                >
+                  {/* Large Seamless White Photo Canvas — Click for 3D Focus Mode */}
+                  <div
+                    className="home-pic-stage"
+                    onClick={() => setFocus3DProduct(product)}
+                    title="Click for interactive 3D Focus Mode"
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.opacity = '0.2';
+                      }}
+                    />
+                    <span className="home-pic-tag">{product.badge}</span>
+                    <span className="home-pic-3d-badge">↻ 3D Focus</span>
                   </div>
 
-                  <div className="product-action-buttons">
-                    <a 
-                      href={product.orderUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="btn-catalog-store"
-                      title="Order retail / demo sample pack on Vyapar"
-                    >
-                      <span>Demo Store</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                    </a>
-                    <button 
-                      type="button" 
-                      className="btn-catalog-rfq"
-                      onClick={() => onSelectProductForQuote(product.name)}
-                      title="Request bulk wholesale quote"
-                    >
-                      Quick RFQ
-                    </button>
+                  {/* Minimal Clean Footer: Name + Price + Size Pills + Buttons */}
+                  <div className="home-pic-footer">
+                    <div className="home-pic-title-row">
+                      <h3 className="home-pic-name" title={product.name}>{title}</h3>
+                      <span className="home-pic-price">{product.price}</span>
+                    </div>
+
+                    {siblings.length > 1 && (
+                      <div className="mkt-sizes-row">
+                        {siblings.map((v) => (
+                          <button
+                            key={v.id}
+                            type="button"
+                            className={`mkt-size-pill ${v.id === product.id ? 'is-selected' : ''}`}
+                            onClick={() => setHomeVariantMap((prev) => ({ ...prev, [baseProduct.id]: v.id }))}
+                            title={`${v.name} — ${v.price} ${v.unit}`}
+                          >
+                            {v.sizeLabel || v.name}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="home-pic-actions">
+                      <a
+                        href={product.orderUrl || 'https://vyaparapp.in/store/smitadisposableandplastics'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="home-pic-btn-order"
+                      >
+                        Order ↗
+                      </a>
+                      <button
+                        type="button"
+                        className="home-pic-btn-rfq"
+                        onClick={() => onSelectProductForQuote?.(product.name)}
+                      >
+                        Bulk RFQ
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
         ) : (
-          <div className="catalog-empty-state">
-            <div className="empty-icon-circle">🔍</div>
-            <p className="empty-title">No featured products match this query.</p>
-            <p className="empty-subtitle">All products and custom variations are available in our Master Catalog.</p>
-            <button 
+          <div style={{ textAlign: 'center', padding: 48, color: '#7E7771' }}>
+            <p style={{ marginBottom: 14 }}>No featured items in this category yet.</p>
+            <button
               type="button"
-              className="btn-pill btn-pill-coral" 
-              onClick={() => { handleCategoryClick('all'); setSearchQuery(''); }}
+              className="home-cat-pill is-active"
+              onClick={() => handleCategoryClick('all')}
             >
-              Reset Filters
+              Show All Featured
             </button>
           </div>
         )}
 
-        {/* High-Impact CTA Banner to Open Full Master Products Page */}
-        <div className="catalog-expand-cta-banner">
-          <div className="expand-cta-content">
-            <span className="expand-cta-pill">Complete B2B Range</span>
-            <h3 className="expand-cta-title">Explore All 20+ Series Across 7 Institutional Divisions</h3>
-            <p className="expand-cta-desc">
-              Looking for our complete catalog of 3CP, 5CP, 8CP partition platters, tamper-evident takeout trays, corrugated pizza boxes, and bulk wholesale discount tiers?
-            </p>
-          </div>
-          <div className="expand-cta-button-wrapper">
+        {/* Visual Photo-Fan Callout Banner */}
+        <ScrollScaleBanner>
+          <div className="home-visual-cta-bar">
+            <div className="home-cta-fan-wrap">
+              <div className="home-cta-fan" aria-hidden="true">
+                {fanThumbs.map((t) => (
+                  <img key={t.id} src={t.image} alt="" loading="lazy" />
+                ))}
+              </div>
+              <div className="home-cta-copy">
+                <h3>{allProducts.length} Live Store Products</h3>
+                <span>7 Divisions &bull; Click any photo for 3D Focus View</span>
+              </div>
+            </div>
+
             {onViewAllProducts ? (
-              <button 
-                type="button" 
-                className="btn-pill btn-pill-coral btn-lg expand-action-btn"
-                onClick={onViewAllProducts}
-              >
-                <span>Open Full Master Catalog Hub</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-                </svg>
+              <button type="button" className="home-cta-btn" onClick={onViewAllProducts}>
+                Explore Full Catalog →
               </button>
             ) : (
-              <a 
-                href="#/products" 
-                className="btn-pill btn-pill-coral btn-lg expand-action-btn"
-              >
-                <span>Open Full Master Catalog Hub</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-                </svg>
+              <a href="#/products" className="home-cta-btn">
+                Explore Full Catalog →
               </a>
             )}
           </div>
-        </div>
+        </ScrollScaleBanner>
       </div>
+
+      {/* Interactive 3D Rotatable Focus Mode */}
+      <Product3DFocusModal
+        product={focus3DProduct}
+        render3DUrl={get3DRenderUrl(focus3DProduct)}
+        siblings={
+          focus3DProduct?.familyId
+            ? allProducts
+                .filter((p) => p.familyId === focus3DProduct.familyId)
+                .sort((a, b) => (a.sortKey || 0) - (b.sortKey || 0))
+            : []
+        }
+        onSelectProduct={(v) => setFocus3DProduct(v)}
+        onClose={() => setFocus3DProduct(null)}
+        onRequestQuote={(name) => onSelectProductForQuote?.(name)}
+      />
     </section>
   );
 }

@@ -1,4 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { ScrollReveal, CountUpNumber } from './motion/MotionPrimitives';
+
+import banquetImg from '../assets/visuals/sector-banquet.jpg';
+import bowlsImg from '../assets/rdv-spillproof-bowls.jpg';
+import hotelImg from '../assets/visuals/sector-hotel.jpg';
+import plateImg from '../assets/rdv-smart-compartment-plate.jpg';
+import bakeryImg from '../assets/visuals/sector-bakery.jpg';
+import hospitalImg from '../assets/visuals/sector-hospital.jpg';
+import restaurantImg from '../assets/rdv-restaurant-hero.jpg';
+import lifecycleImg from '../assets/visuals/bagasse-lifecycle.jpg';
 
 export default function TestimonialsSection() {
   const [activeTab, setActiveTab] = useState('all');
@@ -7,7 +17,6 @@ export default function TestimonialsSection() {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const scrollContainerRef = useRef(null);
 
-  // Mouse drag state
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
@@ -16,106 +25,129 @@ export default function TestimonialsSection() {
     {
       id: 1,
       category: 'banquet',
-      quote: "Switching from thermocol to RDV's 10-inch 3-compartment sugarcane bagasse plates was the best decision for our banquet hall. Even with piping-hot dal makhani, boiling gravies, and heavy rice, the plates stay rigid and never leak or bend. Our wedding hosts are delighted by the premium eco-chic look.",
+      sectorLabel: 'Banquet Hall',
+      photo: banquetImg,
+      highlight: 'Zero Gravy Leak',
+      quote: 'Even with boiling dal makhani & heavy rice, RDV 3CP plates stay rock-solid. Wedding guests love the look.',
       author: 'Chef Anant Deshmukh',
-      role: 'Executive Chef & F&B Manager',
-      company: 'Grand Heritage Banquets & Lawns',
-      location: 'Wardha Road, Nagpur',
-      rating: 5,
-      avatar: '👨‍🍳',
-      highlight: 'Zero Gravy Leakage'
+      initials: 'AD',
+      role: 'Executive Chef',
+      company: 'Grand Heritage Banquets, Nagpur',
+      rating: '5.0',
+      avFrom: '#881337',
+      avTo: '#BE123C',
     },
     {
       id: 2,
       category: 'cloud-kitchen',
-      quote: "We ship over 450 takeaway meals every single day. RDV's 123 MM round sealable containers with snap-fit lids have completely eliminated our transit spill complaints. Most importantly, we passed municipal CPCB plastic ban inspections with zero hassle and full paperwork.",
+      sectorLabel: 'Cloud Kitchen',
+      photo: bowlsImg,
+      highlight: '450+ Daily Orders',
+      quote: 'Snap-fit 123mm round bowls wiped out our delivery spill complaints overnight — and passed CPCB checks.',
       author: 'Pooja Agarwal',
-      role: 'Founder & Head of Operations',
+      initials: 'PA',
+      role: 'Founder & Ops Head',
       company: 'Bowl & Box Cloud Kitchens',
-      location: 'Nagpur & Raipur Hubs',
-      rating: 5,
-      avatar: '👩‍💼',
-      highlight: 'Airtight Delivery'
+      rating: '5.0',
+      avFrom: '#0F766E',
+      avTo: '#059669',
     },
     {
       id: 3,
       category: 'hotel',
-      quote: "RDV handles our complete hotel supply—from luxury eco-kraft guest dental and shaving kits to restaurant buffet thalis. Having their central warehouse right in Khamla, Nagpur means emergency dispatches reach us within 24 hours.",
+      sectorLabel: 'Hotel & Resort',
+      photo: hotelImg,
+      highlight: '24h Dispatch',
+      quote: 'From eco dental & shaving kits to buffet thalis, having their Khamla warehouse saves us every season.',
       author: 'Vikramaditya Shinde',
+      initials: 'VS',
       role: 'General Manager',
-      company: 'The Green Leaf Resort & Spa',
-      location: 'Pench & Central India',
-      rating: 5,
-      avatar: '🏨',
-      highlight: '24-Hour Dispatch'
+      company: 'Green Leaf Resort & Spa, Pench',
+      rating: '5.0',
+      avFrom: '#1B4D2E',
+      avTo: '#2E7D32',
     },
     {
       id: 4,
       category: 'catering',
-      quote: "Their handcrafted earthen chai kulhads and square 3CP thalis gave our live wedding catering counters an authentic, royal heritage touch. Their direct factory wholesale rates saved our catering firm nearly 15% compared to local retail traders.",
+      sectorLabel: 'Wedding Caterer',
+      photo: plateImg,
+      highlight: '15% Bulk Saved',
+      quote: 'Earthen chai kulhads and square 3CP thalis elevated our live counters while cutting cost by 15%.',
       author: 'Sanjay Kulkarni',
-      role: 'Master Caterer & Proprietor',
-      company: 'Shree Krishna Catering Services',
-      location: 'Dharampeth, Nagpur',
-      rating: 5,
-      avatar: '🍲',
-      highlight: '15% Bulk Savings'
+      initials: 'SK',
+      role: 'Master Caterer',
+      company: 'Shree Krishna Catering, Dharampeth',
+      rating: '5.0',
+      avFrom: '#B45309',
+      avTo: '#D97706',
     },
     {
       id: 5,
       category: 'bakery',
-      quote: "For our premium festival gift hampers and assorted pastries, finding certified food-grade, chlorine-free compostable boxes was critical. RDV delivers consistent thickness, zero odor, and custom branding die-cuts that our corporate gifting clients love.",
+      sectorLabel: 'Sweets & Bakery',
+      photo: bakeryImg,
+      highlight: 'FSSAI & PFAS Free',
+      quote: 'Consistent board thickness, zero odor, and crisp custom-printed boxes our gifting clients adore.',
       author: 'Rajesh Agrawal',
+      initials: 'RA',
       role: 'Managing Director',
-      company: 'Agrawal Sweets & Mithaiwala Chain',
-      location: 'Sitabuldi & Sadar, Nagpur',
-      rating: 5,
-      avatar: '🧁',
-      highlight: 'FSSAI & PFAS Free'
+      company: 'Agrawal Sweets & Mithaiwala',
+      rating: '5.0',
+      avFrom: '#78350F',
+      avTo: '#A16207',
     },
     {
       id: 6,
       category: 'hospital',
-      quote: "In patient dietary services, avoiding chemical leaching from warm plastic containers is paramount. RDV's bagasse meal trays withstand autoclave and microwave reheating up to 140°C without leaching harmful additives or odors.",
-      author: 'Dr. Meenakshi Sundaram',
-      role: 'Director of Healthcare Operations',
-      company: 'Central India Hospital & Health Hub',
-      location: 'Ramdaspeth, Nagpur',
-      rating: 5,
-      avatar: '🩺',
-      highlight: 'Microplastic-Free Care'
+      sectorLabel: 'Healthcare',
+      photo: hospitalImg,
+      highlight: '140°C Safe',
+      quote: 'Zero plastic leaching during hot meal reheating — essential for our patient dietary trays.',
+      author: 'Dr. Meenakshi S.',
+      initials: 'MS',
+      role: 'Director of Healthcare',
+      company: 'Central India Hospital, Ramdaspeth',
+      rating: '5.0',
+      avFrom: '#1D4ED8',
+      avTo: '#2563EB',
     },
     {
       id: 7,
       category: 'restro',
-      quote: "Our tandoori platters and sizzlers require heavy-duty tableware that does not soften under grease. RDV's 5-compartment bagasse plates have zero oil soaking even after 45 minutes on dining tables.",
+      sectorLabel: 'Restro-Bar',
+      photo: restaurantImg,
+      highlight: 'Zero Oil Soak',
+      quote: 'Tandoori platters stay crisp on 5-compartment bagasse plates even after 45 minutes on the table.',
       author: 'Kunal Vardhan',
+      initials: 'KV',
       role: 'Culinary Director',
-      company: 'The Spice Route Restro-Bar & Lounges',
-      location: 'Civil Lines, Nagpur',
-      rating: 5,
-      avatar: '🍽️',
-      highlight: 'Heat Resistant 140°C'
+      company: 'The Spice Route, Civil Lines',
+      rating: '5.0',
+      avFrom: '#C2410C',
+      avTo: '#F06554',
     },
     {
       id: 8,
       category: 'association',
-      quote: "Municipal corporations across Maharashtra are enforcing severe single-use plastic fines. RDV provides genuine CPCB PWM-2022 compliant certification and CIPET test reports with every single wholesale invoice.",
+      sectorLabel: 'Association',
+      photo: lifecycleImg,
+      highlight: '100% CPCB Shield',
+      quote: 'Genuine CPCB PWM-2022 documentation & CIPET reports included with every single wholesale invoice.',
       author: 'Nitin Gadre',
+      initials: 'NG',
       role: 'President',
-      company: 'Vidarbha Institutional Caterers Association',
-      location: 'Nagpur & Amravati Region',
-      rating: 5,
-      avatar: '📜',
-      highlight: '100% CPCB Shield'
-    }
+      company: 'Vidarbha Caterers Association',
+      rating: '5.0',
+      avFrom: '#334155',
+      avTo: '#0F172A',
+    },
   ];
 
-  const filtered = activeTab === 'all' 
-    ? testimonials 
-    : testimonials.filter(t => t.category === activeTab);
+  const filtered = activeTab === 'all'
+    ? testimonials
+    : testimonials.filter((t) => t.category === activeTab);
 
-  // Update scroll arrow states
   const updateScrollButtons = () => {
     if (!scrollContainerRef.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
@@ -131,44 +163,35 @@ export default function TestimonialsSection() {
     return () => el.removeEventListener('scroll', updateScrollButtons);
   }, [filtered]);
 
-  // Auto-rotation with break: every 3.8 seconds, scroll forward unless hovered or touched
   useEffect(() => {
     if (isPaused) return;
-
     const interval = setInterval(() => {
       if (!scrollContainerRef.current) return;
       const el = scrollContainerRef.current;
-      const card = el.querySelector('.testimonial-card');
-      const step = card ? card.offsetWidth + 24 : 360;
-
-      // If at end, wrap back to start smoothly
+      const card = el.querySelector('.pic-testimonial-card');
+      const step = card ? card.offsetWidth + 20 : 360;
       if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
         el.scrollTo({ left: 0, behavior: 'smooth' });
       } else {
         el.scrollBy({ left: step, behavior: 'smooth' });
       }
-    }, 3800);
-
+    }, 4000);
     return () => clearInterval(interval);
   }, [isPaused, filtered]);
 
-  // Manual scroll buttons
   const scrollStep = (direction) => {
     if (!scrollContainerRef.current) return;
     const el = scrollContainerRef.current;
-    const card = el.querySelector('.testimonial-card');
-    const step = card ? card.offsetWidth + 24 : 360;
+    const card = el.querySelector('.pic-testimonial-card');
+    const step = card ? card.offsetWidth + 20 : 360;
     el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
   };
 
-  // Mouse wheel horizontal scroll handler
   const handleWheel = (e) => {
     if (!scrollContainerRef.current || e.deltaY === 0) return;
-    // Allow natural wheel translation to horizontal scrolling
     scrollContainerRef.current.scrollLeft += e.deltaY;
   };
 
-  // Mouse drag to scroll handlers
   const handleMouseDown = (e) => {
     if (!scrollContainerRef.current) return;
     isDraggingRef.current = true;
@@ -188,101 +211,81 @@ export default function TestimonialsSection() {
     isDraggingRef.current = false;
   };
 
+  const tabs = [
+    { id: 'all', label: `All Stories (${testimonials.length})` },
+    { id: 'banquet', label: 'Banquets' },
+    { id: 'cloud-kitchen', label: 'Cloud Kitchens' },
+    { id: 'hotel', label: 'Hotels' },
+    { id: 'catering', label: 'Caterers' },
+    { id: 'bakery', label: 'Bakeries' },
+  ];
+
   return (
     <section className="testimonials-section" id="testimonials">
       <div className="container">
-        {/* Section Header */}
-        <div className="section-header text-center">
-          <span className="section-eyebrow">Verified Institutional Feedback</span>
-          <h2 className="section-title">Trusted by 500+ Hoteliers, Caterers & Food Hubs</h2>
-          <p className="section-subtitle">
-            See how leading food service brands across Central India eliminated plastic penalties, delighted dinner guests, and streamlined wholesale supplies with Renuka Designers Villa.
-          </p>
-        </div>
+        <ScrollReveal variant="up" className="section-header text-center">
+          <div className="section-flow-label">Verified Visual Stories</div>
+          <h2 className="section-title">Trusted by 500+ Hoteliers, Caterers &amp; Food Hubs</h2>
+        </ScrollReveal>
 
         {/* Aggregate Credibility Stats Bar */}
-        <div className="testimonials-stats-strip">
-          <div className="t-stat-item">
-            <span className="t-stat-number">4.9 / 5.0</span>
-            <span className="t-stat-label">★★★★★ Average Client Rating</span>
+        <ScrollReveal variant="scale" delay={0.08}>
+          <div className="testimonials-stats-strip hover-shine">
+            <div className="t-stat-item">
+              <span className="t-stat-number animated-number">4.9 / 5.0</span>
+              <span className="t-stat-label">★★★★★ Average Rating</span>
+            </div>
+            <div className="t-stat-divider" />
+            <div className="t-stat-item">
+              <span className="t-stat-number"><CountUpNumber target={500} suffix="+" /></span>
+              <span className="t-stat-label">Active Partners</span>
+            </div>
+            <div className="t-stat-divider" />
+            <div className="t-stat-item">
+              <span className="t-stat-number"><CountUpNumber target={10} suffix="M+" /></span>
+              <span className="t-stat-label">Plastics Replaced</span>
+            </div>
+            <div className="t-stat-divider" />
+            <div className="t-stat-item">
+              <span className="t-stat-number animated-number">99.8%</span>
+              <span className="t-stat-label">On-Time Dispatch</span>
+            </div>
           </div>
-          <div className="t-stat-divider" />
-          <div className="t-stat-item">
-            <span className="t-stat-number">500+</span>
-            <span className="t-stat-label">Active Commercial Partners</span>
-          </div>
-          <div className="t-stat-divider" />
-          <div className="t-stat-item">
-            <span className="t-stat-number">10M+</span>
-            <span className="t-stat-label">Plastic Units Replaced</span>
-          </div>
-          <div className="t-stat-divider" />
-          <div className="t-stat-item">
-            <span className="t-stat-number">99.8%</span>
-            <span className="t-stat-label">On-Time Central India Dispatch</span>
-          </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Top Controls: Filter Tabs + Horizontal Scroll Arrows */}
+        {/* Filter Tabs + Arrows */}
         <div className="testimonials-top-controls">
           <div className="testimonials-filter-tabs">
-            <button 
-              type="button"
-              className={`t-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
-              onClick={() => setActiveTab('all')}
-            >
-              All Feedback ({testimonials.length})
-            </button>
-            <button 
-              type="button"
-              className={`t-tab-btn ${activeTab === 'banquet' ? 'active' : ''}`}
-              onClick={() => setActiveTab('banquet')}
-            >
-              Banquets & Lawns
-            </button>
-            <button 
-              type="button"
-              className={`t-tab-btn ${activeTab === 'cloud-kitchen' ? 'active' : ''}`}
-              onClick={() => setActiveTab('cloud-kitchen')}
-            >
-              Cloud Kitchens
-            </button>
-            <button 
-              type="button"
-              className={`t-tab-btn ${activeTab === 'hotel' ? 'active' : ''}`}
-              onClick={() => setActiveTab('hotel')}
-            >
-              Hotels & Resorts
-            </button>
-            <button 
-              type="button"
-              className={`t-tab-btn ${activeTab === 'catering' ? 'active' : ''}`}
-              onClick={() => setActiveTab('catering')}
-            >
-              Wedding Caterers
-            </button>
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`t-tab-btn ${activeTab === t.id ? 'active' : ''}`}
+                onClick={() => setActiveTab(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
 
           <div className="testimonials-scroll-nav-btns">
-            <button 
-              type="button" 
+            <button
+              type="button"
               className={`t-nav-arrow-btn ${!canScrollLeft ? 'disabled' : ''}`}
               onClick={() => scrollStep('left')}
-              title="Scroll left"
-              aria-label="Scroll testimonials left"
+              aria-label="Scroll stories left"
               disabled={!canScrollLeft}
             >
               ‹
             </button>
-            <span className="t-auto-rotate-badge" title="Auto-rotates with pause on hover">
-              {isPaused ? '⏸ Paused (Hold)' : '▶ Auto-Rotating'}
+            <span className="t-auto-rotate-badge">
+              {isPaused ? '⏸ Paused' : '▶ Auto-Sliding'}
             </span>
-            <button 
-              type="button" 
+            <button
+              type="button"
               className={`t-nav-arrow-btn ${!canScrollRight ? 'disabled' : ''}`}
               onClick={() => scrollStep('right')}
-              title="Scroll right"
-              aria-label="Scroll testimonials right"
+              aria-label="Scroll stories right"
               disabled={!canScrollRight}
             >
               ›
@@ -290,8 +293,8 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* Horizontal Testimonials Scroll Row (Multiple in one row, auto-rotates with break on hover) */}
-        <div 
+        {/* Pictorial Horizontal Feedback Story Cards */}
+        <div
           className="testimonials-carousel-wrapper"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => {
@@ -301,58 +304,70 @@ export default function TestimonialsSection() {
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
-          <div 
+          <div
             ref={scrollContainerRef}
-            className="testimonials-horizontal-row"
+            className="pic-testimonials-row"
             onWheel={handleWheel}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
           >
-            {filtered.map(item => (
-              <div key={item.id} className="testimonial-card">
-                <div className="t-card-header">
-                  <div className="t-avatar-box">{item.avatar}</div>
-                  <div className="t-author-meta">
-                    <h3 className="t-author-name">{item.author}</h3>
-                    <p className="t-author-role">{item.role}</p>
-                    <span className="t-company-tag">{item.company} • {item.location}</span>
+            {filtered.map((item) => (
+              <article key={item.id} className="pic-testimonial-card">
+                {/* Edge-to-Edge Sector Photo with Star & Proof Metric Overlay */}
+                <div className="pic-t-media">
+                  <img src={item.photo} alt={`${item.company} tableware showcase`} loading="lazy" />
+                  <div className="pic-t-scrim" aria-hidden="true" />
+
+                  <div className="pic-t-top-badges">
+                    <span className="pic-t-rating-pill">★★★★★ {item.rating}</span>
+                    <span className="pic-t-sector-pill">{item.sectorLabel}</span>
                   </div>
-                  <span className="t-highlight-pill">{item.highlight}</span>
+
+                  <div className="pic-t-highlight-bar">
+                    <span className="pic-t-metric-chip">✦ {item.highlight}</span>
+                    <span className="pic-t-verified-dot">✔ Verified</span>
+                  </div>
                 </div>
 
-                <div className="t-stars-row">
-                  {'★'.repeat(item.rating)}
-                  <span className="t-verified-badge">✔ Verified Institutional Client</span>
-                </div>
+                {/* Tight Punchy Quote + Clean Single-Line Author Footer */}
+                <div className="pic-t-body">
+                  <p className="pic-t-quote">&ldquo;{item.quote}&rdquo;</p>
 
-                <p className="t-quote-text">
-                  "{item.quote}"
-                </p>
-              </div>
+                  <div className="pic-t-author">
+                    <div
+                      className="pic-t-avatar"
+                      style={{ '--av-from': item.avFrom, '--av-to': item.avTo }}
+                      aria-hidden="true"
+                    >
+                      {item.initials}
+                    </div>
+                    <div className="pic-t-author-text">
+                      <h3>{item.author}</h3>
+                      <p>{item.role}</p>
+                      <span>{item.company}</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
 
-        {/* Interactive Scroll Helper Hint */}
-        <div className="testimonials-scroll-hint">
-          <span>👈 Swipe, drag, or use arrows ‹ › to explore all {filtered.length} client stories • Pauses on hover 👉</span>
-        </div>
-
         {/* Bottom CTA Strip */}
         <div className="testimonials-footer-cta">
-          <p>Want to join 500+ satisfied food businesses transitioning to certified eco-tableware?</p>
+          <p>Ready to switch your business to certified eco-tableware?</p>
           <div className="t-cta-actions">
             <a href="#inquiry" className="btn-pill btn-pill-coral">
               Request Wholesale Quote
             </a>
-            <a 
-              href="https://wa.me/918378965139?text=Hello%20RDV,%20I%20would%20like%20to%20know%20more%20about%20your%20commercial%20client%20references%20and%20pricing." 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href="https://wa.me/918378965139?text=Hello%20RDV,%20I%20would%20like%20to%20know%20more%20about%20your%20commercial%20client%20references%20and%20pricing."
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-pill btn-pill-outline-dark"
             >
-              Chat With Our Hospitality Desk
+              Chat on WhatsApp
             </a>
           </div>
         </div>

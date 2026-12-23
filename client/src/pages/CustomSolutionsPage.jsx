@@ -1,133 +1,75 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MOTION_EASE } from '../components/motion/MotionPrimitives';
+import Product3DFocusModal from '../components/Product3DFocusModal';
+import { useSiteContent } from '../context/SiteContentContext';
+import { clientSuiteToFocusProduct } from '../data/clientSuites';
 
-// Real Client Custom Packaging Artifacts
-import pohewalaImg from '../assets/custom/rdv-custom-pohewala.png';
-import mahachaiImg from '../assets/custom/rdv-custom-mahachai.png';
-import lecoquetImg from '../assets/custom/rdv-custom-lecoquet.png';
-import biryaniImg from '../assets/custom/rdv-custom-biryani-yello.jpg';
-import coffeeImg from '../assets/custom/rdv-custom-collective-coffee.jpg';
+import bakeryImg from '../assets/visuals/sector-bakery.jpg';
+import banquetImg from '../assets/visuals/sector-banquet.jpg';
+import hotelImg from '../assets/visuals/sector-hotel.jpg';
+import hospitalImg from '../assets/visuals/sector-hospital.jpg';
 
-const CLIENT_CASE_STUDIES = [
+const BRAND_PALETTES = [
+  { id: 'emerald', name: 'Heritage Emerald', bg: '#153622', ink: '#FDE68A', cup: '#1F4D32', bag: '#D8C3A5', bagInk: '#153622' },
+  { id: 'maroon', name: 'Royal Maroon', bg: '#6B1D1D', ink: '#FDE68A', cup: '#881337', bag: '#F6E7D1', bagInk: '#6B1D1D' },
+  { id: 'noir', name: 'Matte Noir', bg: '#141417', ink: '#E5B869', cup: '#1F2024', bag: '#232327', bagInk: '#E5B869' },
+  { id: 'teal', name: 'Chai Teal', bg: '#0D5C52', ink: '#FFFFFF', cup: '#0F766E', bag: '#DEC4A3', bagInk: '#0D5C52' },
+  { id: 'cobalt', name: 'Patisserie Blue', bg: '#1E3A8A', ink: '#FFFFFF', cup: '#E8EFF8', bag: '#F4F7FB', bagInk: '#1E3A8A' },
+];
+
+const FINISH_OPTIONS = [
+  { id: 'soy', label: 'Soy Ink Print', sub: 'Food-safe 4-color' },
+  { id: 'foil', label: 'Matte Gold Foil', sub: 'Luxury sheen' },
+  { id: 'emboss', label: 'Thermal Emboss', sub: 'Zero-ink relief' },
+];
+
+const OEM_STEPS = [
+  { num: '01', title: 'Upload / Send Logo', note: 'WhatsApp or form — PDF, PNG, AI' },
+  { num: '02', title: 'Free 3D Die-Line', note: 'Visual approval in 24 hours' },
+  { num: '03', title: 'Factory Production', note: 'Food-safe inks & rigid board' },
+  { num: '04', title: 'Nagpur Dispatch', note: 'Sealed cartons in 7–10 days' },
+];
+
+const SECTOR_CARDS = [
   {
-    id: 'biryani-yello',
-    name: 'Biryani by Yello',
-    tagline: 'Mughal Luxury Biryani Feasts & Direct QR Engagement',
-    clientLocation: 'From The Kitchens of Nagpur',
-    industry: 'Cloud Kitchen & Biryani Specialist',
-    image: biryaniImg,
-    badgeColor: '#D97706',
-    itemsProduced: [
-      'Royal Maroon Corrugated Biryani Delivery Box with Mughal gold arch pattern',
-      'Sunshine Yellow Ripple Coffee/Chai Cups with social QR code & illustrations',
-      'Custom Printed Cutlery Pouch with wooden spoon and virgin tissue',
-      'Food-Grade Printed Biryani Handi Tub with tamper-evident seal'
-    ],
-    technicalHighlights: [
-      'Steam-vented micro-flute corrugated board preserves biryani warmth without sogginess',
-      'Integrated Instagram & online menu QR code on hot cups drives direct repeat orders',
-      'Certified zero-grease transfer board handles rich ghee & gravy safely'
-    ],
-    moq: '500 Sets',
-    leadTime: '7–10 Business Days',
-    formProductType: 'printed-paper'
+    id: 'cloud-kitchen',
+    name: 'Cloud Kitchens',
+    img: bakeryImg,
+    skus: ['123 MM Round Bowl', 'Kraft Feast Box', 'Spout Tea Pouch'],
   },
   {
-    id: 'pohewala',
-    name: 'Pohewala',
-    tagline: 'Signature Black & Gold Identity Across Bags, Bowls & Cups',
-    clientLocation: 'Established 2018',
-    industry: 'Quick Service Restaurant Chain',
-    image: pohewalaImg,
-    badgeColor: '#F59E0B',
-    itemsProduced: [
-      'Matte Black Heavy Kraft Carry Bag with gold screen-print branding',
-      'Dual-Tone Round Meal Container with Hindi & English branding ("पोहेवाला")',
-      'Custom Printed Leakproof Snap Lid ("www.pohewala.com")',
-      'Double-Wall Insulated Hot Beverage Paper Cup'
-    ],
-    technicalHighlights: [
-      '120 GSM tear-resistant virgin kraft paper bag with reinforced flat handles',
-      'Airtight snap-on lid with custom flexo printed URL and logo for zero spills',
-      'Double-wall insulated paper cup eliminates need for external sleeve'
-    ],
-    moq: '500 Sets',
-    leadTime: '7–10 Business Days',
-    formProductType: 'tamper-containers'
+    id: 'catering',
+    name: 'Banquets & Catering',
+    img: banquetImg,
+    skus: ['Embossed 3CP Thali', 'Clay Chai Kulhad', 'Birch Cutlery Set'],
   },
   {
-    id: 'mahachai',
-    name: 'Maha Chai®',
-    tagline: 'Piping Hot Spout Pouches & Signature Teal Chai Cups',
-    clientLocation: 'Regional Chai Chain',
-    industry: 'Chai Cafe & Delivery Hub',
-    image: mahachaiImg,
-    badgeColor: '#0D9488',
-    itemsProduced: [
-      '500ml & 1000ml Stand-Up Kraft Kettle Tea Delivery Pouch with spout & carry handle',
-      'Matching Deep-Teal Printed Paper Tea Cups with bird & kulhad emblem',
-      'Slogan Print: "One cup, many stories"',
-      'Airtight twist-off tamper-evident pour nozzle'
-    ],
-    technicalHighlights: [
-      'Multi-layer barrier foil withstands boiling tea (up to 100°C) with zero leaching',
-      'Retains drinking temperature for 45+ minutes on motorcycle delivery routes',
-      'Eliminates messy plastic bags & flasks; clean pour directly at the client desk'
-    ],
-    moq: '1,000 Pouches',
-    leadTime: '8–12 Business Days',
-    formProductType: 'printed-paper'
+    id: 'hotels',
+    name: 'Hotels & Resorts',
+    img: hotelImg,
+    skus: ['Eco Dental Kit', 'Wooden Hangers', 'Guest Slippers'],
   },
   {
-    id: 'collective-coffee',
-    name: 'Collective Coffee House',
-    tagline: 'Luxury Minimalist Cafe Aesthetic Across Hot & Cold Lines',
-    clientLocation: 'Specialty Coffee & Roastery',
-    industry: 'Specialty Cafe & Bakery',
-    image: coffeeImg,
-    badgeColor: '#10B981',
-    itemsProduced: [
-      'Matte Black Kraft Shopper Bag with premium cotton rope handles',
-      'Crystal-Clear Iced Coffee Tumbler with minimalist white logo print',
-      'Kraft Salad & Grain Bowls with anti-fog tight-fit clear dome lids',
-      'Matte Black Double-Wall Hot Espresso & Flat White Paper Cups',
-      'Individually Wrapped Branded Paper Straws'
-    ],
-    technicalHighlights: [
-      'Matching pantone matte black ink across all packaging touchpoints',
-      'Anti-fog recyclable PET dome lids for salads and dessert jars',
-      'Thick double-wall cup barrier removes the need for extra cardboard sleeves'
-    ],
-    moq: '500 Sets',
-    leadTime: '7–10 Business Days',
-    formProductType: 'printed-paper'
+    id: 'institutions',
+    name: 'Hospitals & Corporate',
+    img: hospitalImg,
+    skus: ['10" Buffet Plate', 'M-Fold Napkins', 'Sealed Meal Tray'],
   },
-  {
-    id: 'le-coquet',
-    name: 'Le Coquet',
-    tagline: 'French Patisserie Elegance in Pastel Striped Paper',
-    clientLocation: 'The Fine Bakery',
-    industry: 'Artisan Patisserie & Bakery',
-    image: lecoquetImg,
-    badgeColor: '#3B82F6',
-    itemsProduced: [
-      'Crisp White Virgin Kraft Bakery Takeaway Bag with French serif branding',
-      'Watercolor Powder-Blue Striped Beverage Cups ("More Amore Por Favor")',
-      'Food-safe greaseproof pastry liner sheets'
-    ],
-    technicalHighlights: [
-      'Precision stripe alignment along conical cup curvature with zero bleed',
-      'Ultra-pure virgin food-grade paperboard with zero odor or taste transfer',
-      'Boutique bag handles designed for delicate cake and pastry box transport'
-    ],
-    moq: '500 Sets',
-    leadTime: '7–10 Business Days',
-    formProductType: 'printed-paper'
-  }
 ];
 
 export default function CustomSolutionsPage({ onSelectProductForQuote, onOpenSampleKit }) {
-  const [selectedIndustry, setSelectedIndustry] = useState('cloud-kitchen');
-  const [activeProjectModal, setActiveProjectModal] = useState(null);
+  const { oemSuites } = useSiteContent();
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [focusedSuite, setFocusedSuite] = useState(null);
+
+  // Live Brand Mockup Previewer State
+  const [previewBrand, setPreviewBrand] = useState('YOUR BRAND');
+  const [previewTagline, setPreviewTagline] = useState('Crafted For Freshness');
+  const [paletteId, setPaletteId] = useState('emerald');
+  const [finishId, setFinishId] = useState('soy');
+
+  // Proposal Form State
   const [customFormState, setCustomFormState] = useState({
     businessName: '',
     contactPerson: '',
@@ -135,522 +77,465 @@ export default function CustomSolutionsPage({ onSelectProductForQuote, onOpenSam
     email: '',
     productType: 'printed-paper',
     monthlyVolume: '10000-50000',
-    brandingDetails: ''
+    brandingDetails: '',
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const industries = [
-    {
-      id: 'cloud-kitchen',
-      name: 'Cloud Kitchens & QSRs',
-      tagline: 'Zero-Spill Gravy Packaging & Fast Dispatch',
-      icon: '🛵',
-      highlights: [
-        'Airtight snap-on lids for dal, curries and biryanis',
-        'Stackable ridges preventing transit crushing on bikes',
-        'Branded greaseproof paper bags & seal stickers'
-      ],
-      recommendedItems: [
-        '123 MM Round Meal Containers (500ml - 1200ml)',
-        'PSB Folded Kraft Food Boxes',
-        'Custom Branded Paper Carry Bags'
-      ]
-    },
-    {
-      id: 'catering',
-      name: 'Banquets & Wedding Caterers',
-      tagline: 'High-Rigidity Luxury Compartment Plates',
-      icon: '🎉',
-      highlights: [
-        'Deep 3CP, 5CP, and 8CP compartment thalis with zero food mingling',
-        'Natural earthen terracotta chai kulhads for live stations',
-        'High structural rigidity withstands heavy gravy without bending'
-      ],
-      recommendedItems: [
-        '10" Square 3-Compartment Bagasse Plates',
-        'Traditional River Clay Chai Kulhads (100ml)',
-        'Compostable Cornstarch Cutlery Sets'
-      ]
-    },
-    {
-      id: 'hotels',
-      name: '5-Star Hotels & Resorts',
-      tagline: 'Luxury Monogrammed Guest Amenities',
-      icon: '🏨',
-      highlights: [
-        'Eco-kraft packaged dental, shaving and comb kits',
-        'Hand-finished wooden hangers with chrome hooks',
-        'Hygienic non-woven guest slippers and shoe-care kits'
-      ],
-      recommendedItems: [
-        'Luxury Hotel Dental & Shaving Kits',
-        'Natural Hardwood Wardrobe Hangers',
-        'Guest Bathroom Slippers & Toiletry Kits'
-      ]
-    },
-    {
-      id: 'institutions',
-      name: 'Corporate Cafeterias & Hospitals',
-      tagline: 'Scheduled Bulk Replenishment Contracts',
-      icon: '🏢',
-      highlights: [
-        'Subsidized volume rates on master peti orders',
-        'Scheduled recurring bi-weekly delivery across Central India',
-        'Full GST invoice input credit and CPCB compliance certification'
-      ],
-      recommendedItems: [
-        '10" Round Plain Bagasse Buffet Plates',
-        'Commercial M-Fold Virgin Paper Napkins',
-        'Heavy Duty Star-Base Janitorial Garbage Bags'
-      ]
-    }
-  ];
+  const safeHeroIdx = heroIdx % Math.max(1, oemSuites.length);
+  const focusSuites = useMemo(() => oemSuites.map(clientSuiteToFocusProduct), [oemSuites]);
+  const activeHeroSuite = oemSuites[safeHeroIdx] || oemSuites[0];
+  const palette = BRAND_PALETTES.find((p) => p.id === paletteId) || BRAND_PALETTES[0];
+  const finish = FINISH_OPTIONS.find((f) => f.id === finishId) || FINISH_OPTIONS[0];
+  const displayBrand = previewBrand.trim() || 'YOUR BRAND';
+  const displayTag = previewTagline.trim() || 'Eco Packaging';
 
-  const currentInd = industries.find(i => i.id === selectedIndustry) || industries[0];
-
-  const handleSelectCaseStudyForConfig = (study) => {
-    setCustomFormState(prev => ({
+  const jumpToFormWithNote = (note, brandName = '') => {
+    setCustomFormState((prev) => ({
       ...prev,
-      productType: study.formProductType,
-      brandingDetails: `Interested in custom packaging setup inspired by ${study.name} (${study.itemsProduced.slice(0, 2).join(', ')}). Monthly volume requirements:`
+      businessName: brandName || prev.businessName,
+      brandingDetails: note,
     }));
     const el = document.getElementById('custom-configurator');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else if (onSelectProductForQuote) onSelectProductForQuote(note);
+  };
+
+  const handleApplyPreviewToForm = () => {
+    jumpToFormWithNote(
+      `Live Studio Mockup — Brand: "${displayBrand}", Tagline: "${displayTag}", Palette: ${palette.name}, Finish: ${finish.label}.`,
+      previewBrand.trim()
+    );
   };
 
   const handleSubmitCustomQuote = (e) => {
     e.preventDefault();
-    if (!customFormState.phone || !customFormState.businessName) {
-      alert('Please provide your business name and phone number.');
-      return;
-    }
+    if (!customFormState.phone || !customFormState.businessName) return;
+    const msg = `*Custom OEM Studio Inquiry - RDV*%0A` +
+      `Brand: ${encodeURIComponent(customFormState.businessName)}%0A` +
+      `Contact: ${encodeURIComponent(customFormState.contactPerson)}%0A` +
+      `Phone: ${encodeURIComponent(customFormState.phone)}%0A` +
+      `Type: ${encodeURIComponent(customFormState.productType)}%0A` +
+      `Volume: ${encodeURIComponent(customFormState.monthlyVolume)}%0A` +
+      `Specs: ${encodeURIComponent(customFormState.brandingDetails)}`;
+    window.open(`https://wa.me/918378965139?text=${msg}`, '_blank', 'noopener,noreferrer');
     setFormSubmitted(true);
   };
 
   return (
     <div className="page-container custom-solutions-page-view">
-      {/* Hero Banner */}
-      <section className="page-hero-banner custom-solutions-hero-banner">
-        <div className="page-hero-bg-blur" aria-hidden="true" />
-        <div className="page-hero-overlay" aria-hidden="true" />
-        <div className="container">
-          <div className="page-hero-content">
-            <span className="page-eyebrow">🔥 Trending #1 Service • B2B OEM & Private Label</span>
-            <h1 className="page-hero-title">Custom-Branded Packaging & Private-Label Tableware</h1>
-            <p className="page-hero-subtitle">
-              Turn everyday takeaway packaging into a powerful brand identity. From custom kettle spout pouches and biryani feast boxes to branded kraft bags and double-wall cups—manufactured with certified food-grade inks and low 500-unit starter MOQs.
+      {/* Split Magazine OEM Studio Hero (Dynamic Color Aura) */}
+      <section
+        className="oem-studio-hero"
+        style={{
+          '--oem-aura': activeHeroSuite.theme.aura,
+          '--oem-accent': activeHeroSuite.theme.accent,
+        }}
+      >
+        <div className="container oem-hero-grid">
+          <div className="oem-hero-copy">
+            <span className="oem-eyebrow">Bespoke OEM Packaging Studio</span>
+            <h1 className="oem-hero-title">
+              Packaging That Wears
+              <span>Your Brand Name.</span>
+            </h1>
+            <p className="oem-hero-sub">
+              Private-label bags, spill-proof spout pouches, double-wall cups &amp; embossed bagasse tableware engineered in Nagpur.
             </p>
 
-            <div className="page-hero-actions-row">
-              <a href="#client-showcase" className="btn-pill btn-pill-coral">
-                <span>View Real Client Portfolio</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </a>
-              <a href="#custom-configurator" className="btn-pill btn-pill-white">
-                <span>Configure Custom Order</span>
+            <div className="oem-proof-strip">
+              <span><strong>500</strong> Starter MOQ</span>
+              <span><strong>24h</strong> Free 3D Proof</span>
+              <span><strong>7–10d</strong> Dispatch</span>
+            </div>
+
+            <div className="oem-hero-actions">
+              <a href="#brand-lab" className="btn-pill btn-pill-coral">
+                Try Live Brand Preview ↓
               </a>
               {onOpenSampleKit && (
-                <button 
-                  type="button" 
-                  className="btn-pill btn-pill-outline-white"
-                  onClick={onOpenSampleKit}
-                >
-                  Request Sample Box
+                <button type="button" className="ps-btn-outline" onClick={onOpenSampleKit}>
+                  Order Sample Box
                 </button>
+              )}
+            </div>
+          </div>
+
+          {/* Interactive Arched Showcase Frame — Switches All 5 Real Client Brands */}
+          <div className="oem-hero-stage">
+            <button
+              type="button"
+              className="oem-arch-card"
+              onClick={() => setFocusedSuite(focusSuites[safeHeroIdx])}
+              aria-label={`Open ${activeHeroSuite.name} in 3D Focus Mode`}
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeHeroSuite.id}
+                  src={activeHeroSuite.image}
+                  alt={activeHeroSuite.name}
+                  initial={{ opacity: 0.25, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.25, scale: 0.97 }}
+                  transition={{ duration: 0.35, ease: MOTION_EASE }}
+                />
+              </AnimatePresence>
+              <span className="oem-arch-focus">↻ 3D Focus</span>
+              <div className="oem-arch-caption">
+                <div>
+                  <strong>{activeHeroSuite.name}</strong>
+                  <small>{activeHeroSuite.badge} &bull; {activeHeroSuite.moq}</small>
+                </div>
+                <span className="oem-arch-arrow">↗</span>
+              </div>
+            </button>
+
+            <div className="oem-thumb-rail" role="tablist" aria-label="Switch featured client brand">
+              {oemSuites.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === safeHeroIdx}
+                  className={`oem-thumb-btn ${idx === safeHeroIdx ? 'is-active' : ''}`}
+                  onClick={() => setHeroIdx(idx)}
+                  title={s.name}
+                >
+                  <img src={s.image} alt={s.name} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* UNIQUE INTERACTIVE WIDGET: Live Brand Packaging Mockup Lab */}
+      <section className="oem-lab-section" id="brand-lab">
+        <div className="container">
+          <div className="oem-lab-shell">
+            {/* Left: Live Generated Packaging Trio Preview */}
+            <div
+              className="oem-lab-canvas"
+              style={{
+                '--lab-bg': palette.bg,
+                '--lab-ink': palette.ink,
+                '--lab-cup': palette.cup,
+                '--lab-bag': palette.bag,
+                '--lab-bag-ink': palette.bagInk,
+              }}
+            >
+              <span className="oem-lab-live-pill">● Live Preview &bull; {finish.label}</span>
+
+              <div className="oem-mock-trio">
+                {/* Carry Bag Mockup */}
+                <div className={`oem-mock-bag ${finishId === 'foil' ? 'is-foil' : ''} ${finishId === 'emboss' ? 'is-emboss' : ''}`}>
+                  <span className="oem-bag-handle" aria-hidden="true" />
+                  <div className="oem-bag-print">
+                    <span className="oem-mock-crest">✦</span>
+                    <strong>{displayBrand}</strong>
+                    <small>{displayTag}</small>
+                  </div>
+                </div>
+
+                {/* Feast Box Mockup */}
+                <div className={`oem-mock-box ${finishId === 'foil' ? 'is-foil' : ''}`}>
+                  <span className="oem-box-band" />
+                  <strong>{displayBrand}</strong>
+                  <small>{displayTag}</small>
+                  <span className="oem-box-seal">100% ECO</span>
+                </div>
+
+                {/* Insulated Cup Mockup */}
+                <div className="oem-mock-cup">
+                  <span className="oem-cup-lid" aria-hidden="true" />
+                  <div className="oem-cup-body">
+                    <strong>{displayBrand}</strong>
+                    <small>HOT &bull; COLD</small>
+                  </div>
+                </div>
+              </div>
+
+              <div className="oem-lab-foot-note">
+                Concept preview only — free print-ready 3D die-line provided within 24 hrs.
+              </div>
+            </div>
+
+            {/* Right: Instant Customizer Controls */}
+            <div className="oem-lab-controls">
+              <span className="oem-eyebrow">Interactive Studio</span>
+              <h2 className="oem-lab-title">Preview Your Brand Live</h2>
+
+              <label className="oem-ctrl-field">
+                <span>Brand Name</span>
+                <input
+                  type="text"
+                  maxLength={22}
+                  value={previewBrand}
+                  onChange={(e) => setPreviewBrand(e.target.value)}
+                  placeholder="Type your cafe or restaurant name"
+                />
+              </label>
+
+              <label className="oem-ctrl-field">
+                <span>Short Tagline</span>
+                <input
+                  type="text"
+                  maxLength={28}
+                  value={previewTagline}
+                  onChange={(e) => setPreviewTagline(e.target.value)}
+                  placeholder="e.g. Freshly Brewed Daily"
+                />
+              </label>
+
+              <div className="oem-ctrl-block">
+                <span className="oem-ctrl-label">Color Theme</span>
+                <div className="oem-palette-row">
+                  {BRAND_PALETTES.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`oem-swatch-btn ${paletteId === p.id ? 'is-active' : ''}`}
+                      onClick={() => setPaletteId(p.id)}
+                      title={p.name}
+                      aria-label={p.name}
+                    >
+                      <i style={{ background: p.bg }} />
+                      <em style={{ background: p.bag }} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="oem-ctrl-block">
+                <span className="oem-ctrl-label">Print Finish</span>
+                <div className="oem-finish-row">
+                  {FINISH_OPTIONS.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      className={`oem-finish-btn ${finishId === f.id ? 'is-active' : ''}`}
+                      onClick={() => setFinishId(f.id)}
+                    >
+                      <strong>{f.label}</strong>
+                      <small>{f.sub}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="btn-pill btn-pill-coral oem-lab-cta"
+                onClick={handleApplyPreviewToForm}
+              >
+                Request Quote With This Look →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Architectural Horizontal 4-Step Process Rail (Distinct From Other Pages) */}
+      <section className="oem-steps-section">
+        <div className="container">
+          <div className="oem-steps-rail">
+            {OEM_STEPS.map((st, idx) => (
+              <div key={st.num} className="oem-step-node">
+                <div className="oem-step-head">
+                  <span className="oem-step-num">{st.num}</span>
+                  {idx < OEM_STEPS.length - 1 && <span className="oem-step-line" aria-hidden="true" />}
+                </div>
+                <h3>{st.title}</h3>
+                <p>{st.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sector Lookbook Mosaic (4 Clean Photo Cards With Clickable SKU Chips) */}
+      <section className="oem-sectors-section">
+        <div className="container">
+          <div className="oem-section-split-head">
+            <div>
+              <span className="oem-eyebrow">Built For Your Industry</span>
+              <h2 className="oem-sec-title">Curated OEM Starter Kits</h2>
+            </div>
+            <p>Tap any item chip to pre-fill your custom quote below.</p>
+          </div>
+
+          <div className="oem-sector-mosaic">
+            {SECTOR_CARDS.map((sec) => (
+              <div key={sec.id} className="oem-sector-card">
+                <img src={sec.img} alt={sec.name} loading="lazy" />
+                <div className="oem-sector-scrim" aria-hidden="true" />
+                <div className="oem-sector-overlay">
+                  <h3>{sec.name}</h3>
+                  <div className="oem-sector-tags">
+                    {sec.skus.map((sku) => (
+                      <button
+                        key={sku}
+                        type="button"
+                        onClick={() => jumpToFormWithNote(`Sector Kit (${sec.name}): ${sku}`)}
+                      >
+                        {sku} ↗
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Split Proposal Desk */}
+      <section className="oem-desk-section" id="custom-configurator">
+        <div className="container">
+          <div className="oem-desk-grid">
+            <aside className="oem-desk-summary">
+              <span className="oem-eyebrow" style={{ color: '#FDE68A' }}>Direct Factory Desk</span>
+              <h2>Get Your Free 3D Mockup in 24 Hours</h2>
+              <p>
+                Nagpur wholesale hub serving hotels, cloud kitchens &amp; retail chains across Central India.
+              </p>
+
+              <div className="oem-summary-box">
+                <div><span>Active Mockup</span><strong>{displayBrand}</strong></div>
+                <div><span>Palette</span><strong>{palette.name}</strong></div>
+                <div><span>Print Finish</span><strong>{finish.label}</strong></div>
+                <div><span>Starter MOQ</span><strong>500 Sets</strong></div>
+              </div>
+
+              <div className="oem-desk-contact">
+                <span>📞 +91 8378965139</span>
+                <span>🧾 GSTIN: 27AVPPT8792E1ZN</span>
+              </div>
+            </aside>
+
+            <div className="oem-desk-form-wrap">
+              {formSubmitted ? (
+                <div className="configurator-success-state">
+                  <div className="success-icon-disc">✅</div>
+                  <h3>Custom OEM Brief Sent to WhatsApp!</h3>
+                  <p>
+                    Thank you, <strong>{customFormState.businessName}</strong>. Our Nagpur packaging team will reply to <strong>{customFormState.phone}</strong> with your 3D die-line &amp; pricing.
+                  </p>
+                  <div className="success-actions-row">
+                    <button
+                      type="button"
+                      className="btn-pill btn-pill-coral"
+                      onClick={() => setFormSubmitted(false)}
+                    >
+                      Configure Another Brand
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form className="configurator-form-grid" onSubmit={handleSubmitCustomQuote}>
+                  <div className="form-group">
+                    <label htmlFor="cfg-biz-name">Brand / Business Name *</label>
+                    <input
+                      id="cfg-biz-name"
+                      type="text"
+                      required
+                      placeholder="e.g. Aroma Roasters"
+                      value={customFormState.businessName}
+                      onChange={(e) => setCustomFormState({ ...customFormState, businessName: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="cfg-person">Contact Name *</label>
+                    <input
+                      id="cfg-person"
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      value={customFormState.contactPerson}
+                      onChange={(e) => setCustomFormState({ ...customFormState, contactPerson: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="cfg-phone">WhatsApp / Phone *</label>
+                    <input
+                      id="cfg-phone"
+                      type="tel"
+                      required
+                      placeholder="+91 98XXXXXXXX"
+                      value={customFormState.phone}
+                      onChange={(e) => setCustomFormState({ ...customFormState, phone: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="cfg-email">Email</label>
+                    <input
+                      id="cfg-email"
+                      type="email"
+                      placeholder="orders@brand.com"
+                      value={customFormState.email}
+                      onChange={(e) => setCustomFormState({ ...customFormState, email: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="cfg-prod-type">Packaging Type</label>
+                    <select
+                      id="cfg-prod-type"
+                      value={customFormState.productType}
+                      onChange={(e) => setCustomFormState({ ...customFormState, productType: e.target.value })}
+                    >
+                      <option value="printed-paper">Printed Bags, Cups &amp; Boxes</option>
+                      <option value="embossed-bagasse">Embossed Bagasse Plates</option>
+                      <option value="spout-pouches">100°C Spout Tea Pouches</option>
+                      <option value="tamper-containers">Meal Bowls &amp; Printed Lids</option>
+                      <option value="hotel-amenities">Private Label Hotel Amenities</option>
+                      <option value="full-turnkey">Full Turnkey Suite</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="cfg-volume">Monthly Volume</label>
+                    <select
+                      id="cfg-volume"
+                      value={customFormState.monthlyVolume}
+                      onChange={(e) => setCustomFormState({ ...customFormState, monthlyVolume: e.target.value })}
+                    >
+                      <option value="500-2000">500 – 2,000 sets</option>
+                      <option value="2000-10000">2,000 – 10,000 sets</option>
+                      <option value="10000-50000">10,000 – 50,000 sets</option>
+                      <option value="50000+">50,000+ sets / mo</option>
+                    </select>
+                  </div>
+                  <div className="form-group full-width">
+                    <label htmlFor="cfg-details">Notes &amp; Specifications</label>
+                    <textarea
+                      id="cfg-details"
+                      rows="3"
+                      placeholder="Sizes, colors, delivery location, or logo notes..."
+                      value={customFormState.brandingDetails}
+                      onChange={(e) => setCustomFormState({ ...customFormState, brandingDetails: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-submit-row full-width">
+                    <button type="submit" className="btn-pill btn-pill-coral btn-lg">
+                      Send Brief &amp; Open WhatsApp →
+                    </button>
+                  </div>
+                </form>
               )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Real Client Case Studies & Portfolio Showcase */}
-      <section className="client-portfolio-section" id="client-showcase">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="section-eyebrow">Proven Institutional Track Record</span>
-            <h2 className="section-title">Real Client Custom Packaging Showcase</h2>
-            <p className="section-subtitle">
-              See actual custom packaging suites engineered by Renuka Designers Villa for leading cloud kitchens, chai chains, and bakeries.
-            </p>
-          </div>
-
-          <div className="client-portfolio-grid">
-            {CLIENT_CASE_STUDIES.map((study) => (
-              <div key={study.id} className="client-case-card">
-                <div 
-                  className="client-case-image-box"
-                  onClick={() => setActiveProjectModal(study)}
-                  title="Click to view high-resolution photo"
-                >
-                  <img 
-                    src={study.image} 
-                    alt={`${study.name} Custom Packaging manufactured by RDV`}
-                    className="client-case-img"
-                    loading="lazy"
-                  />
-                  <div className="case-overlay-pill" style={{ borderColor: study.badgeColor }}>
-                    <span>{study.clientLocation}</span>
-                  </div>
-                  <div className="case-zoom-hint">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                    <span>Click to Zoom</span>
-                  </div>
-                </div>
-
-                <div className="client-case-body">
-                  <div className="case-meta-row">
-                    <span className="case-industry-tag">{study.industry}</span>
-                    <span className="case-moq-tag">MOQ: {study.moq}</span>
-                  </div>
-
-                  <h3 className="case-title">{study.name}</h3>
-                  <p className="case-tagline">"{study.tagline}"</p>
-
-                  <div className="case-items-list">
-                    <strong>Custom Manufactured Deliverables:</strong>
-                    <ul>
-                      {study.itemsProduced.map((item, idx) => (
-                        <li key={idx}>
-                          <span className="check-icon">✔</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="case-card-actions">
-                    <button 
-                      type="button"
-                      className="btn-pill btn-pill-coral btn-sm"
-                      onClick={() => handleSelectCaseStudyForConfig(study)}
-                    >
-                      <span>Inquire This Setup</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-                    </button>
-                    <a 
-                      href={`https://wa.me/918378965139?text=Hello%20RDV,%20I%20am%20interested%20in%20custom%20packaging%20like%20${encodeURIComponent(study.name)}.`}
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="btn-pill btn-pill-outline-white btn-sm"
-                    >
-                      WhatsApp
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* OEM Capabilities Pillars */}
-      <section className="oem-capabilities-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="section-eyebrow">Factory Capabilities</span>
-            <h2 className="section-title">End-to-End Customization Services</h2>
-            <p className="section-subtitle">
-              From precision mold debossing to full-color flexographic printing and stand-up spout pouch fabrication.
-            </p>
-          </div>
-
-          <div className="oem-pillars-grid">
-            <div className="oem-card">
-              <div className="oem-icon-circle">🏷️</div>
-              <h3>Logo Embossing on Bagasse</h3>
-              <p>
-                Have your restaurant or club monogram precision debossed directly into the rim or base of sugarcane bagasse plates and thalis with high-temperature precision molds.
-              </p>
-              <ul className="oem-card-list">
-                <li>Permanent thermal debossing</li>
-                <li>Zero toxic ink or solvents</li>
-                <li>Low MOQ for annual contracts</li>
-              </ul>
-            </div>
-
-            <div className="oem-card">
-              <div className="oem-icon-circle">📦</div>
-              <h3>Multi-Color Printed Paper Packaging</h3>
-              <p>
-                Custom flexographic and offset printing for kraft paper carry bags, biryani boxes, pizza boxes, Asian noodle wok tubs, and bakery boxes using certified food-safe inks.
-              </p>
-              <ul className="oem-card-list">
-                <li>Full 4-color Pantone matching</li>
-                <li>Twisted and flat handle paper bags</li>
-                <li>Steam-vented corrugated food boxes</li>
-              </ul>
-            </div>
-
-            <div className="oem-card">
-              <div className="oem-icon-circle">☕</div>
-              <h3>Kettle Tea Spout Delivery Pouches</h3>
-              <p>
-                Specialized stand-up liquid pouches with screw caps and carry handles designed to keep tea and soups boiling hot for 45+ minutes during bike delivery.
-              </p>
-              <ul className="oem-card-list">
-                <li>100% leakproof barrier foil structure</li>
-                <li>Holds boiling hot tea up to 100°C</li>
-                <li>Zero spills for high-volume tea deliveries</li>
-              </ul>
-            </div>
-
-            <div className="oem-card">
-              <div className="oem-icon-circle">🏨</div>
-              <h3>Private Label Hotel Amenities</h3>
-              <p>
-                Customized guest room amenities with custom boxed packaging, eco foil embossing, or kraft paper pouches tailored to 4-star and 5-star brand identity manuals.
-              </p>
-              <ul className="oem-card-list">
-                <li>Customized dental, shaving & vanity kits</li>
-                <li>Laser engraved wooden hangers</li>
-                <li>Hotel branded non-woven slippers</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Industry Solutions Switcher */}
-      <section className="industry-solutions-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="section-eyebrow">Tailored Programs</span>
-            <h2 className="section-title">Specialized Packages by Sector</h2>
-            <p className="section-subtitle">
-              Select your sector to view recommended product bundles and institutional support.
-            </p>
-          </div>
-
-          <div className="industry-tabs-scroll">
-            {industries.map(ind => (
-              <button
-                key={ind.id}
-                type="button"
-                className={`industry-tab-btn ${selectedIndustry === ind.id ? 'active' : ''}`}
-                onClick={() => setSelectedIndustry(ind.id)}
-              >
-                <span className="ind-tab-icon">{ind.icon}</span>
-                <span className="ind-tab-name">{ind.name}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="industry-showcase-box">
-            <div className="industry-showcase-left">
-              <div className="ind-icon-badge">{currentInd.icon}</div>
-              <h3 className="ind-title">{currentInd.name}</h3>
-              <p className="ind-tagline">{currentInd.tagline}</p>
-
-              <h4 className="ind-subheading">Key Sector Advantages:</h4>
-              <ul className="ind-highlights-list">
-                {currentInd.highlights.map((item, idx) => (
-                  <li key={idx}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="industry-showcase-right">
-              <h4 className="ind-subheading">Core Recommended Bundle:</h4>
-              <div className="ind-recommended-items">
-                {currentInd.recommendedItems.map((prod, idx) => (
-                  <div key={idx} className="ind-item-pill">
-                    <span className="pill-check">✔</span>
-                    <span className="pill-title">{prod}</span>
-                    <button 
-                      type="button"
-                      className="pill-rfq-btn"
-                      onClick={() => onSelectProductForQuote(`${currentInd.name} Package: ${prod}`)}
-                    >
-                      Request RFQ
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              <div className="ind-action-banner">
-                <p>Ready to streamline supply for your {currentInd.name}?</p>
-                <button 
-                  type="button" 
-                  className="btn-pill btn-pill-coral"
-                  onClick={() => onSelectProductForQuote(`Turnkey Supply Contract for ${currentInd.name}`)}
-                >
-                  Get Sector Contract Pricing
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Custom Order Configurator Form */}
-      <section className="custom-configurator-section" id="custom-configurator">
-        <div className="container">
-          <div className="configurator-card">
-            <div className="section-header text-center">
-              <span className="section-eyebrow">Institutional Contract Desk</span>
-              <h2 className="section-title">Configure Your Custom OEM Specification</h2>
-              <p className="section-subtitle">
-                Submit your monthly volume requirements and branding preferences. Our technical team responds with 3D die-line mockups and direct factory discount tiers within 24 hours.
-              </p>
-            </div>
-
-            {formSubmitted ? (
-              <div className="configurator-success-state">
-                <div className="success-icon-disc">✅</div>
-                <h3>Custom OEM Inquiry Received!</h3>
-                <p>
-                  Thank you for contacting Renuka Designers Villa. Our technical team is reviewing your volume request for <strong>{customFormState.businessName}</strong> and will connect via WhatsApp / Phone shortly at <strong>{customFormState.phone}</strong>.
-                </p>
-                <div className="success-actions-row">
-                  <button 
-                    type="button" 
-                    className="btn-pill btn-pill-coral"
-                    onClick={() => setFormSubmitted(false)}
-                  >
-                    Submit Another Request
-                  </button>
-                  <a 
-                    href="https://wa.me/918378965139?text=Hello%20RDV,%20I%20have%20submitted%20a%20custom%20OEM%20request%20on%20your%20website%20and%20would%20like%20to%20discuss%20specifications."
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="btn-pill btn-pill-outline-white"
-                  >
-                    Chat on WhatsApp Now
-                  </a>
-                </div>
-              </div>
-            ) : (
-              <form className="configurator-form-grid" onSubmit={handleSubmitCustomQuote}>
-                <div className="form-group">
-                  <label htmlFor="cfg-biz-name">Business / Establishment Name *</label>
-                  <input 
-                    id="cfg-biz-name"
-                    type="text" 
-                    required 
-                    placeholder="e.g. Biryani Hub / Cafe Terrace" 
-                    value={customFormState.businessName}
-                    onChange={(e) => setCustomFormState({...customFormState, businessName: e.target.value})}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="cfg-person">Contact Person *</label>
-                  <input 
-                    id="cfg-person"
-                    type="text" 
-                    required 
-                    placeholder="e.g. Rajesh Sharma (Purchase Manager)" 
-                    value={customFormState.contactPerson}
-                    onChange={(e) => setCustomFormState({...customFormState, contactPerson: e.target.value})}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="cfg-phone">WhatsApp / Phone Number *</label>
-                  <input 
-                    id="cfg-phone"
-                    type="tel" 
-                    required 
-                    placeholder="+91 98XXXXXXXX" 
-                    value={customFormState.phone}
-                    onChange={(e) => setCustomFormState({...customFormState, phone: e.target.value})}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="cfg-email">Corporate Email Address</label>
-                  <input 
-                    id="cfg-email"
-                    type="email" 
-                    placeholder="purchase@yourbrand.com" 
-                    value={customFormState.email}
-                    onChange={(e) => setCustomFormState({...customFormState, email: e.target.value})}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="cfg-prod-type">Desired Customization Type</label>
-                  <select 
-                    id="cfg-prod-type"
-                    value={customFormState.productType}
-                    onChange={(e) => setCustomFormState({...customFormState, productType: e.target.value})}
-                  >
-                    <option value="printed-paper">Custom Printed Kraft Bags, Cups & Boxes</option>
-                    <option value="embossed-bagasse">Custom Embossed Bagasse Plates & Thalis</option>
-                    <option value="spout-pouches">Stand-Up Kettle Tea Spout Delivery Pouches</option>
-                    <option value="tamper-containers">Tamper-Proof Meal Containers with Printed Lids</option>
-                    <option value="hotel-amenities">Private Label Hotel & Room Amenities</option>
-                    <option value="full-turnkey">Full Turnkey Takeaway & Packaging Line</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="cfg-volume">Estimated Monthly Consumption</label>
-                  <select 
-                    id="cfg-volume"
-                    value={customFormState.monthlyVolume}
-                    onChange={(e) => setCustomFormState({...customFormState, monthlyVolume: e.target.value})}
-                  >
-                    <option value="500-2000">500 – 2,000 sets (Starter Trial Tier)</option>
-                    <option value="2000-10000">2,000 – 10,000 sets / month</option>
-                    <option value="10000-50000">10,000 – 50,000 sets / month (Wholesale Tier)</option>
-                    <option value="50000-200000">50,000 – 2,00,000 sets / month (Contract OEM Tier)</option>
-                    <option value="200000+">2,00,000+ sets / month (National Distributor)</option>
-                  </select>
-                </div>
-
-                <div className="form-group full-width">
-                  <label htmlFor="cfg-details">Branding Specifications or Special Requirements</label>
-                  <textarea 
-                    id="cfg-details"
-                    rows="3" 
-                    placeholder="Provide details about your logo debossing, required plate compartments (e.g. 3CP or 5CP), color codes, or delivery schedules..."
-                    value={customFormState.brandingDetails}
-                    onChange={(e) => setCustomFormState({...customFormState, brandingDetails: e.target.value})}
-                  />
-                </div>
-
-                <div className="form-submit-row full-width">
-                  <button type="submit" className="btn-pill btn-pill-coral btn-lg">
-                    <span>Submit Specification for Direct Factory Proposal</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </button>
-                  <p className="form-security-note">🔒 Strictly confidential B2B data. Direct Nagpur factory pricing guaranteed.</p>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Lightbox Modal */}
-      {activeProjectModal && (
-        <div className="custom-lightbox-backdrop" onClick={() => setActiveProjectModal(null)}>
-          <div className="custom-lightbox-content" onClick={(e) => e.stopPropagation()}>
-            <button 
-              type="button" 
-              className="lightbox-close-btn"
-              onClick={() => setActiveProjectModal(null)}
-              aria-label="Close image zoom"
-            >
-              ✕
-            </button>
-            <img 
-              src={activeProjectModal.image} 
-              alt={activeProjectModal.name} 
-              className="lightbox-img" 
-            />
-            <div className="lightbox-caption">
-              <strong>{activeProjectModal.name}</strong> ({activeProjectModal.clientLocation}) — {activeProjectModal.tagline}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Interactive 3D Focus Mode for Client Packaging Suites */}
+      <Product3DFocusModal
+        product={focusedSuite}
+        siblings={focusSuites}
+        sizesLabel="Client Packaging Suites"
+        primaryLabel="WhatsApp Setup ↗"
+        secondaryLabel="Request Quote"
+        onSelectProduct={setFocusedSuite}
+        onClose={() => setFocusedSuite(null)}
+        onRequestQuote={(label) => jumpToFormWithNote(`Inspired by ${label}. Please share MOQ pricing & 3D mockup.`)}
+      />
     </div>
   );
 }

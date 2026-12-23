@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { SiteContentProvider, useSiteContent } from './context/SiteContentContext';
 import MotionLayer from './components/MotionLayer';
+import { MOTION_EASE } from './components/motion/MotionPrimitives';
 import Navbar from './components/Navbar';
 import WebsitePreloader from './components/WebsitePreloader';
+import SpecialBannerModal from './components/SpecialBannerModal';
 import Hero from './components/Hero';
 import CertificationsTicker from './components/CertificationsTicker';
 import SmartDesignSlider from './components/SmartDesignSlider';
@@ -20,20 +25,62 @@ import FloatingActions from './components/FloatingActions';
 import SampleKitModal from './components/SampleKitModal';
 import CustomBrandingShowcase from './components/CustomBrandingShowcase';
 
-// Dedicated New Pages
+// Dedicated Pages (inner pages kept as-is)
 import ProductsPage from './pages/ProductsPage';
 import SustainabilityPage from './pages/SustainabilityPage';
 import CustomSolutionsPage from './pages/CustomSolutionsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import AuthPage from './pages/AuthPage';
+import AdminPage from './pages/AdminPage';
 
-export default function App() {
-  // Page routing: 'home' | 'products' | 'sustainability' | 'custom-solutions' | 'about' | 'contact'
+const VALID_PAGES = [
+  'products',
+  'sustainability',
+  'custom-solutions',
+  'about',
+  'contact',
+  'admin',
+  'login',
+  'dashboard',
+];
+
+const pageTransitionVariants = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -12 },
+};
+
+function ProtectedAdminRoute({ onNavigatePage }) {
+  const { isAuthenticated, isAdmin, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div style={{ minHeight: '70vh', display: 'grid', placeItems: 'center', paddingTop: 68, color: 'var(--saas-muted)' }}>
+        Verifying administrator session...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !isAdmin) {
+    return (
+      <AuthPage
+        onSuccess={() => onNavigatePage('admin')}
+        onBackHome={() => onNavigatePage('home')}
+      />
+    );
+  }
+
+  return <AdminPage onNavigatePage={onNavigatePage} />;
+}
+
+function AppShell() {
+  const { siteConfig } = useSiteContent();
+  const sections = siteConfig.sections;
+
   const [currentPage, setCurrentPage] = useState(() => {
     const hash = window.location.hash.replace(/^#\/?/, '');
-    if (['products', 'sustainability', 'custom-solutions', 'about', 'contact'].includes(hash)) {
-      return hash;
-    }
+    if (VALID_PAGES.includes(hash)) return hash === 'dashboard' || hash === 'login' ? 'admin' : hash;
     return 'home';
   });
 
@@ -41,14 +88,23 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [isSampleKitOpen, setIsSampleKitOpen] = useState(false);
   const [preloaderTrigger, setPreloaderTrigger] = useState(0);
+  const [preloaderDone, setPreloaderDone] = useState(false);
 
   // Sync hash with browser history Back/Forward
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace(/^#\/?/, '');
-      if (['products', 'sustainability', 'custom-solutions', 'about', 'contact'].includes(hash)) {
-        setCurrentPage(hash);
-      } else if (!hash || hash === 'home' || hash === 'inquiry' || hash === 'why-rdv' || hash === 'sectors' || hash === 'testimonials' || hash === 'certifications') {
+      if (VALID_PAGES.includes(hash)) {
+        setCurrentPage(hash === 'dashboard' || hash === 'login' ? 'admin' : hash);
+      } else if (
+        !hash ||
+        hash === 'home' ||
+        hash === 'inquiry' ||
+        hash === 'why-rdv' ||
+        hash === 'sectors' ||
+        hash === 'testimonials' ||
+        hash === 'certifications'
+      ) {
         setCurrentPage('home');
       }
     };
@@ -58,15 +114,14 @@ export default function App() {
   }, []);
 
   const navigateToPage = (pageId, sectionAnchor = null) => {
-    setCurrentPage(pageId);
-    window.location.hash = pageId === 'home' ? (sectionAnchor || '') : `#/${pageId}`;
+    const resolved = pageId === 'dashboard' || pageId === 'login' ? 'admin' : pageId;
+    setCurrentPage(resolved);
+    window.location.hash = resolved === 'home' ? (sectionAnchor || '') : `#/${resolved}`;
     if (sectionAnchor) {
       setTimeout(() => {
         const el = document.querySelector(sectionAnchor);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 150);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 280);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -80,10 +135,8 @@ export default function App() {
     }
     setTimeout(() => {
       const formElement = document.getElementById('inquiry');
-      if (formElement) {
-        formElement.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 150);
+      if (formElement) formElement.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
   };
 
   const handleSelectCategory = (categoryId) => {
@@ -92,140 +145,217 @@ export default function App() {
 
   const handleReplayPreloader = () => {
     sessionStorage.removeItem('rdv_preloader_viewed');
-    setPreloaderTrigger(prev => prev + 1);
+    setPreloaderTrigger((prev) => prev + 1);
   };
 
+  const isAdminView = currentPage === 'admin';
+
   return (
-    <div className="rdv-app-wrapper">
-      {/* Global Motion System: scroll progress, cursor, reveals */}
-      <MotionLayer />
-      {/* First-time Website Loading Animation */}
-      <WebsitePreloader 
-        key={preloaderTrigger}
-        forceShow={preloaderTrigger > 0} 
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="rdv-app-wrapper">
+        <MotionLayer />
 
-      {/* Global Navigation Bar (Exact Previous Visual Version + Page Routing) */}
-      <Navbar 
-        onNavigatePage={navigateToPage}
-        onOpenSampleKit={() => setIsSampleKitOpen(true)} 
-        onSelectCategory={handleSelectCategory}
-        currentPage={currentPage}
-      />
+        <WebsitePreloader
+          key={preloaderTrigger}
+          forceShow={preloaderTrigger > 0}
+          onFinish={() => setPreloaderDone(true)}
+        />
 
-      <main className="main-content-area">
-        {/* Page View 1: Home Landing Page */}
-        {currentPage === 'home' && (
-          <div className="home-view-wrapper page-motion-enter">
-            <Hero onOpenSampleKit={() => setIsSampleKitOpen(true)} />
-            <CertificationsTicker />
-            <SmartDesignSlider 
-              onSelectCategory={(catId) => {
-                setActiveCategory(catId);
-                navigateToPage('products');
-              }} 
-            />
-            <CoralWaveSection />
-            <CaterStrip />
-            {/* Minimal Curated Featured Products + CTA to Dedicated Products Page */}
-            <ProductCatalog 
-              onSelectProductForQuote={handleSelectProductForQuote}
-              externalCategory={activeCategory}
-              onCategoryChange={setActiveCategory}
-              onViewAllProducts={() => navigateToPage('products')}
-            />
-            {/* 4 Pillars Of Operational Excellence (Wholesale, Logistics, Eco-Standards, Custom Brand Printing) */}
-            <PillarsSection />
-            {/* 🔥 Custom-Branded Packaging & Private-Label Tableware Showcase */}
-            <CustomBrandingShowcase 
-              onSelectProductForQuote={handleSelectProductForQuote}
-              onOpenSampleKit={() => setIsSampleKitOpen(true)}
-              onNavigateCustomPage={() => navigateToPage('custom-solutions')}
-            />
-            {/* Dedicated Certifications & Regulatory Lab Standards Showcase */}
-            <CertificationsShowcase 
-              onOpenSampleKit={() => setIsSampleKitOpen(true)} 
-            />
-            {/* Verified Hoteliers & Caterers Testimonials Section */}
-            <TestimonialsSection />
-            <ImpactCalculator />
-            <ShowroomGallery />
-            <InquiryForm prefilledProduct={prefilledProduct} />
-            <LocationMap />
-          </div>
+        <SpecialBannerModal
+          ready={preloaderDone}
+          disabled={isAdminView}
+        />
+
+        <Navbar
+          onNavigatePage={navigateToPage}
+          onOpenSampleKit={() => setIsSampleKitOpen(true)}
+          onSelectCategory={handleSelectCategory}
+          currentPage={currentPage}
+        />
+
+        <main className="main-content-area">
+          <AnimatePresence mode="wait">
+            {currentPage === 'home' && (
+              <motion.div
+                key="home"
+                className="home-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.34, ease: MOTION_EASE }}
+              >
+                <Hero onOpenSampleKit={() => setIsSampleKitOpen(true)} />
+                {sections.ticker !== false && <CertificationsTicker />}
+                {sections.smartDesign !== false && (
+                  <SmartDesignSlider
+                    onSelectCategory={(catId) => {
+                      setActiveCategory(catId);
+                      navigateToPage('products');
+                    }}
+                  />
+                )}
+                {sections.ecoWave !== false && <CoralWaveSection />}
+                {sections.sectors !== false && <CaterStrip />}
+                {sections.catalog !== false && (
+                  <ProductCatalog
+                    onSelectProductForQuote={handleSelectProductForQuote}
+                    externalCategory={activeCategory}
+                    onCategoryChange={setActiveCategory}
+                    onViewAllProducts={() => navigateToPage('products')}
+                  />
+                )}
+                {sections.pillars !== false && <PillarsSection />}
+                {sections.customBranding !== false && (
+                  <CustomBrandingShowcase
+                    onSelectProductForQuote={handleSelectProductForQuote}
+                    onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                    onNavigateCustomPage={() => navigateToPage('custom-solutions')}
+                  />
+                )}
+                {sections.certifications !== false && (
+                  <CertificationsShowcase
+                    onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                  />
+                )}
+                {sections.testimonials !== false && <TestimonialsSection />}
+                {sections.impactCalculator !== false && <ImpactCalculator />}
+                {sections.showroom !== false && <ShowroomGallery />}
+                {sections.inquiry !== false && <InquiryForm prefilledProduct={prefilledProduct} />}
+                {sections.map !== false && <LocationMap />}
+              </motion.div>
+            )}
+
+            {currentPage === 'products' && (
+              <motion.div
+                key="products"
+                className="page-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.34, ease: MOTION_EASE }}
+              >
+                <ProductsPage
+                  initialCategory={activeCategory}
+                  onSelectProductForQuote={handleSelectProductForQuote}
+                  onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                />
+              </motion.div>
+            )}
+
+            {currentPage === 'sustainability' && (
+              <motion.div
+                key="sustainability"
+                className="page-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.34, ease: MOTION_EASE }}
+              >
+                <SustainabilityPage
+                  onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                  onNavigateInquiry={() => navigateToPage('home', '#inquiry')}
+                />
+              </motion.div>
+            )}
+
+            {currentPage === 'custom-solutions' && (
+              <motion.div
+                key="custom-solutions"
+                className="page-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.34, ease: MOTION_EASE }}
+              >
+                <CustomSolutionsPage
+                  onSelectProductForQuote={handleSelectProductForQuote}
+                  onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                />
+              </motion.div>
+            )}
+
+            {currentPage === 'about' && (
+              <motion.div
+                key="about"
+                className="page-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.34, ease: MOTION_EASE }}
+              >
+                <AboutPage
+                  onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                  onNavigateInquiry={() => navigateToPage('home', '#inquiry')}
+                  onSelectProductForQuote={handleSelectProductForQuote}
+                />
+              </motion.div>
+            )}
+
+            {currentPage === 'contact' && (
+              <motion.div
+                key="contact"
+                className="page-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.34, ease: MOTION_EASE }}
+              >
+                <ContactPage
+                  onOpenSampleKit={() => setIsSampleKitOpen(true)}
+                />
+              </motion.div>
+            )}
+
+            {currentPage === 'admin' && (
+              <motion.div
+                key="admin"
+                className="page-view-wrapper"
+                variants={pageTransitionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.3, ease: MOTION_EASE }}
+              >
+                <ProtectedAdminRoute onNavigatePage={navigateToPage} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+
+        {!isAdminView && (
+          <Footer
+            onNavigatePage={navigateToPage}
+            onSelectCategory={handleSelectCategory}
+            onReplayPreloader={handleReplayPreloader}
+            onOpenSampleKit={() => setIsSampleKitOpen(true)}
+          />
         )}
 
-        {/* Page View 2: Dedicated Products Page */}
-        {currentPage === 'products' && (
-          <div className="page-view-wrapper page-motion-enter">
-            <ProductsPage 
-              initialCategory={activeCategory}
-              onSelectProductForQuote={handleSelectProductForQuote}
-              onOpenSampleKit={() => setIsSampleKitOpen(true)}
-            />
-          </div>
+        {!isAdminView && (
+          <FloatingActions onOpenSampleKit={() => setIsSampleKitOpen(true)} />
         )}
 
-        {/* Page View 3: Dedicated Sustainability Page */}
-        {currentPage === 'sustainability' && (
-          <div className="page-view-wrapper fade-in-page">
-            <SustainabilityPage 
-              onOpenSampleKit={() => setIsSampleKitOpen(true)}
-              onNavigateInquiry={() => {
-                navigateToPage('home', '#inquiry');
-              }}
-            />
-          </div>
-        )}
+        <SampleKitModal
+          isOpen={isSampleKitOpen}
+          onClose={() => setIsSampleKitOpen(false)}
+        />
+      </div>
+    </MotionConfig>
+  );
+}
 
-        {/* Page View 4: Dedicated Custom OEM Solutions Page */}
-        {currentPage === 'custom-solutions' && (
-          <div className="page-view-wrapper fade-in-page">
-            <CustomSolutionsPage 
-              onSelectProductForQuote={handleSelectProductForQuote}
-              onOpenSampleKit={() => setIsSampleKitOpen(true)}
-            />
-          </div>
-        )}
-
-        {/* Page View 5: Dedicated About Us Page */}
-        {currentPage === 'about' && (
-          <div className="page-view-wrapper fade-in-page">
-            <AboutPage 
-              onOpenSampleKit={() => setIsSampleKitOpen(true)}
-              onNavigateInquiry={() => {
-                navigateToPage('home', '#inquiry');
-              }}
-            />
-          </div>
-        )}
-
-        {/* Page View 6: Dedicated Contact & Wholesale Desk Page */}
-        {currentPage === 'contact' && (
-          <div className="page-view-wrapper fade-in-page">
-            <ContactPage 
-              onOpenSampleKit={() => setIsSampleKitOpen(true)}
-            />
-          </div>
-        )}
-      </main>
-
-      {/* Global Useful Footer */}
-      <Footer 
-        onNavigatePage={navigateToPage}
-        onSelectCategory={handleSelectCategory}
-        onReplayPreloader={handleReplayPreloader}
-        onOpenSampleKit={() => setIsSampleKitOpen(true)}
-      />
-
-      {/* Persistent Floating Quick Action Bar */}
-      <FloatingActions onOpenSampleKit={() => setIsSampleKitOpen(true)} />
-
-      {/* Sample Kit Presentation Modal */}
-      <SampleKitModal 
-        isOpen={isSampleKitOpen} 
-        onClose={() => setIsSampleKitOpen(false)} 
-      />
-    </div>
+export default function App() {
+  return (
+    <AuthProvider>
+      <SiteContentProvider>
+        <AppShell />
+      </SiteContentProvider>
+    </AuthProvider>
   );
 }

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { ScrollReveal } from './motion/MotionPrimitives';
+import { apiClient } from '../lib/apiClient';
 
 export default function InquiryForm({ prefilledProduct }) {
   const [formData, setFormData] = useState({
@@ -13,6 +15,8 @@ export default function InquiryForm({ prefilledProduct }) {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [receiptId, setReceiptId] = useState('');
 
   useEffect(() => {
     if (prefilledProduct) {
@@ -26,22 +30,22 @@ export default function InquiryForm({ prefilledProduct }) {
   const handleChange = (e) => {
     const { id, value } = e.target;
     setFormData(prev => ({ ...prev, [id]: value }));
+    if (errorMsg) setErrorMsg('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setErrorMsg('');
 
     try {
-      // 1. Post to Node.js backend & Supabase
-      await fetch('http://localhost:5001/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      }).catch(err => console.log('Backend notification:', err));
+      // 1. Secure validated POST via Vite proxy / same-origin API
+      const res = await apiClient.post('/inquiries', formData);
+      setReceiptId(res?.data?.id || '');
 
-      // 2. Generate WhatsApp URL
+      // 2. Generate WhatsApp dispatch URL safely
       const msg = `*New Wholesale Inquiry - RDV Tableware Portal*%0A%0A` +
+        `Ref ID: ${encodeURIComponent(res?.data?.id || 'pending')}%0A` +
         `👤 *Contact Person:* ${encodeURIComponent(formData.fullName)}%0A` +
         `📞 *Phone:* ${encodeURIComponent(formData.phone)}%0A` +
         `🏢 *Business / Venue:* ${encodeURIComponent(formData.businessName)}%0A` +
@@ -51,11 +55,12 @@ export default function InquiryForm({ prefilledProduct }) {
         `📝 *Specific Requirements:* ${encodeURIComponent(formData.notes)}`;
 
       const whatsappUrl = `https://wa.me/918378965139?text=${msg}`;
-      window.open(whatsappUrl, '_blank');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
+        setReceiptId('');
         setFormData({
           fullName: '',
           phone: '',
@@ -65,35 +70,42 @@ export default function InquiryForm({ prefilledProduct }) {
           orderVolume: 'Sample Pack (First Order Testing)',
           notes: ''
         });
-      }, 5000);
+      }, 6000);
     } catch (err) {
-      console.error(err);
+      setErrorMsg(err.message || 'Unable to submit inquiry. Please verify your details.');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <section className="inquiry-section" id="inquiry">
+    <section className="inquiry-section section-flow" id="inquiry">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Institutional Quotations</span>
+        <ScrollReveal variant="up" className="section-header">
+          <div className="section-flow-label">Institutional Quotations</div>
           <h2 className="section-title">Request a Sample Kit or Wholesale Quote</h2>
           <p className="section-subtitle">
             Get direct distributor wholesale rates, custom logo branding, and fast delivery across Nagpur and Vidarbha.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="inquiry-grid">
           {/* Contact Information Card */}
-          <div className="inquiry-info-card">
+          <ScrollReveal variant="left" className="inquiry-info-card spotlight-card">
             <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#A5D6A7', fontWeight: 700 }}>
               Direct Wholesale Office
             </span>
             <h3 style={{ fontSize: '1.7rem', margin: '14px 0 12px' }}>Renuka Designers Villa</h3>
             <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.94rem', lineHeight: 1.6 }}>
-              We supply institutional restaurants, hotels, banquet halls, cloud kitchens, and hospitals with factory-sealed cartons and bespoke branding options.
+              Direct distributor wholesale pricing, custom OEM branding, and fast dispatch across Central India.
             </p>
+
+            <div className="vp-inquiry-pills">
+              <div className="vp-inq-pill"><strong>24h</strong><span>Quote Reply</span></div>
+              <div className="vp-inq-pill"><strong>500</strong><span>OEM MOQ</span></div>
+              <div className="vp-inq-pill"><strong>GST</strong><span>Full Credit</span></div>
+              <div className="vp-inq-pill"><strong>48h</strong><span>Dispatch</span></div>
+            </div>
 
             <div className="contact-info-list">
               <div className="contact-info-item">
@@ -133,10 +145,20 @@ export default function InquiryForm({ prefilledProduct }) {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Form Card */}
-          <div className="inquiry-form-card">
+          <ScrollReveal variant="right" delay={0.1} className="inquiry-form-card spotlight-card">
+            {errorMsg && (
+              <div className="auth-alert auth-alert-error" role="alert">
+                {errorMsg}
+              </div>
+            )}
+            {submitted && receiptId && (
+              <div className="auth-alert auth-alert-success" role="status">
+                Secured RFQ saved! Tracking ID: <strong>{receiptId}</strong>
+              </div>
+            )}
             <form onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="form-group">
@@ -255,7 +277,7 @@ export default function InquiryForm({ prefilledProduct }) {
                 )}
               </button>
             </form>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

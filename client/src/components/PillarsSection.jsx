@@ -1,98 +1,127 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import stackImg from '../assets/rdv-tableware-stack.jpg';
-
-const staggerClasses = ['delay-100', 'delay-200', 'delay-300', 'delay-400'];
+import smartPlateImg from '../assets/rdv-smart-compartment-plate.jpg';
+import bakeryImg from '../assets/visuals/sector-bakery.jpg';
+import { ScrollReveal, MOTION_EASE } from './motion/MotionPrimitives';
 
 export default function PillarsSection() {
-  const advantages = [
-    {
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="18" x2="12" y2="20"/><line x1="12" y1="4" x2="12" y2="6"/>
-        </svg>
-      ),
-      title: 'Factory Wholesale Pricing',
-      desc: 'Direct distributor prices with bulk tier discounts for high-volume restaurants and caterers.'
-    },
-    {
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-        </svg>
-      ),
-      title: 'Fast Central India Logistics',
-      desc: 'Strategically located warehouse in Nagpur ensuring prompt, reliable order dispatches.'
-    },
-    {
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-      ),
-      title: '100% Certified Eco-Standards',
-      desc: 'Free of carcinogenic coatings, BPA, or micro-plastics. Safe for all foods.'
-    },
-    {
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-        </svg>
-      ),
-      title: 'Custom Brand Printing',
-      desc: 'Bespoke logo printing on pizza boxes, paper bags, burger boxes, and amenity kits.'
-    }
+  const comparisons = [
+    { label: 'Heat Tolerance', rdvLabel: '140°C Safe', plasticLabel: '65°C Melts', rdvPct: 96, plasticPct: 42 },
+    { label: 'Soil Breakdown Speed', rdvLabel: '90 Days', plasticLabel: '450+ Years', rdvPct: 98, plasticPct: 8 },
+    { label: 'Chemical & Toxin Safety', rdvLabel: '100% PFAS-Free', plasticLabel: 'Leaches BPA', rdvPct: 100, plasticPct: 24 },
+    { label: 'Oil & Curry Rigidity', rdvLabel: 'Zero Soggy Leak', plasticLabel: 'Softens / Warps', rdvPct: 94, plasticPct: 50 },
+  ];
+
+  const tiles = [
+    { icon: '🏭', title: 'Factory Direct', sub: 'Wholesale tier pricing' },
+    { icon: '🚚', title: '24–48h Dispatch', sub: 'Nagpur central hub' },
+    { icon: '🛡️', title: 'CPCB Certified', sub: 'Plastic-ban immune' },
+    { icon: '🎨', title: '500 MOQ Print', sub: 'Custom logo OEM' },
   ];
 
   return (
     <section className="why-rdv-section section-flow" id="why-rdv">
       <div className="container">
         <div className="why-rdv-grid">
-          {/* Left: Image with card-stack and reveal */}
-          <div className="why-rdv-image-wrapper reveal-left">
-            <div className="card-stack-wrapper hover-lift">
-              <div className="stacked-card-shadow-2" />
-              <div className="stacked-card-shadow-1" />
-              <img
-                src={stackImg}
-                alt="Renuka Designers Villa Eco Tableware Stack"
-                className="why-rdv-image hover-shine"
-                style={{ borderRadius: 'var(--radius-lg)', display: 'block' }}
-              />
+          {/* Left: 3-Photo Editorial Collage */}
+          <motion.div
+            className="pillars-collage"
+            initial={{ opacity: 0, x: -26 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: MOTION_EASE }}
+          >
+            <div className="pillars-collage-tile is-tall">
+              <img src={stackImg} alt="Stacked sugarcane bagasse tableware" loading="lazy" />
+              <span className="pillars-collage-badge">200+ Ready SKUs</span>
             </div>
-          </div>
+            <div className="pillars-collage-tile">
+              <img src={smartPlateImg} alt="3-compartment molded bagasse plate" loading="lazy" />
+              <span className="pillars-collage-badge">Deep Dividers</span>
+            </div>
+            <div className="pillars-collage-tile">
+              <img src={bakeryImg} alt="Custom eco kraft bakery and takeaway packaging" loading="lazy" />
+              <span className="pillars-collage-badge">Custom OEM</span>
+            </div>
+          </motion.div>
 
-          {/* Right: Content with stagger */}
+          {/* Right: Visual Comparison Bars + Compact Icon Tiles */}
           <div className="why-rdv-content">
-            <div className="section-flow-label reveal delay-100">The RDV Advantage</div>
-            <h2 className="section-title reveal delay-200">
-              Why Central India Chooses Renuka Designers Villa
-            </h2>
-            <p className="section-subtitle reveal delay-300">
-              We empower food businesses to transition away from single-use plastics without sacrificing strength, customer presentation, or commercial margins.
-            </p>
+            <ScrollReveal variant="up" delay={0.05}>
+              <div className="section-flow-label">Visual Proof</div>
+            </ScrollReveal>
+            <ScrollReveal variant="up" delay={0.12}>
+              <h2 className="section-title">RDV Bagasse vs Single-Use Plastic</h2>
+            </ScrollReveal>
 
-            <div className="advantages-list">
-              {advantages.map((adv, index) => (
-                <div key={index} className={`advantage-item hover-lift reveal ${staggerClasses[index]}`}>
-                  <div className="adv-icon-circle hover-icon-pulse">
-                    {adv.icon}
+            <div className="pillars-compare-card">
+              <div className="pillars-compare-head">
+                <span>Performance Score</span>
+                <div className="compare-legend">
+                  <span>
+                    <i className="compare-legend-dot" style={{ background: '#1B4D2E' }} />
+                    RDV Bagasse
+                  </span>
+                  <span>
+                    <i className="compare-legend-dot" style={{ background: '#D9534F' }} />
+                    Plastic
+                  </span>
+                </div>
+              </div>
+
+              {comparisons.map((row, idx) => (
+                <div key={row.label} className="compare-metric-row">
+                  <div className="compare-metric-label">
+                    <span>{row.label}</span>
+                    <span style={{ color: '#1B4D2E' }}>
+                      {row.rdvLabel} <span style={{ color: '#B45309', fontWeight: 600 }}>vs {row.plasticLabel}</span>
+                    </span>
                   </div>
-                  <div>
-                    <h3 className="adv-title">{adv.title}</h3>
-                    <p className="adv-desc">{adv.desc}</p>
+                  <div className="compare-bar-track">
+                    <motion.div
+                      className="compare-bar-fill is-rdv"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${row.rdvPct}%` }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.75, delay: idx * 0.08, ease: MOTION_EASE }}
+                    />
+                  </div>
+                  <div className="compare-bar-track" style={{ height: 6 }}>
+                    <motion.div
+                      className="compare-bar-fill is-plastic"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${row.plasticPct}%` }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.7, delay: idx * 0.08 + 0.1, ease: MOTION_EASE }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="reveal delay-500" style={{ marginTop: '32px', display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-              <a href="#inquiry" className="btn btn-primary btn-motion btn-magnetic hover-glow-border">
-                Get a Custom Wholesale Quotation
-              </a>
-              <a href="#showroom" className="btn btn-secondary btn-motion btn-magnetic">
-                View Showroom Inventory
-              </a>
+            <div className="pillars-icon-tiles">
+              {tiles.map((tile) => (
+                <div key={tile.title} className="pillars-icon-tile hover-lift">
+                  <span style={{ fontSize: '1.4rem' }} aria-hidden="true">{tile.icon}</span>
+                  <div>
+                    <strong>{tile.title}</strong>
+                    <span>{tile.sub}</span>
+                  </div>
+                </div>
+              ))}
             </div>
+
+            <ScrollReveal variant="up" delay={0.22}>
+              <div className="pillars-cta-row">
+                <a href="#inquiry" className="pillars-btn-primary">
+                  Get Wholesale Quote →
+                </a>
+                <a href="#showroom" className="pillars-btn-secondary">
+                  Explore Photos
+                </a>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

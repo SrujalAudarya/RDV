@@ -1,31 +1,36 @@
 import { useEffect } from 'react';
 
 /**
- * useParallax — adds a subtle parallax scroll offset to elements with
- * [data-parallax] attribute. The attribute value is the speed factor:
- *   data-parallax="0.3"  → slow/subtle
- *   data-parallax="0.6"  → moderate
- *
- * Also handles the hero background parallax via `.hero-parallax-bg` class.
+ * useParallax — GPU-accelerated rAF-throttled parallax scroll handler for
+ * elements with [data-parallax="<speed>"]. Respects prefers-reduced-motion.
  */
 export default function useParallax() {
   useEffect(() => {
-    const onScroll = () => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    let ticking = false;
+
+    const update = () => {
       const scrollY = window.scrollY;
-
-      // Generic data-parallax elements
       document.querySelectorAll('[data-parallax]').forEach((el) => {
-        const speed = parseFloat(el.getAttribute('data-parallax')) || 0.3;
-        el.style.transform = `translateY(${scrollY * speed}px)`;
+        const speed = parseFloat(el.getAttribute('data-parallax')) || 0.25;
+        el.style.transform = `translate3d(0, ${(scrollY * speed).toFixed(2)}px, 0)`;
       });
+      ticking = false;
+    };
 
-      // Hero background
-      document.querySelectorAll('.hero-parallax-bg').forEach((el) => {
-        el.style.transform = `translateY(${scrollY * 0.25}px)`;
-      });
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    update();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 }

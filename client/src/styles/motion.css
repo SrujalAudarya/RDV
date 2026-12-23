@@ -1,56 +1,54 @@
 /* ==========================================================================
-   RDV – MOTION & FLOW DESIGN SYSTEM
-   Scroll-driven reveals · Micro-interactions · Floating particles
-   Organic wave dividers · Parallax hints · Premium stagger animations
+   RDV – LIVE MOTION & SCROLL-DRIVEN DESIGN SYSTEM
+   Scroll-linked parallax · Velocity marquee · Chapter rail · Spotlight hover
+   Organic transitions · Reduced-motion safe · GPU-composited
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   0. CSS Custom Properties — Motion Tokens
+   0. Motion Design Tokens
    -------------------------------------------------------------------------- */
 :root {
-  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out-expo:  cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo:    cubic-bezier(0.19, 1, 0.22, 1);
   --ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1);
-  --ease-flow:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-flow:        cubic-bezier(0.16, 1, 0.3, 1);
 
-  --dur-xs:  0.18s;
-  --dur-sm:  0.32s;
-  --dur-md:  0.55s;
-  --dur-lg:  0.80s;
-  --dur-xl:  1.10s;
-
-  --stagger-1: 0.05s;
-  --stagger-2: 0.10s;
-  --stagger-3: 0.15s;
-  --stagger-4: 0.20s;
-  --stagger-5: 0.25s;
-  --stagger-6: 0.30s;
+  --dur-xs: 0.18s;
+  --dur-sm: 0.32s;
+  --dur-md: 0.55s;
+  --dur-lg: 0.78s;
+  --dur-xl: 1.05s;
 }
 
 /* --------------------------------------------------------------------------
-   1. Scroll-Reveal Base States
-   (JavaScript adds .is-visible when element enters viewport)
+   1. Scroll-Reveal Base States (CSS observer fallback / fast class helpers)
+   Note: transition-delay only applies while revealing (:not(.is-visible))
+   so hover interactions remain instant and snappy!
    -------------------------------------------------------------------------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(48px);
-  transition: opacity var(--dur-md) var(--ease-out-expo),
-              transform var(--dur-md) var(--ease-out-expo);
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale,
+.reveal-fade {
   will-change: opacity, transform;
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity var(--dur-md) var(--ease-out-expo),
+              transform var(--dur-md) var(--ease-out-expo);
+}
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Horizontal variants */
 .reveal-left {
   opacity: 0;
-  transform: translateX(-56px);
+  transform: translateX(-44px);
   transition: opacity var(--dur-md) var(--ease-out-expo),
               transform var(--dur-md) var(--ease-out-expo);
-  will-change: opacity, transform;
 }
 .reveal-left.is-visible {
   opacity: 1;
@@ -59,57 +57,97 @@
 
 .reveal-right {
   opacity: 0;
-  transform: translateX(56px);
+  transform: translateX(44px);
   transition: opacity var(--dur-md) var(--ease-out-expo),
               transform var(--dur-md) var(--ease-out-expo);
-  will-change: opacity, transform;
 }
 .reveal-right.is-visible {
   opacity: 1;
   transform: translateX(0);
 }
 
-/* Scale-up variant */
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.88) translateY(30px);
+  transform: scale(0.91) translateY(24px);
   transition: opacity var(--dur-lg) var(--ease-spring),
               transform var(--dur-lg) var(--ease-spring);
-  will-change: opacity, transform;
 }
 .reveal-scale.is-visible {
   opacity: 1;
   transform: scale(1) translateY(0);
 }
 
-/* Fade-only */
 .reveal-fade {
   opacity: 0;
   transition: opacity var(--dur-lg) var(--ease-out-expo);
-  will-change: opacity;
 }
 .reveal-fade.is-visible {
   opacity: 1;
 }
 
-/* Stagger delay helpers */
-.stagger-1 { transition-delay: var(--stagger-1) !important; }
-.stagger-2 { transition-delay: var(--stagger-2) !important; }
-.stagger-3 { transition-delay: var(--stagger-3) !important; }
-.stagger-4 { transition-delay: var(--stagger-4) !important; }
-.stagger-5 { transition-delay: var(--stagger-5) !important; }
-.stagger-6 { transition-delay: var(--stagger-6) !important; }
-.delay-100 { transition-delay: 0.10s !important; }
-.delay-200 { transition-delay: 0.20s !important; }
-.delay-300 { transition-delay: 0.30s !important; }
-.delay-400 { transition-delay: 0.40s !important; }
-.delay-500 { transition-delay: 0.50s !important; }
-.delay-600 { transition-delay: 0.60s !important; }
-.delay-700 { transition-delay: 0.70s !important; }
-.delay-800 { transition-delay: 0.80s !important; }
+/* Stagger delays — ONLY active while entering, never blocking hover! */
+.stagger-1:not(.is-visible) { transition-delay: 0.05s; }
+.stagger-2:not(.is-visible) { transition-delay: 0.10s; }
+.stagger-3:not(.is-visible) { transition-delay: 0.15s; }
+.stagger-4:not(.is-visible) { transition-delay: 0.20s; }
+.stagger-5:not(.is-visible) { transition-delay: 0.25s; }
+.stagger-6:not(.is-visible) { transition-delay: 0.30s; }
+
+.delay-100:not(.is-visible) { transition-delay: 0.08s; }
+.delay-200:not(.is-visible) { transition-delay: 0.16s; }
+.delay-300:not(.is-visible) { transition-delay: 0.24s; }
+.delay-400:not(.is-visible) { transition-delay: 0.32s; }
+.delay-500:not(.is-visible) { transition-delay: 0.40s; }
+.delay-600:not(.is-visible) { transition-delay: 0.48s; }
+.delay-700:not(.is-visible) { transition-delay: 0.56s; }
+.delay-800:not(.is-visible) { transition-delay: 0.64s; }
+
+/* Once revealed & hovered, ALWAYS respond immediately */
+.is-visible:hover,
+.hover-lift:hover {
+  transition-delay: 0s !important;
+}
 
 /* --------------------------------------------------------------------------
-   2. Floating Ambient Particles
+   2. Scroll Progress Bar (Framer Motion GPU scaleX)
+   -------------------------------------------------------------------------- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--coral-primary) 0%, var(--amber-gold) 55%, var(--coral-light) 100%);
+  z-index: 99999;
+  transform-origin: 0% 50%;
+  box-shadow: 0 0 12px rgba(240, 101, 84, 0.72);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Scroll-Velocity Reactive Marquee
+   -------------------------------------------------------------------------- */
+.velocity-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  cursor: grab;
+}
+
+.velocity-marquee-viewport:active {
+  cursor: grabbing;
+}
+
+.velocity-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating Ambient Particles & Orbs
    -------------------------------------------------------------------------- */
 .particles-container {
   position: absolute;
@@ -128,27 +166,47 @@
 }
 
 @keyframes particleFloat {
-  0%   { transform: translate(0, 0) scale(1);         opacity: 0.4; }
-  33%  { transform: translate(25px, -40px) scale(1.15); opacity: 0.6; }
-  66%  { transform: translate(-30px, -20px) scale(0.9); opacity: 0.3; }
-  100% { transform: translate(15px, -55px) scale(1.08); opacity: 0.5; }
+  0%   { transform: translate(0, 0) scale(1);            opacity: 0.38; }
+  33%  { transform: translate(24px, -34px) scale(1.14);  opacity: 0.62; }
+  66%  { transform: translate(-26px, -18px) scale(0.92); opacity: 0.32; }
+  100% { transform: translate(14px, -48px) scale(1.06);  opacity: 0.52; }
 }
 
-.particle-coral {
-  background: radial-gradient(circle, rgba(240, 101, 84, 0.55) 0%, transparent 70%);
+.particle-coral { background: radial-gradient(circle, rgba(240, 101, 84, 0.55) 0%, transparent 70%); }
+.particle-amber { background: radial-gradient(circle, rgba(251, 169, 25, 0.45) 0%, transparent 70%); }
+.particle-cream { background: radial-gradient(circle, rgba(250, 247, 242, 0.35) 0%, transparent 70%); }
+.particle-green { background: radial-gradient(circle, rgba(46, 125, 50, 0.30) 0%, transparent 70%); }
+
+.orb-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
 }
-.particle-amber {
-  background: radial-gradient(circle, rgba(251, 169, 25, 0.45) 0%, transparent 70%);
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  animation: orbDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
-.particle-cream {
-  background: radial-gradient(circle, rgba(250, 247, 242, 0.35) 0%, transparent 70%);
-}
-.particle-green {
-  background: radial-gradient(circle, rgba(46, 125, 50, 0.30) 0%, transparent 70%);
+.orb--coral { background: var(--coral-primary); }
+.orb--amber { background: var(--amber-gold); }
+.orb--green { background: var(--forest-green); }
+.orb--cream { background: var(--bg-cream); opacity: 0.22; }
+
+@keyframes orbDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(38px, -28px) scale(1.1); }
+  66%  { transform: translate(-24px, 32px) scale(0.92); }
+  100% { transform: translate(18px, -42px) scale(1.05); }
 }
 
 /* --------------------------------------------------------------------------
-   3. Organic Wave SVG Dividers
+   6. Organic Wave Dividers & Hero Scroll Cue
    -------------------------------------------------------------------------- */
 .wave-divider {
   display: block;
@@ -165,24 +223,72 @@
   height: auto;
 }
 
-.wave-divider--top {
-  transform: rotate(180deg);
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 12, 10, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease;
 }
 
-/* Animated wave fill */
-.wave-animated path {
-  animation: waveSway 8s ease-in-out infinite alternate;
-  transform-origin: center bottom;
+.hero-scroll-cue:hover {
+  background: rgba(240, 101, 84, 0.9);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-@keyframes waveSway {
-  0%   { d: path("M0,160 C320,220 640,100 960,150 C1280,200 1440,130 1440,130 L1440,320 L0,320 Z"); }
-  50%  { d: path("M0,130 C320,100 640,200 960,130 C1280,60 1440,160 1440,140 L1440,320 L0,320 Z"); }
-  100% { d: path("M0,160 C320,220 640,100 960,150 C1280,200 1440,130 1440,130 L1440,320 L0,320 Z"); }
+.scroll-cue-mouse {
+  width: 16px;
+  height: 24px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  position: relative;
+  display: inline-block;
+}
+
+.scroll-cue-wheel {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--amber-gold);
+  transform: translateX(-50%);
+  animation: scrollWheelBob 1.7s ease-in-out infinite;
+}
+
+@keyframes scrollWheelBob {
+  0%   { opacity: 1; transform: translate(-50%, 0); }
+  70%  { opacity: 0.25; transform: translate(-50%, 9px); }
+  100% { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+@media (max-width: 768px) {
+  .hero-scroll-cue {
+    bottom: 24px;
+    font-size: 0.7rem;
+    padding: 6px 14px;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   4. Glassmorphism Floating Cards / Badges
+   7. Glassmorphism & Badges
    -------------------------------------------------------------------------- */
 .glass-card {
   background: rgba(255, 255, 255, 0.10);
@@ -193,57 +299,46 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-.glass-card-dark {
-  background: rgba(14, 12, 10, 0.55);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-}
-
 .glass-badge {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-pill);
   padding: 6px 16px;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #fff;
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-/* --------------------------------------------------------------------------
-   5. Hover Micro-Interactions
-   -------------------------------------------------------------------------- */
+.rdv-floating-chip {
+  animation: chipBob 4.2s ease-in-out infinite;
+}
+.rdv-floating-chip:nth-child(2) { animation-delay: -1.4s; }
+.rdv-floating-chip:nth-child(3) { animation-delay: -2.8s; }
 
-/* Magnetic lift on hover */
+@keyframes chipBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* --------------------------------------------------------------------------
+   8. Hover Micro-Interactions & Spotlight Card Sheen
+   -------------------------------------------------------------------------- */
 .hover-lift {
   transition: transform var(--dur-sm) var(--ease-spring),
               box-shadow var(--dur-sm) var(--ease-out-expo);
-  will-change: transform;
 }
 .hover-lift:hover {
-  transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 24px 60px rgba(30, 26, 24, 0.18) !important;
+  transform: translateY(-7px) scale(1.012);
+  box-shadow: 0 20px 48px rgba(30, 26, 24, 0.15) !important;
 }
 
-/* Gentle tilt on hover (uses CSS custom properties set by JS) */
-.hover-tilt {
-  transition: transform var(--dur-sm) var(--ease-out-expo);
-  will-change: transform;
-}
-.hover-tilt:hover {
-  transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-}
-
-/* Shine sweep overlay on hover */
 .hover-shine {
   position: relative;
   overflow: hidden;
@@ -252,110 +347,82 @@
   content: '';
   position: absolute;
   top: -50%;
-  left: -75%;
-  width: 50%;
+  left: -80%;
+  width: 48%;
   height: 200%;
   background: linear-gradient(
     to right,
     transparent 0%,
-    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     transparent 100%
   );
   transform: skewX(-20deg);
-  transition: left var(--dur-md) var(--ease-out-expo);
+  transition: left 0.65s var(--ease-out-expo);
   pointer-events: none;
+  z-index: 2;
 }
 .hover-shine:hover::after {
-  left: 125%;
+  left: 135%;
 }
 
-/* Icon pulse on hover */
+/* Dynamic cursor-reactive radial light sheen */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(240, 101, 84, 0.11),
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
 .hover-icon-pulse svg,
 .hover-icon-pulse .icon {
   transition: transform var(--dur-sm) var(--ease-spring);
 }
 .hover-icon-pulse:hover svg,
 .hover-icon-pulse:hover .icon {
-  transform: scale(1.25) rotate(-5deg);
+  transform: scale(1.2) rotate(-5deg);
 }
 
-/* Gradient border glow on hover */
 .hover-glow-border {
-  position: relative;
-  transition: box-shadow var(--dur-sm) var(--ease-out-expo);
+  transition: box-shadow var(--dur-sm) var(--ease-out-expo), transform var(--dur-xs) var(--ease-spring);
 }
 .hover-glow-border:hover {
-  box-shadow: 0 0 0 2px var(--coral-primary),
-              0 16px 40px rgba(240, 101, 84, 0.3);
+  box-shadow: 0 0 0 2px var(--coral-primary), 0 14px 34px rgba(240, 101, 84, 0.3);
 }
 
 /* --------------------------------------------------------------------------
-   6. Section Transition Effects
+   9. Parallax Stage & Hero Background
+   (No CSS transition on transform so scroll-driven motion is silky smooth!)
    -------------------------------------------------------------------------- */
-
-/* Morphing gradient background — apply to section wrappers */
-.gradient-morph {
-  background-size: 300% 300%;
-  animation: gradientMorph 14s ease infinite alternate;
-}
-
-@keyframes gradientMorph {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Scroll-linked parallax hint (subtle) */
-.parallax-slow {
-  will-change: transform;
-  transition: transform 0.08s linear;
-}
-
-/* --------------------------------------------------------------------------
-   7. Text Animation Utilities
-   -------------------------------------------------------------------------- */
-
-/* Letter-by-letter underline sweep */
-.text-underline-sweep {
+.scroll-parallax-stage {
   position: relative;
-  display: inline-block;
+  will-change: transform;
 }
-.text-underline-sweep::after {
-  content: '';
+
+.hero-parallax-bg {
   position: absolute;
-  bottom: -3px;
-  left: 0;
-  width: 0%;
-  height: 2.5px;
-  background: linear-gradient(90deg, var(--coral-primary), var(--amber-gold));
-  border-radius: 2px;
-  transition: width var(--dur-md) var(--ease-out-expo);
-}
-.text-underline-sweep:hover::after,
-.is-visible .text-underline-sweep::after {
-  width: 100%;
-}
-
-/* Headline word reveal (clip-path) */
-.word-reveal {
-  display: inline-block;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--dur-lg) var(--ease-out-expo);
-  will-change: clip-path;
-}
-.is-visible .word-reveal,
-.word-reveal.is-visible {
-  clip-path: inset(0 0% 0 0);
-}
-
-/* Number counter animation */
-.count-up {
-  display: inline-block;
-  transition: opacity var(--dur-md) ease;
+  inset: -10% -4%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
 }
 
 /* --------------------------------------------------------------------------
-   8. Button Motion Enhancements
+   10. Buttons, Labels & Animated Numbers
    -------------------------------------------------------------------------- */
 .btn-motion {
   position: relative;
@@ -363,32 +430,22 @@
   transition: transform var(--dur-xs) var(--ease-spring),
               box-shadow var(--dur-sm) var(--ease-out-expo);
 }
-.btn-motion::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateX(-100%);
-  transition: transform var(--dur-sm) var(--ease-out-expo);
-}
 .btn-motion:hover {
-  transform: translateY(-3px) scale(1.03);
-}
-.btn-motion:hover::before {
-  transform: translateX(0);
+  transform: translateY(-2px) scale(1.025);
 }
 .btn-motion:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.975);
 }
 
-/* --------------------------------------------------------------------------
-   9. Section Number Labels (Flow marker)
-   -------------------------------------------------------------------------- */
+.btn-magnetic {
+  will-change: transform;
+}
+
 .section-flow-label {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -398,110 +455,17 @@
 .section-flow-label::before {
   content: '';
   display: inline-block;
-  width: 30px;
+  width: 28px;
   height: 2px;
   background: linear-gradient(90deg, var(--coral-primary), var(--amber-gold));
   border-radius: 2px;
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   10. Gradient Orb Backgrounds (Ambient Layer)
-   -------------------------------------------------------------------------- */
-.orb-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+.animated-number {
+  font-variant-numeric: tabular-nums;
 }
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.18;
-  animation: orbDrift 18s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-.orb--coral  { background: var(--coral-primary); }
-.orb--amber  { background: var(--amber-gold); }
-.orb--green  { background: var(--forest-green); }
-.orb--cream  { background: var(--bg-cream); opacity: 0.25; }
-
-@keyframes orbDrift {
-  0%   { transform: translate(0, 0) scale(1);      }
-  33%  { transform: translate(40px, -30px) scale(1.12); }
-  66%  { transform: translate(-25px, 35px) scale(0.92); }
-  100% { transform: translate(20px, -50px) scale(1.06);  }
-}
-
-/* --------------------------------------------------------------------------
-   11. Flow Lines / Connectors
-   -------------------------------------------------------------------------- */
-.flow-line {
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--coral-primary), transparent);
-  margin: 0 auto;
-  animation: flowPulse 3s ease-in-out infinite;
-}
-
-@keyframes flowPulse {
-  0%, 100% { opacity: 0.3; }
-  50%       { opacity: 0.85; }
-}
-
-.flow-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--coral-primary);
-  margin: 0 auto;
-  box-shadow: 0 0 0 0 rgba(240, 101, 84, 0.5);
-  animation: flowDotPulse 2s ease-out infinite;
-}
-
-@keyframes flowDotPulse {
-  0%   { box-shadow: 0 0 0 0   rgba(240, 101, 84, 0.6); }
-  70%  { box-shadow: 0 0 0 14px rgba(240, 101, 84, 0);  }
-  100% { box-shadow: 0 0 0 0   rgba(240, 101, 84, 0);   }
-}
-
-/* --------------------------------------------------------------------------
-   12. Page Entry / Exit Transitions
-   -------------------------------------------------------------------------- */
-.page-motion-enter {
-  animation: pageMotionIn var(--dur-lg) var(--ease-out-expo) both;
-}
-
-@keyframes pageMotionIn {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.985);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0px);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   13. Parallax Hero Background Layer
-   -------------------------------------------------------------------------- */
-.hero-parallax-bg {
-  position: absolute;
-  inset: -12% -5%;
-  background-size: cover;
-  background-position: center;
-  will-change: transform;
-  transition: transform 0.1s linear;
-}
-
-/* --------------------------------------------------------------------------
-   14. Animated Gradient Text
-   -------------------------------------------------------------------------- */
 .gradient-text-animate {
   background: linear-gradient(135deg, var(--coral-primary) 0%, var(--amber-gold) 50%, var(--coral-primary) 100%);
   background-size: 200% 200%;
@@ -512,210 +476,112 @@
 }
 
 @keyframes gradientTextShift {
-  0%   { background-position: 0% 50%;   }
+  0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%;   }
+  100% { background-position: 0% 50%; }
 }
 
 /* --------------------------------------------------------------------------
-   15. Scroll Progress Indicator
-   -------------------------------------------------------------------------- */
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--coral-primary), var(--amber-gold), var(--coral-light));
-  z-index: 99999;
-  transform-origin: left;
-  border-radius: 0 2px 2px 0;
-  box-shadow: 0 0 8px rgba(240, 101, 84, 0.7);
-}
-
-/* --------------------------------------------------------------------------
-   16. Magnetic Button Effect (set via JS on mouse-move)
-   -------------------------------------------------------------------------- */
-.btn-magnetic {
-  transition: transform var(--dur-xs) var(--ease-spring);
-  will-change: transform;
-}
-
-/* --------------------------------------------------------------------------
-   17. Noise / Grain Texture Overlay
+   11. Grain Overlay & Card Stack
    -------------------------------------------------------------------------- */
 .grain-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.025;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
   background-size: 160px;
 }
 
-/* --------------------------------------------------------------------------
-   18. Floating CTA Ribbon
-   -------------------------------------------------------------------------- */
-.floating-cta-ribbon {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 22px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--coral-primary) 0%, var(--coral-dark) 100%);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.88rem;
-  box-shadow: 0 8px 28px rgba(240, 101, 84, 0.45);
-  animation: ribbonFloat 4s ease-in-out infinite;
-  will-change: transform;
-  cursor: pointer;
-  border: none;
-}
-
-@keyframes ribbonFloat {
-  0%, 100% { transform: translateY(0);    }
-  50%       { transform: translateY(-6px); }
-}
-
-/* --------------------------------------------------------------------------
-   19. Card Stack Effect
-   -------------------------------------------------------------------------- */
 .card-stack-wrapper {
   position: relative;
 }
 .card-stack-wrapper .stacked-card-shadow-2 {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: rgba(240, 101, 84, 0.12);
-  transform: translate(6px, 6px);
+  border-radius: var(--radius-lg);
+  background: rgba(240, 101, 84, 0.14);
+  transform: translate(8px, 8px);
   z-index: -1;
 }
 .card-stack-wrapper .stacked-card-shadow-1 {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: rgba(240, 101, 84, 0.07);
-  transform: translate(12px, 12px);
+  border-radius: var(--radius-lg);
+  background: rgba(240, 101, 84, 0.08);
+  transform: translate(16px, 16px);
   z-index: -2;
 }
 
 /* --------------------------------------------------------------------------
-   20. Loading Skeleton Shimmer (for lazy images)
+   12. Page Entry Transition & Section Flow Rhythm
+   Use overflow-x: clip so wave SVGs & sticky bars are NEVER accidentally clipped!
    -------------------------------------------------------------------------- */
-.skeleton-shimmer {
-  background: linear-gradient(90deg,
-    rgba(239, 233, 223, 0.7) 0%,
-    rgba(255, 250, 245, 0.95) 50%,
-    rgba(239, 233, 223, 0.7) 100%);
-  background-size: 200% 100%;
-  animation: shimmerSweep 1.6s ease-in-out infinite;
-  border-radius: var(--radius-sm);
+.page-motion-enter {
+  animation: pageMotionIn 0.52s var(--ease-out-expo) both;
 }
 
-@keyframes shimmerSweep {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+@keyframes pageMotionIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* --------------------------------------------------------------------------
-   21. Cursor-Follower Dot (positioned by JS)
-   -------------------------------------------------------------------------- */
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--coral-primary);
-  pointer-events: none;
-  z-index: 999998;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, background 0.2s, opacity 0.2s;
-  will-change: transform;
-  mix-blend-mode: multiply;
-}
-
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(240, 101, 84, 0.55);
-  pointer-events: none;
-  z-index: 999997;
-  transform: translate(-50%, -50%);
-  transition: width 0.35s var(--ease-out-expo),
-              height 0.35s var(--ease-out-expo),
-              border-color 0.35s ease,
-              opacity 0.35s ease;
-  will-change: transform;
-}
-
-.cursor-ring.is-hovering {
-  width: 58px;
-  height: 58px;
-  border-color: var(--coral-primary);
-  background: rgba(240, 101, 84, 0.06);
-}
-
-/* Hide on touch devices */
-@media (hover: none) {
-  .cursor-dot, .cursor-ring { display: none; }
-}
-
-/* --------------------------------------------------------------------------
-   22. Smooth Section Spacing — Flow Rhythm
-   -------------------------------------------------------------------------- */
 .section-flow {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
-.section-gap-flow {
-  padding-top: 100px;
-  padding-bottom: 100px;
-}
-
-@media (max-width: 768px) {
-  .section-gap-flow {
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
-  .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-fade {
-    /* Shorter animation on mobile for performance */
-    transition-duration: 0.4s;
-  }
+/* Explicitly preserve top & bottom SVG wave overlap on CoralWaveSection */
+.coral-wave-section.section-flow {
+  overflow: visible;
 }
 
 /* --------------------------------------------------------------------------
-   23. Ambient Glow Ring on Section Headers
+   13. Smooth Scroll-Driven Interactive Card Transitions
    -------------------------------------------------------------------------- */
-.section-glow-ring {
-  position: relative;
-  display: inline-block;
-}
-.section-glow-ring::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 130%;
-  height: 130%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 101, 84, 0.14) 0%, transparent 70%);
-  filter: blur(30px);
-  z-index: -1;
-  animation: glowRingPulse 4s ease-in-out infinite;
+.custom-standard-card,
+.product-card,
+.sector-card,
+.cert-card,
+.showroom-photo-card,
+.biocycle-card,
+.about-pillar-card,
+.timeline-card,
+.contact-card-item,
+.client-case-card {
+  transition: transform 0.35s var(--ease-spring),
+              box-shadow 0.35s var(--ease-out-expo),
+              border-color 0.25s ease;
 }
 
-@keyframes glowRingPulse {
-  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1);    }
-  50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.15); }
+/* --------------------------------------------------------------------------
+   15. Accessibility: Full Reduced-Motion Support
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .particle,
+  .orb,
+  .rdv-floating-chip,
+  .scroll-cue-wheel,
+  .gradient-text-animate {
+    animation: none !important;
+  }
 }

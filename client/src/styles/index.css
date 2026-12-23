@@ -13,6 +13,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import './pagesAndPreloader.css';
 @import './motion.css';
+@import './scrolltide.css';
+@import './saas.css';
+@import './glass.css';
+@import './admin.css';
+@import './visuals.css';
 
 :root {
   /* Signature Color Palette */
@@ -84,7 +89,9 @@ html {
 
 /* 1. Firefox Standard CSS Support */
 @supports (-moz-appearance: none) {
-  html, * {
+
+  html,
+  * {
     scrollbar-width: thin;
     scrollbar-color: var(--coral-primary) var(--bg-cream);
   }
@@ -134,7 +141,7 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -988,6 +995,7 @@ img {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -997,9 +1005,11 @@ img {
   0% {
     border-radius: 46% 54% 60% 40% / 42% 48% 52% 58%;
   }
+
   50% {
     border-radius: 54% 46% 42% 58% / 56% 52% 48% 44%;
   }
+
   100% {
     border-radius: 48% 52% 58% 42% / 46% 44% 56% 54%;
   }
@@ -1037,16 +1047,20 @@ img {
     text-align: center;
     gap: 32px;
   }
+
   .smart-slide-text {
     text-align: center;
   }
+
   .smart-slide-desc {
     margin-left: auto;
     margin-right: auto;
   }
+
   .smart-slide-actions {
     justify-content: center;
   }
+
   .smart-visual-wrapper {
     max-width: 320px;
     margin: 0 auto;
@@ -1057,12 +1071,15 @@ img {
   .smart-slider-window {
     margin: 0 6px;
   }
+
   .smart-slide-title {
     font-size: 2rem;
   }
+
   .smart-visual-wrapper {
     max-width: 260px;
   }
+
   .slider-arrow-btn {
     width: 38px;
     height: 38px;

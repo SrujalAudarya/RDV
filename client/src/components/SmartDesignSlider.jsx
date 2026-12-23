@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { ScrollScaleBanner } from './motion/MotionPrimitives';
 import plateImg from '../assets/rdv-smart-compartment-plate.jpg';
 import bowlsImg from '../assets/rdv-spillproof-bowls.jpg';
 import heroImg from '../assets/rdv-restaurant-hero.jpg';
@@ -47,39 +48,27 @@ const SLIDES = [
   }
 ];
 
-// Extended slides for infinite seamless right-to-left glide
-const EXTENDED_SLIDES = [
-  { ...SLIDES[SLIDES.length - 1], uniqueKey: 'clone-prev' },
-  ...SLIDES.map((s) => ({ ...s, uniqueKey: `orig-${s.id}` })),
-  { ...SLIDES[0], uniqueKey: 'clone-next' }
-];
-
 export default function SmartDesignSlider({ onSelectCategory }) {
-  // Start at index 1 (the first real slide)
-  const [currentIndex, setCurrentIndex] = useState(1);
-  const [withTransition, setWithTransition] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const timerRef = useRef(null);
   const touchStartXRef = useRef(null);
 
-  const totalExtended = EXTENDED_SLIDES.length;
+  const totalSlides = SLIDES.length;
 
-  // Move right to left (next slide)
+  // Mathematically bounded wrap-around — impossible to ever show a blank slide
   const nextSlide = useCallback(() => {
-    setWithTransition(true);
-    setCurrentIndex((prev) => prev + 1);
-  }, []);
+    setCurrentIndex((prev) => (prev + 1) % totalSlides);
+  }, [totalSlides]);
 
-  // Move left to right (previous slide)
   const prevSlide = useCallback(() => {
-    setWithTransition(true);
-    setCurrentIndex((prev) => prev - 1);
-  }, []);
+    setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+  }, [totalSlides]);
 
   const resetAutoplay = useCallback(() => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
     }
-    timerRef.current = setInterval(nextSlide, 3500);
+    timerRef.current = setInterval(nextSlide, 4000);
   }, [nextSlide]);
 
   const handlePrevClick = () => {
@@ -92,38 +81,13 @@ export default function SmartDesignSlider({ onSelectCategory }) {
     resetAutoplay();
   };
 
-  // Continuous auto-rotate every 3.5s
+  // Continuous auto-rotate every 4s
   useEffect(() => {
-    timerRef.current = setInterval(nextSlide, 3500);
+    timerRef.current = setInterval(nextSlide, 4000);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [nextSlide]);
-
-  // Handle seamless infinite transition jump
-  const handleTransitionEnd = () => {
-    if (currentIndex === totalExtended - 1) {
-      // Reached the clone of slide 0 -> jump silently to real slide 0 (index 1)
-      setWithTransition(false);
-      setCurrentIndex(1);
-    } else if (currentIndex === 0) {
-      // Reached the clone of last slide -> jump silently to real last slide (index 4)
-      setWithTransition(false);
-      setCurrentIndex(SLIDES.length);
-    }
-  };
-
-  // Re-enable smooth transition after silent jump
-  useEffect(() => {
-    if (!withTransition) {
-      const raf = requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setWithTransition(true);
-        });
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-  }, [withTransition]);
 
   // Mobile swipe gestures
   const handleTouchStart = (e) => {
@@ -159,7 +123,7 @@ export default function SmartDesignSlider({ onSelectCategory }) {
       onTouchEnd={handleTouchEnd}
       aria-label="RDV Product Design Showcase"
     >
-      <div className="container smart-slider-viewport">
+      <ScrollScaleBanner className="container smart-slider-viewport">
         {/* Left Arrow Button */}
         <button
           type="button"
@@ -178,12 +142,11 @@ export default function SmartDesignSlider({ onSelectCategory }) {
             className="smart-slider-track"
             style={{
               transform: `translateX(-${currentIndex * 100}%)`,
-              transition: withTransition ? 'transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)' : 'none'
+              transition: 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)'
             }}
-            onTransitionEnd={handleTransitionEnd}
           >
-            {EXTENDED_SLIDES.map((slide, idx) => (
-              <div className="smart-slide-item" key={`${slide.uniqueKey}-${idx}`}>
+            {SLIDES.map((slide) => (
+              <div className="smart-slide-item" key={slide.id}>
                 <div className="smart-slide-content">
                   {/* Left Column: Text */}
                   <div className="smart-slide-text">
@@ -232,7 +195,7 @@ export default function SmartDesignSlider({ onSelectCategory }) {
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </button>
-      </div>
+      </ScrollScaleBanner>
     </section>
   );
 }

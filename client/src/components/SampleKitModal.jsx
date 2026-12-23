@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiClient } from '../lib/apiClient';
 
 export default function SampleKitModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
@@ -18,6 +19,8 @@ export default function SampleKitModal({ isOpen, onClose }) {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState('');
+  const [receiptId, setReceiptId] = useState('');
 
   if (!isOpen) return null;
 
@@ -34,26 +37,24 @@ export default function SampleKitModal({ isOpen, onClose }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setApiError('');
 
     try {
-      // 1. Submit to API backend
-      await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          company: formData.restaurant,
-          phone: formData.phone,
-          city: formData.city,
-          message: `Sample Kit Request for items: ${formData.items.join(', ')}. Delivery Address: ${formData.address}`,
-          productInterest: 'Free Commercial Sample Kit'
-        })
+      const res = await apiClient.post('/samples', {
+        contactName: formData.name,
+        businessName: formData.restaurant,
+        phone: formData.phone,
+        city: formData.city || 'Nagpur',
+        deliveryAddress: formData.address,
+        establishmentType: formData.restaurant || 'Restaurant',
+        items: formData.items,
       });
+      setReceiptId(res?.data?.id || '');
     } catch (err) {
-      console.warn('API submission failed or offline, proceeding to WhatsApp dispatch:', err);
+      setApiError(err.message || 'Could not save to server; opening WhatsApp fallback.');
     }
 
-    // 2. Prepare WhatsApp dispatch
+    // Prepare WhatsApp dispatch
     const waText = encodeURIComponent(
       `*FREE SAMPLE KIT REQUEST - RENUKA DESIGNERS VILLA*\n\n` +
       `*Contact Person:* ${formData.name}\n` +
@@ -71,9 +72,8 @@ export default function SampleKitModal({ isOpen, onClose }) {
     setSubmitting(false);
     setSubmitted(true);
 
-    // Open WhatsApp in new tab after brief delay
     setTimeout(() => {
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }, 600);
   };
 
@@ -205,6 +205,16 @@ export default function SampleKitModal({ isOpen, onClose }) {
           <div className="modal-success-view">
             <div className="success-icon-bubble">✓</div>
             <h3 className="success-title">Sample Kit Request Sent!</h3>
+            {receiptId && (
+              <p className="success-subdesc" style={{ color: 'var(--forest-green)', fontWeight: 700 }}>
+                Tracking ID: <code>{receiptId}</code>
+              </p>
+            )}
+            {apiError && (
+              <p className="success-subdesc" style={{ color: '#B45309' }}>
+                Note: {apiError}
+              </p>
+            )}
             <p className="success-desc">
               Thank you, <strong>{formData.name}</strong>. Your sample request for <strong>{formData.restaurant}</strong> has been logged.
             </p>

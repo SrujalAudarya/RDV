@@ -1,0 +1,624 @@
+/* ==========================================================================
+   RDV — FROSTED GLASSMORPHISM LAYER
+   Refined translucent glass surfaces · Specular inner highlights · Soft color
+   mesh backdrops so frosted blur actually refracts warm brand hues
+   ========================================================================== */
+
+:root {
+  --glass-light-bg: rgba(255, 255, 255, 0.68);
+  --glass-light-bg-hover: rgba(255, 255, 255, 0.84);
+  --glass-light-border: rgba(255, 255, 255, 0.82);
+  --glass-light-stroke: rgba(30, 26, 24, 0.08);
+  --glass-light-shadow:
+    0 12px 34px -14px rgba(30, 26, 24, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(30, 26, 24, 0.03);
+  --glass-light-shadow-hover:
+    0 22px 48px -16px rgba(240, 101, 84, 0.22),
+    0 8px 20px -8px rgba(30, 26, 24, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --glass-dark-bg: rgba(18, 15, 13, 0.42);
+  --glass-dark-border: rgba(255, 255, 255, 0.22);
+  --glass-dark-shadow:
+    0 14px 38px -12px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   1. Navbar — Frosted Liquid Glass Bar
+   -------------------------------------------------------------------------- */
+.saas-navbar {
+  background: rgba(16, 13, 11, 0.28);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.saas-navbar.is-solid {
+  background: rgba(255, 252, 247, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 30px -16px rgba(30, 26, 24, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(30, 26, 24, 0.06);
+}
+
+.saas-nav-links {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.saas-navbar.is-solid .saas-nav-links {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 4px 14px -8px rgba(30, 26, 24, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.saas-nav-ghost,
+.saas-user-pill,
+.saas-mobile-toggle {
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.saas-navbar.is-solid .saas-nav-ghost,
+.saas-navbar.is-solid .saas-user-pill,
+.saas-navbar.is-solid .saas-mobile-toggle {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(30, 26, 24, 0.10);
+  box-shadow:
+    0 4px 12px -6px rgba(30, 26, 24, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.saas-mobile-drawer {
+  background: rgba(255, 252, 247, 0.88);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 28px 64px -20px rgba(22, 19, 17, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+}
+
+.saas-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 118;
+  background: rgba(16, 13, 11, 0.28);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Products dropdown inside glass pill navbar */
+.saas-nav-dropdown-wrap {
+  position: relative;
+}
+
+.saas-nav-link-dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.saas-nav-caret {
+  transition: transform 0.2s ease;
+  opacity: 0.85;
+}
+
+.saas-nav-caret.is-open {
+  transform: rotate(180deg);
+}
+
+.saas-products-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(255, 252, 248, 0.92);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid rgba(30, 26, 24, 0.08);
+  box-shadow:
+    0 24px 54px -16px rgba(22, 19, 17, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  z-index: 140;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.saas-dd-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.saas-dd-item.is-featured {
+  font-weight: 800;
+  color: #7A1B28;
+  background: rgba(240, 101, 84, 0.08);
+  margin-bottom: 2px;
+}
+
+.saas-dd-item:hover {
+  background: rgba(240, 101, 84, 0.14);
+  color: var(--coral-dark);
+  transform: translateX(2px);
+}
+
+.saas-dd-arrow {
+  font-size: 0.78rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.saas-dd-item:hover .saas-dd-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Social & Contact icon buttons (Instagram / Phone / WhatsApp) */
+.saas-social-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saas-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 0.22s var(--ease-spring), background 0.2s ease, box-shadow 0.22s ease, color 0.2s ease;
+}
+
+.saas-navbar.is-solid .saas-social-btn {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(30, 26, 24, 0.11);
+  color: var(--text-dark);
+}
+
+.saas-social-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+.saas-social-btn.is-instagram:hover {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 65%, #285AEB 100%);
+  box-shadow: 0 6px 16px rgba(214, 36, 159, 0.45);
+}
+
+.saas-social-btn.is-phone:hover {
+  background: var(--amber-gold);
+  color: #1E1A18;
+  box-shadow: 0 6px 16px rgba(251, 169, 25, 0.45);
+}
+
+.saas-social-btn.is-whatsapp:hover {
+  background: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45);
+}
+
+/* Live Demo Store glass pill */
+.saas-store-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+}
+
+.saas-store-pill:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.saas-navbar.is-solid .saas-store-pill {
+  background: rgba(240, 101, 84, 0.10);
+  border-color: rgba(240, 101, 84, 0.28);
+  color: var(--coral-dark);
+}
+
+.saas-navbar.is-solid .saas-store-pill:hover {
+  background: var(--coral-primary);
+  border-color: var(--coral-primary);
+  color: #FFFFFF;
+}
+
+/* Mobile submenu & actions */
+.saas-mobile-submenu {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0 6px 12px;
+  gap: 2px;
+}
+
+.saas-mobile-sublink {
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.saas-mobile-sublink.is-featured {
+  color: #7A1B28;
+  font-weight: 800;
+}
+
+.saas-mobile-sublink:hover {
+  background: rgba(240, 101, 84, 0.10);
+  color: var(--coral-dark);
+}
+
+.saas-mobile-divider {
+  height: 1px;
+  background: rgba(30, 26, 24, 0.08);
+  margin: 6px 0;
+}
+
+.saas-mobile-social-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.saas-mobile-social-chip {
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(30, 26, 24, 0.10);
+}
+
+.saas-mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 1220px) {
+  .saas-store-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .saas-desktop-only,
+  .saas-social-group {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Stage Glass Surfaces
+   -------------------------------------------------------------------------- */
+.hero-live-status-pill {
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.hero-preview-deck {
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(18, 15, 13, 0.32);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: var(--glass-dark-shadow);
+}
+
+.hero-preview-card {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.glass-badge {
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.hero-scroll-cue {
+  background: rgba(18, 15, 13, 0.36);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   3. Pinned Coral Showcase & Forest Green Wave Glass
+   -------------------------------------------------------------------------- */
+.pinned-story-kicker,
+.pinned-story-badge {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.pinned-media-stage {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 34px 70px -20px rgba(28, 12, 10, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.pinned-media-caption {
+  background: rgba(18, 14, 12, 0.44);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.pinned-step-btn {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.pinned-step-btn.is-active {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 30px -10px rgba(24, 10, 8, 0.32), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Emerald frosted glass cards inside forest-green section */
+.coral-wave-top-svg {
+  top: -47px;
+  height: 50px;
+}
+
+.coral-feature-card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  box-shadow:
+    0 18px 40px -18px rgba(4, 20, 10, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+.coral-feature-card:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.44) !important;
+}
+
+.coral-feature-card .coral-card-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+}
+
+.coral-feature-card .coral-card-desc {
+  color: rgba(242, 250, 245, 0.90) !important;
+}
+
+.coral-feature-card .coral-icon-circle {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   4. Soft Warm Mesh Backdrops (gives frosted light glass rich hues to refract)
+   -------------------------------------------------------------------------- */
+.sectors-section,
+.custom-branding-standard-section,
+.showroom-section {
+  background-image:
+    radial-gradient(620px circle at 8% 12%, rgba(240, 101, 84, 0.11), transparent 62%),
+    radial-gradient(540px circle at 92% 84%, rgba(251, 169, 25, 0.12), transparent 62%),
+    radial-gradient(520px circle at 52% 48%, rgba(27, 77, 46, 0.06), transparent 65%) !important;
+}
+
+.certifications-showcase-section,
+.impact-section,
+.inquiry-section,
+.why-rdv-section {
+  background-image:
+    radial-gradient(580px circle at 90% 16%, rgba(240, 101, 84, 0.10), transparent 62%),
+    radial-gradient(560px circle at 12% 82%, rgba(27, 77, 46, 0.09), transparent 64%),
+    radial-gradient(480px circle at 50% 10%, rgba(251, 169, 25, 0.10), transparent 62%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Warm Frosted Glass Cards (Home Sections)
+   -------------------------------------------------------------------------- */
+.sector-card,
+.cert-card,
+.product-card,
+.custom-standard-card,
+.showroom-photo-card,
+.advantage-item,
+.impact-stat-box,
+.testimonials-stats-strip,
+.custom-micro-trust-bar,
+.catalog-filter-bar,
+.inquiry-form-card,
+.map-card-wrapper {
+  background: var(--glass-light-bg) !important;
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid var(--glass-light-border) !important;
+  outline: 1px solid var(--glass-light-stroke);
+  box-shadow: var(--glass-light-shadow) !important;
+}
+
+.sector-card:hover,
+.cert-card:hover,
+.product-card:hover,
+.custom-standard-card:hover,
+.showroom-photo-card:hover,
+.advantage-item:hover,
+.impact-stat-box:hover {
+  background: var(--glass-light-bg-hover) !important;
+  box-shadow: var(--glass-light-shadow-hover) !important;
+}
+
+.impact-card {
+  background: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  outline: 1px solid rgba(27, 77, 46, 0.09);
+  box-shadow:
+    0 22px 54px -18px rgba(27, 77, 46, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.custom-standard-bottom-banner,
+.catalog-expand-cta-banner,
+.cert-legal-banner {
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    0 22px 50px -18px rgba(30, 26, 24, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+.certifications-ticker-strip {
+  background: rgba(255, 248, 240, 0.76) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-top: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid rgba(240, 101, 84, 0.12) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Modals, Auth & Workspace Glass
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+.modal-dialog-box {
+  background: rgba(255, 252, 248, 0.88) !important;
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 32px 80px -22px rgba(22, 19, 17, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.auth-split-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 30px 72px -22px rgba(22, 19, 17, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.auth-security-item {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dash-sidebar,
+.dash-panel,
+.saas-kpi-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px -16px rgba(22, 19, 17, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+/* Lighter blur on mobile for silky GPU performance */
+@media (max-width: 768px) {
+  .sector-card,
+  .cert-card,
+  .product-card,
+  .custom-standard-card,
+  .showroom-photo-card,
+  .advantage-item,
+  .impact-card,
+  .inquiry-form-card,
+  .map-card-wrapper {
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+  }
+}
+
+/* Graceful fallback if browser lacks backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .saas-navbar.is-solid,
+  .sector-card,
+  .cert-card,
+  .product-card,
+  .custom-standard-card,
+  .showroom-photo-card,
+  .impact-card,
+  .modal-dialog-box {
+    background: #FFFFFF !important;
+  }
+}
