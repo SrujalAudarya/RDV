@@ -186,43 +186,34 @@ export default function Hero({ onOpenSampleKit }) {
 
           {/* Animated floating KPI stat badges */}
           <motion.div
-            style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}
+            className="hero-kpi-row"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.68, ease: MOTION_EASE }}
           >
-            <div
-              className="glass-badge rdv-floating-chip"
-              style={{ flexDirection: 'column', gap: 0, padding: '8px 18px', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '1.12rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.01em' }}>
+            <div className="glass-badge rdv-floating-chip hero-kpi-chip">
+              <span className="hero-kpi-value">
                 <CountUpNumber target={hero.stat1Value} suffix={hero.stat1Suffix} duration={1100} />
               </span>
-              <span style={{ fontSize: '0.68rem', opacity: 0.78, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}>
+              <span className="hero-kpi-label">
                 {hero.stat1Label}
               </span>
             </div>
 
-            <div
-              className="glass-badge rdv-floating-chip"
-              style={{ flexDirection: 'column', gap: 0, padding: '8px 18px', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '1.12rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.01em' }}>
+            <div className="glass-badge rdv-floating-chip hero-kpi-chip">
+              <span className="hero-kpi-value">
                 <CountUpNumber target={hero.stat2Value} suffix={hero.stat2Suffix} duration={1200} />
               </span>
-              <span style={{ fontSize: '0.68rem', opacity: 0.78, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}>
+              <span className="hero-kpi-label">
                 {hero.stat2Label}
               </span>
             </div>
 
-            <div
-              className="glass-badge rdv-floating-chip"
-              style={{ flexDirection: 'column', gap: 0, padding: '8px 18px', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '1.12rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.01em' }}>
+            <div className="glass-badge rdv-floating-chip hero-kpi-chip">
+              <span className="hero-kpi-value">
                 <CountUpNumber target={hero.stat3Value} suffix={hero.stat3Suffix} duration={1000} />
               </span>
-              <span style={{ fontSize: '0.68rem', opacity: 0.78, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}>
+              <span className="hero-kpi-label">
                 {hero.stat3Label}
               </span>
             </div>

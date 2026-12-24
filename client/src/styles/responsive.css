@@ -1,0 +1,871 @@
+/* ==========================================================================
+   RDV — UNIVERSAL RESPONSIVE LAYER (Phone · Tablet · Laptop · Desktop · Ultra-Wide)
+   Loaded LAST (from main.jsx) so every breakpoint cleanly overrides legacy rules
+   without horizontal overflow, cramped touch targets, or clipped modals/drawers.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Global Viewport Containment, Safe-Area & Media Safety
+   -------------------------------------------------------------------------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+.rdv-app-wrapper,
+.main-content-area,
+.home-view-wrapper,
+.page-view-wrapper {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Keep coral wave SVGs visible vertically while clipping decorative orbs horizontally */
+.coral-wave-section.section-flow {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.orb {
+  max-width: 85vw;
+  max-height: 85vw;
+}
+
+/* Safe word wrapping so long emails, GSTINs, URLs, or product titles never push width */
+.adm-list-info strong,
+.adm-list-info small,
+.adm-msg-main strong,
+.adm-msg-main span,
+.adm-msg-main small,
+.ft-addr,
+.ft-mini-links a,
+.ct-info-side,
+.auth-aside,
+.modal-description,
+.focus3d-title,
+.focus3d-spec {
+  overflow-wrap: anywhere;
+}
+
+/* Base Hero KPI Row (extracted from inline styles in Hero.jsx) */
+.hero-kpi-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-kpi-chip {
+  flex-direction: column;
+  gap: 0;
+  padding: 8px 18px;
+  text-align: center;
+}
+
+.hero-kpi-value {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.hero-kpi-label {
+  font-size: 0.68rem;
+  opacity: 0.78;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Dynamic viewport heights so mobile URL bars never clip full-screen shells */
+.adm-shell,
+.auth-page-shell,
+.dash-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Smooth momentum scroll for horizontal tab strips & tables */
+.category-tabs-scroll,
+.adm-tabs,
+.dash-nav-list,
+.admin-table-wrap,
+.table-scroll,
+.filter-chips-row {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Make focusable/interactive mobile drawer resilient to viewport height & notch */
+.saas-mobile-drawer {
+  max-height: calc(100vh - var(--saas-nav-h) - 20px);
+  max-height: calc(100dvh - var(--saas-nav-h) - 20px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Ensure modals stay fully scrollable on any screen height */
+.modal-dialog-box,
+.promo-card,
+.adm-modal,
+.admin-modal-card,
+.focus3d-shell {
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-backdrop,
+.promo-backdrop,
+.focus3d-backdrop,
+.adm-modal-backdrop {
+  padding:
+    max(12px, env(safe-area-inset-top, 0px))
+    max(12px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+}
+
+/* Floating quick-actions respect iOS/Android safe areas */
+.floating-actions {
+  right: max(18px, calc(16px + env(safe-area-inset-right, 0px)));
+  bottom: max(18px, calc(16px + env(safe-area-inset-bottom, 0px)));
+}
+
+/* Prevent accidental horizontal overflow inside OEM mockup lab */
+.oem-lab-canvas {
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* Responsive auto-fill minimums so narrow phones never exceed 100% column width */
+.adm-prod-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+
+.adm-switch-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.vault-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.security-status-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+/* --------------------------------------------------------------------------
+   2. Ultra-Wide / Large Desktop Polish (>= 1600px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1380px;
+  }
+
+  .saas-nav-inner {
+    max-width: 1440px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Compact Laptops & Landscape Tablets (<= 1260px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1260px) {
+  .saas-nav-inner {
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .saas-nav-link {
+    padding: 6px 11px;
+    font-size: 0.81rem;
+  }
+
+  .saas-brand-logo {
+    height: 36px;
+  }
+
+  .saas-nav-cta {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Tablets (<= 960px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .showroom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .saas-page-header {
+    padding: 96px 0 38px;
+  }
+
+  .adm-shell {
+    padding: 82px 14px 48px;
+  }
+
+  .oem-lab-canvas {
+    min-height: 380px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Large Phones & Small Tablets (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .saas-nav-inner {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .saas-brand-logo {
+    height: 34px;
+  }
+
+  .saas-mobile-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .saas-admin-pill {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+
+  /* Prevent iOS Safari automatic zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"],
+  select,
+  textarea,
+  .search-input,
+  .adm-input,
+  .auth-input {
+    font-size: 16px;
+  }
+
+  /* Hero mobile polish: clear contrast, clean spacing, no cue overlapping chips/wave */
+  .hero-showcase-section {
+    padding: 98px 0 92px;
+    min-height: auto;
+  }
+
+  .hero-parallax-bg {
+    background-position: center center !important;
+  }
+
+  .hero-showcase-section::before {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 12, 10, 0.82) 0%,
+      rgba(14, 12, 10, 0.72) 55%,
+      rgba(14, 12, 10, 0.86) 100%
+    );
+  }
+
+  .hero-text-block {
+    max-width: 100%;
+  }
+
+  .hero-trust-subtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 16px 0 24px;
+    align-items: flex-start;
+  }
+
+  .hero-trust-subtitle::before {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    flex-shrink: 0;
+  }
+
+  .hero-actions-row {
+    gap: 12px;
+  }
+
+  .hero-actions-row .btn-pill {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 13px 22px;
+    min-height: 48px;
+    font-size: 0.96rem;
+  }
+
+  .hero-scroll-cue {
+    bottom: 30px;
+    padding: 6px 14px;
+    font-size: 0.68rem;
+  }
+
+  /* Catalog search input must shrink cleanly on phones */
+  .catalog-search-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .search-box-wrapper {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* 3D Focus modal: fit comfortably on phones without clipping */
+  .focus3d-stage {
+    min-height: 300px;
+    padding: 24px 16px 56px;
+  }
+
+  .focus3d-scene,
+  .focus3d-stage.is-dark-3d .focus3d-scene {
+    width: min(320px, 76vw);
+    height: min(320px, 76vw);
+  }
+
+  .focus3d-object,
+  .focus3d-stage.is-dark-3d .focus3d-object {
+    width: min(290px, 70vw);
+    height: min(290px, 70vw);
+  }
+
+  .focus3d-info {
+    padding: 20px 18px;
+  }
+
+  .focus3d-hint-text {
+    display: none;
+  }
+
+  /* Footer gets bottom room so floating WhatsApp doesn't cover Back-to-top */
+  .ft-root {
+    padding-bottom: max(92px, calc(80px + env(safe-area-inset-bottom, 0px)));
+  }
+
+  /* Admin modal & tables */
+  .admin-table-wrap,
+  .dash-table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Dashboard header controls wrap cleanly */
+  .dash-header,
+  .dash-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Standard Mobile Phones (<= 640px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --saas-nav-h: 62px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .catalog-section {
+    padding: 58px 0;
+  }
+
+  /* Balanced 3-up KPI bar on mobile instead of awkward 2+1 wrap */
+  .hero-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .hero-kpi-chip {
+    padding: 9px 6px;
+    border-radius: 14px;
+  }
+
+  .hero-kpi-value {
+    font-size: 0.98rem;
+  }
+
+  .hero-kpi-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+  }
+
+  /* Hide scroll cue pill on compact phones to keep hero crisp & unobstructed */
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .hero-showcase-section {
+    padding: 90px 0 68px;
+  }
+
+  /* Smart Design Slider compact layout */
+  .smart-slider-viewport {
+    position: relative;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .smart-slider-window {
+    margin: 0 4px;
+  }
+
+  .smart-slide-title {
+    font-size: clamp(1.55rem, 6.6vw, 2.1rem);
+  }
+
+  .smart-slide-desc {
+    font-size: 0.94rem;
+  }
+
+  .smart-slide-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .smart-slide-cta {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .slider-arrow-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .tabs-scroll-arrow {
+    display: none;
+  }
+
+  .category-tab-btn {
+    padding: 8px 16px;
+    font-size: 0.84rem;
+  }
+
+  /* Showroom 3-col grid -> 1 col on mobile */
+  .showroom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Custom OEM Mockup Trio — clean centered scale with NO negative horizontal margin overflow */
+  .oem-lab-canvas {
+    padding: 24px 12px 20px;
+    min-height: 320px;
+  }
+
+  .oem-mock-trio {
+    transform: translateX(-50%) scale(0.76);
+    transform-origin: center center;
+    margin: -14px 0;
+    padding: 16px 0;
+    gap: 14px;
+    width: max-content;
+    max-width: none;
+    position: relative;
+    left: 50%;
+  }
+
+  .oem-arch-card {
+    max-width: 340px;
+    border-radius: 170px 170px 24px 24px;
+  }
+
+  .oem-arch-focus {
+    font-size: 0.66rem;
+    padding: 5px 11px;
+    top: 14px;
+  }
+
+  .oem-arch-caption {
+    inset: auto 10px 10px 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+
+  /* Product / Card buttons fit cleanly */
+  .explorer-controls-wrapper .sort-and-view-cluster {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .home-pic-title-row {
+    gap: 8px;
+  }
+
+  /* Promo banner modal comfort */
+  .promo-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .promo-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .promo-cta,
+  .promo-later {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Admin Control Center (.adm-*) mobile-first layout */
+  .adm-shell {
+    padding: 74px 10px 44px;
+  }
+
+  .adm-header {
+    padding: 12px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+
+  .adm-tabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .adm-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .adm-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+  }
+
+  .adm-header-right {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+
+  .adm-welcome {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  .adm-welcome .adm-cta-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .adm-list-info {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+
+  .adm-list-btns {
+    width: 100%;
+  }
+
+  .adm-list-btns > * {
+    flex: 1;
+    min-width: 82px;
+  }
+
+  .adm-inline-add {
+    max-width: 100%;
+  }
+
+  .adm-inline-add .adm-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .adm-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+
+  .adm-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .adm-subtabs button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .adm-history-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .adm-msg-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .adm-modal {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .adm-modal-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .adm-modal-foot button {
+    width: 100%;
+  }
+
+  /* Auth split card mobile polish */
+  .auth-page-shell {
+    padding: 78px 12px 32px;
+  }
+
+  .auth-aside {
+    padding: 24px 18px;
+  }
+
+  .auth-form-pane {
+    padding: 22px 18px;
+  }
+
+  /* Footer crisp mobile spacing */
+  .ft-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ft-sub-form {
+    width: 100%;
+  }
+
+  .ft-sub-form button {
+    padding: 8px 14px;
+    flex-shrink: 0;
+  }
+
+  /* Floating buttons slightly smaller & tucked cleanly on small screens */
+  .floating-actions {
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Carousels fit even narrow phones */
+  .pic-testimonial-card {
+    flex: 0 0 min(84vw, 300px);
+  }
+
+  .cert-3d-slot {
+    flex: 0 0 min(82vw, 285px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Small Phones (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .hero-brand-top {
+    font-size: clamp(1.9rem, 10vw, 2.6rem);
+  }
+
+  .hero-brand-sub {
+    font-size: clamp(1rem, 5.2vw, 1.35rem);
+  }
+
+  .hero-line-white,
+  .hero-line-gold {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .lifecycle-steps-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .thermal-stops,
+  .trust-thermal-stops,
+  .impact-equiv-grid,
+  .vp-cap-grid,
+  .vp-sector-chips,
+  .vp-inquiry-pills,
+  .vp-stat-stack,
+  .ps-hero-metrics,
+  .brand-filmstrip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oem-mock-trio {
+    transform: translateX(-50%) scale(0.62);
+    margin: -30px 0;
+  }
+
+  .oem-lab-canvas {
+    min-height: 270px;
+  }
+
+  .modal-dialog-box {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .modal-close-btn {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .focus3d-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .focus3d-btn-ghost {
+    grid-column: span 1;
+  }
+
+  .btn-pill {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .pinned-step-pills {
+    grid-template-columns: 1fr;
+  }
+
+  .pinned-media-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 12px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .pillars-collage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .pillars-collage-tile {
+    min-height: 160px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Ultra-Compact Phones (<= 380px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+  .saas-brand-logo {
+    height: 29px;
+  }
+
+  .saas-mobile-social-row {
+    grid-template-columns: 1fr;
+  }
+
+  .product-action-buttons,
+  .mkt-actions-row,
+  .home-pic-actions,
+  .adm-prod-actions,
+  .adm-prod-toggles,
+  .auth-mode-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-kpi-row {
+    gap: 6px;
+  }
+
+  .hero-kpi-value {
+    font-size: 0.9rem;
+  }
+
+  .hero-kpi-label {
+    font-size: 0.56rem;
+  }
+
+  .oem-mock-trio {
+    transform: translateX(-50%) scale(0.52);
+    margin: -40px 0;
+  }
+
+  .oem-lab-canvas {
+    min-height: 235px;
+  }
+
+  .preloader-content-box {
+    padding: 18px;
+  }
+
+  .preloader-skip-btn {
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Short Landscape Phones / Small Windows
+   -------------------------------------------------------------------------- */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero-showcase-section {
+    min-height: auto;
+    padding: 86px 0 60px;
+  }
+
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .pinned-story-track {
+    height: auto;
+  }
+
+  .pinned-story-sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 48px 0;
+  }
+
+  .modal-dialog-box,
+  .promo-card,
+  .adm-modal,
+  .focus3d-shell {
+    max-height: 94dvh;
+  }
+}
