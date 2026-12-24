@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://rdv-e1bp.onrender.com/api/:path*"
+    }
+  ]
+}
