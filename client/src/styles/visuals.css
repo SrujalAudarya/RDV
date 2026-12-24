@@ -4840,12 +4840,31 @@
 
 /* ---------- 20. Bespoke Products Editorial Storefront (.ps-*) ---------- */
 .ps-hero {
-  padding: 118px 0 38px;
+  position: relative;
+  padding: 118px 0 42px;
+  background: #14110F;
+  border-bottom: 1px solid rgba(251, 169, 25, 0.22);
+  overflow: hidden;
+}
+
+.ps-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+.ps-hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   background:
-    radial-gradient(circle at 82% 18%, rgba(251, 169, 25, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 12% 80%, rgba(21, 54, 34, 0.08) 0%, transparent 42%),
-    linear-gradient(180deg, #FBF8F3 0%, #F4EFE6 100%);
-  border-bottom: 1px solid rgba(30, 26, 24, 0.07);
+    radial-gradient(circle at 78% 36%, rgba(251, 169, 25, 0.16) 0%, transparent 46%),
+    linear-gradient(100deg, rgba(16, 12, 10, 0.9) 0%, rgba(16, 12, 10, 0.74) 52%, rgba(16, 12, 10, 0.56) 100%);
+  pointer-events: none;
 }
 
 .ps-hero-grid {
@@ -4861,9 +4880,11 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid rgba(30, 26, 24, 0.1);
-  color: #153622;
+  background: rgba(253, 230, 138, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  color: #FDE68A;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -4876,7 +4897,7 @@
   height: 7px;
   border-radius: 50%;
   background: #22C55E;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
 }
 
 .ps-hero-title {
@@ -4884,21 +4905,21 @@
   font-size: clamp(2.15rem, 4vw, 3.25rem);
   font-weight: 700;
   line-height: 1.05;
-  color: #1E1A18;
+  color: #FFFFFF;
   letter-spacing: -0.025em;
   margin-bottom: 12px;
 }
 
 .ps-hero-title span {
   display: block;
-  color: #153622;
+  color: #FDE68A;
 }
 
 .ps-hero-desc {
   max-width: 500px;
   font-size: 0.95rem;
   line-height: 1.55;
-  color: #5C554F;
+  color: rgba(255, 255, 255, 0.82);
   margin-bottom: 20px;
 }
 
@@ -4929,13 +4950,26 @@
   background: #F3F8F4;
 }
 
+.ps-hero .ps-btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ps-hero .ps-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #FFFFFF;
+}
+
 .ps-hero-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   max-width: 480px;
   padding-top: 16px;
-  border-top: 1px solid rgba(30, 26, 24, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .ps-hero-metrics strong {
@@ -4943,7 +4977,7 @@
   font-family: 'Outfit', sans-serif;
   font-size: 1.32rem;
   font-weight: 700;
-  color: #1E1A18;
+  color: #FDE68A;
   line-height: 1.05;
 }
 
@@ -4951,7 +4985,7 @@
   display: block;
   font-size: 0.7rem;
   font-weight: 600;
-  color: #6B625A;
+  color: rgba(255, 255, 255, 0.76);
   margin-top: 2px;
 }
 
@@ -5123,12 +5157,76 @@
 /* ---------- 21. Bespoke Custom OEM Interactive Brand Studio (.oem-*) ---------- */
 .oem-studio-hero {
   position: relative;
-  padding: 118px 0 58px;
-  background:
-    radial-gradient(circle at 78% 36%, var(--oem-aura, rgba(21, 54, 34, 0.14)) 0%, transparent 48%),
-    linear-gradient(180deg, #FBF8F3 0%, #F4EFE6 100%);
-  transition: background 0.5s ease;
+  padding: 118px 0 60px;
+  background: #14110F;
   overflow: hidden;
+}
+
+.oem-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+  filter: saturate(0.95);
+}
+
+.oem-hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 76% 42%, var(--oem-aura, rgba(21, 54, 34, 0.3)) 0%, transparent 48%),
+    linear-gradient(100deg, rgba(16, 12, 10, 0.88) 0%, rgba(16, 12, 10, 0.72) 52%, rgba(16, 12, 10, 0.56) 100%);
+  pointer-events: none;
+  transition: background 0.45s ease;
+}
+
+.oem-studio-hero .oem-eyebrow {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(253, 230, 138, 0.14);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  color: #FDE68A;
+}
+
+.oem-studio-hero .oem-hero-title {
+  color: #FFFFFF;
+}
+
+.oem-studio-hero .oem-hero-title span {
+  color: #FDE68A;
+}
+
+.oem-studio-hero .oem-hero-sub {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.oem-studio-hero .oem-proof-strip span {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.oem-studio-hero .oem-proof-strip strong {
+  color: #FDE68A;
+}
+
+.oem-studio-hero .ps-btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.oem-studio-hero .ps-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #FFFFFF;
 }
 
 .oem-hero-grid {
@@ -5239,15 +5337,21 @@
 
 .oem-arch-focus {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  padding: 6px 12px;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(18, 15, 13, 0.78);
-  backdrop-filter: blur(8px);
+  background: rgba(18, 15, 13, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(253, 230, 138, 0.45);
   color: #FDE68A;
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
 .oem-arch-caption {
@@ -5293,6 +5397,7 @@
   display: flex;
   gap: 10px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .oem-thumb-btn {
@@ -5300,11 +5405,11 @@
   height: 56px;
   padding: 3px;
   border-radius: 16px;
-  border: 2px solid transparent;
-  background: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.88);
   cursor: pointer;
   overflow: hidden;
-  opacity: 0.68;
+  opacity: 0.78;
   transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
 }
 

@@ -263,9 +263,16 @@ export default function ProductsPage({
 
   return (
     <div className="page-container products-page-view">
-      {/* Bespoke Editorial Storefront Hero — Clean, Light & Product-First */}
+      {/* Bespoke Editorial Storefront Hero with Full-Bleed Cover Background */}
       <section className="ps-hero">
-        <div className="container ps-hero-grid">
+        <img
+          src={stackHeroImg}
+          alt=""
+          aria-hidden="true"
+          className="ps-hero-bg-img"
+        />
+        <div className="ps-hero-bg-scrim" aria-hidden="true" />
+        <div className="container ps-hero-grid" style={{ position: 'relative', zIndex: 2 }}>
           <div className="ps-hero-copy">
             <span className="ps-eyebrow">
               <i aria-hidden="true" /> Live Wholesale Storefront &bull; Nagpur

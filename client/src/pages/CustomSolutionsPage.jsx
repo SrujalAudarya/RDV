@@ -123,7 +123,7 @@ export default function CustomSolutionsPage({ onSelectProductForQuote, onOpenSam
 
   return (
     <div className="page-container custom-solutions-page-view">
-      {/* Split Magazine OEM Studio Hero (Dynamic Color Aura) */}
+      {/* Split Magazine OEM Studio Hero with Full-Bleed Cover Background */}
       <section
         className="oem-studio-hero"
         style={{
@@ -131,7 +131,14 @@ export default function CustomSolutionsPage({ onSelectProductForQuote, onOpenSam
           '--oem-accent': activeHeroSuite.theme.accent,
         }}
       >
-        <div className="container oem-hero-grid">
+        <img
+          src={bakeryImg}
+          alt=""
+          aria-hidden="true"
+          className="oem-hero-bg-img"
+        />
+        <div className="oem-hero-bg-scrim" aria-hidden="true" />
+        <div className="container oem-hero-grid" style={{ position: 'relative', zIndex: 2 }}>
           <div className="oem-hero-copy">
             <span className="oem-eyebrow">Bespoke OEM Packaging Studio</span>
             <h1 className="oem-hero-title">
