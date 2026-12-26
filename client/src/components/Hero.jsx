@@ -19,9 +19,9 @@ export default function Hero({ onOpenSampleKit }) {
     mass: 0.4,
   });
 
-  // Live continuous scroll-linked choreography
-  const bgY = useTransform(smoothProgress, [0, 1], ['0%', '20%']);
-  const bgScale = useTransform(smoothProgress, [0, 1], [1.0, 1.14]);
+  // Live continuous scroll-linked choreography (gentle zoom so bag stays framed below navbar)
+  const bgY = useTransform(smoothProgress, [0, 1], ['0%', '8%']);
+  const bgScale = useTransform(smoothProgress, [0, 1], [1.0, 1.06]);
   const textY = useTransform(smoothProgress, [0, 1], [0, -68]);
   const textOpacity = useTransform(smoothProgress, [0, 0.72], [1, 0.08]);
   const orbTopY = useTransform(smoothProgress, [0, 1], [0, -120]);
@@ -45,8 +45,9 @@ export default function Hero({ onOpenSampleKit }) {
         className="hero-parallax-bg"
         style={{
           backgroundImage: `url(${restaurantHeroBg})`,
-          backgroundPosition: 'center right',
+          backgroundPosition: 'right bottom',
           backgroundSize: 'cover',
+          transformOrigin: 'right bottom',
           y: bgY,
           scale: bgScale,
         }}
@@ -62,7 +63,7 @@ export default function Hero({ onOpenSampleKit }) {
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(90deg, rgba(14,12,10,0.88) 0%, rgba(14,12,10,0.62) 40%, rgba(14,12,10,0.24) 72%, rgba(14,12,10,0.06) 100%)',
+            'linear-gradient(180deg, rgba(14,12,10,0.48) 0%, rgba(14,12,10,0) 18%), linear-gradient(90deg, rgba(14,12,10,0.88) 0%, rgba(14,12,10,0.62) 40%, rgba(14,12,10,0.22) 72%, rgba(14,12,10,0.06) 100%)',
           zIndex: 1,
           pointerEvents: 'none',
         }}

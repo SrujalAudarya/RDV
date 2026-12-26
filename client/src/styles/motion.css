@@ -415,9 +415,9 @@
 
 .hero-parallax-bg {
   position: absolute;
-  inset: -10% -4%;
+  inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: right bottom;
   will-change: transform;
 }
 
