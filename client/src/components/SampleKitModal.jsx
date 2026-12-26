@@ -67,7 +67,7 @@ export default function SampleKitModal({ isOpen, onClose }) {
       `\n\nPlease dispatch our free commercial trial sample box. Thank you!`
     );
 
-    const waUrl = `https://wa.me/918378965139?text=${waText}`;
+    const waUrl = `https://wa.me/919665668952?text=${waText}`;
 
     setSubmitting(false);
     setSubmitted(true);

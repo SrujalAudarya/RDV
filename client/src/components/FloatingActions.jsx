@@ -32,7 +32,7 @@ export default function FloatingActions({ onOpenSampleKit }) {
 
       {/* 2. Floating WhatsApp Quick Order & Inquiry Desk */}
       <a 
-        href="https://wa.me/918378965139?text=Hello%20Renuka%20Designers%20Villa%2C%20I%20would%20like%20to%20inquire%20about%20your%20compostable%20tableware%20and%20packaging%20catalog." 
+        href="https://wa.me/919665668952?text=Hello%20Renuka%20Designers%20Villa%2C%20I%20would%20like%20to%20inquire%20about%20your%20compostable%20tableware%20and%20packaging%20catalog." 
         target="_blank" 
         rel="noopener noreferrer" 
         className="float-btn float-whatsapp" 

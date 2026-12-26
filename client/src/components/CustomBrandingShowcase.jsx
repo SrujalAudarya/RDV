@@ -203,7 +203,7 @@ export default function CustomBrandingShowcase({
               </button>
 
               <a
-                href={`https://wa.me/918378965139?text=Hello%20RDV,%20I%20want%20custom%20branding%20like%20${encodeURIComponent(active.name)}.`}
+                href={`https://wa.me/919665668952?text=Hello%20RDV,%20I%20want%20custom%20branding%20like%20${encodeURIComponent(active.name)}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="brand-stage-wa"

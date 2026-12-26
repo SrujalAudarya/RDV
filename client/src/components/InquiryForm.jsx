@@ -54,7 +54,7 @@ export default function InquiryForm({ prefilledProduct }) {
         `📍 *Location:* ${encodeURIComponent(formData.city)}%0A` +
         `📝 *Specific Requirements:* ${encodeURIComponent(formData.notes)}`;
 
-      const whatsappUrl = `https://wa.me/918378965139?text=${msg}`;
+      const whatsappUrl = `https://wa.me/919665668952?text=${msg}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
       setSubmitted(true);

@@ -49,7 +49,7 @@ export default function SpecialBannerModal({
   };
 
   const imgSrc = banner.image && banner.image.trim() ? banner.image.trim() : defaultBannerImg;
-  const ctaUrl = banner.ctaUrl && banner.ctaUrl.trim() ? banner.ctaUrl.trim() : 'https://wa.me/918378965139';
+  const ctaUrl = banner.ctaUrl && banner.ctaUrl.trim() ? banner.ctaUrl.trim() : 'https://wa.me/919665668952';
   const isExternal = /^https?:\/\//i.test(ctaUrl);
   const isPoster = banner.displayMode === 'poster';
 

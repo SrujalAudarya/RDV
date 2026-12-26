@@ -212,6 +212,22 @@ export function buildOemSuiteFromCms(raw, index = 0) {
   };
 }
 
+export const VERIFIED_PRINT_BRANDS = [
+  'Piccolo – The Brewed Leaf',
+  'Yellow Cafe and Restaurant',
+  'Maha Chai',
+  'Hotel Hardeo',
+  'Fumo Desserts',
+  'Delice Bakery',
+  'Le Coquet Bakery',
+  'Lala Mama',
+  'Bhukkad Box',
+  'Marcos & Slaps Pizza',
+  'Aromas Cafe and Bistro',
+  'Pohewalla',
+  'Overmelt Ice Creams',
+];
+
 export function clientSuiteToFocusProduct(suite) {
   return {
     id: `suite-${suite.id}`,
@@ -224,7 +240,7 @@ export function clientSuiteToFocusProduct(suite) {
     sizeLabel: suite.name,
     isStudioPhoto: true,
     features: suite.features,
-    orderUrl: `https://wa.me/918378965139?text=${encodeURIComponent(
+    orderUrl: `https://wa.me/919665668952?text=${encodeURIComponent(
       `Hello RDV, I want custom branded packaging similar to ${suite.name} (${suite.badge}).`
     )}`,
     quoteLabel: `Custom Branded Packaging (${suite.name})`,

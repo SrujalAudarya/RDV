@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ScrollReveal, MOTION_EASE } from '../components/motion/MotionPrimitives';
 import Product3DFocusModal from '../components/Product3DFocusModal';
 import { useSiteContent } from '../context/SiteContentContext';
-import { clientSuiteToFocusProduct } from '../data/clientSuites';
+import { clientSuiteToFocusProduct, VERIFIED_PRINT_BRANDS } from '../data/clientSuites';
 import restaurantHero from '../assets/rdv-restaurant-hero.jpg';
 import stackImg from '../assets/rdv-tableware-stack.jpg';
 import smartPlateImg from '../assets/rdv-smart-compartment-plate.jpg';
@@ -12,6 +12,7 @@ import hotelImg from '../assets/visuals/sector-hotel.jpg';
 import bakeryImg from '../assets/visuals/sector-bakery.jpg';
 import hospitalImg from '../assets/visuals/sector-hospital.jpg';
 import lifecycleImg from '../assets/visuals/bagasse-lifecycle.jpg';
+import chukpataAwardImg from '../assets/visuals/chukpata-award.jpg';
 
 export default function AboutPage({ onOpenSampleKit, onNavigateInquiry, onSelectProductForQuote }) {
   const { oemSuites } = useSiteContent();
@@ -176,17 +177,63 @@ export default function AboutPage({ onOpenSampleKit, onNavigateInquiry, onSelect
               </button>
             ))}
           </div>
+
+          {/* 13 Official Brands Printed For (from rdvgroup.in) */}
+          <div className="rdv-brands-pill-wall">
+            <span className="rdv-brands-wall-label">Also printed &amp; supplied for:</span>
+            <div className="rdv-brands-pills">
+              {VERIFIED_PRINT_BRANDS.map((brand) => (
+                <span key={brand} className="rdv-brand-pill">{brand}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Real Sales Recognition Award (CHUKPATA Q2 2026 Winner) */}
+      <section className="vp-section is-white" style={{ paddingTop: 52, paddingBottom: 34 }}>
+        <div className="container">
+          <div className="rdv-award-card">
+            <div className="rdv-award-photo">
+              <img
+                src={chukpataAwardImg}
+                alt="Framed CHUKPATA Q2 2026 winner certificate awarded to Renuka Designers Villa"
+                loading="lazy"
+              />
+            </div>
+            <div className="rdv-award-copy">
+              <span className="section-flow-label">Recognition</span>
+              <h2 className="section-title" style={{ fontSize: '1.85rem', marginBottom: 10 }}>
+                CHUKPATA Q2 2026 Winner
+              </h2>
+              <p>
+                <strong>CHUK</strong>, the sugarcane bagasse tableware we stock, named <strong>Renuka Designers Villa</strong> a <strong>Q2 2026 winner</strong> in its CHUKPATA incentive scheme, in recognition of our sales performance.
+              </p>
+              <p className="rdv-award-disclaimer">
+                This is a sales award, not a product certification. Official certificate copies for our CHUK and paper products are available on request.
+              </p>
+              <a
+                href="https://wa.me/919665668952?text=Hi%2C%20please%20share%20the%20certificate%20copies%20for%20your%20CHUK%20and%20paper%20products."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill btn-pill-coral"
+                style={{ alignSelf: 'flex-start', marginTop: 6 }}
+              >
+                Request Certificate Copies on WhatsApp ↗
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Showroom & Contact Action Strip */}
-      <section className="vp-section is-white" style={{ paddingTop: 42, paddingBottom: 70 }}>
+      <section className="vp-section is-white" style={{ paddingTop: 22, paddingBottom: 70 }}>
         <div className="container">
           <div className="vp-loc-bar">
             <div>
               <h3>Visit Our Nagpur Showroom &amp; Warehouse</h3>
               <p>
-                📍 23/A Dev Nagar, Opp. Sanjay Traders, Khamla, Nagpur – 440015 &bull; GSTIN: <strong>27AVPPT8792E1ZN</strong>
+                📍 23/A, Dev Nagar, Khamla Road, opp. lane of Sanjay Traders, Nagpur – 440015 &bull; GSTIN: <strong>27AVPPT8792E1ZN</strong>
               </p>
             </div>
             <div className="trust-action-btns">

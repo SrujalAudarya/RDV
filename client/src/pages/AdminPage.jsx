@@ -78,7 +78,7 @@ const EMPTY_BANNER_FORM = {
   badgeText: '',
   image: '',
   ctaLabel: 'Claim Offer on WhatsApp →',
-  ctaUrl: 'https://wa.me/918378965139?text=Hello%20RDV%2C%20I%20saw%20your%20special%20offer%20and%20want%20details.',
+  ctaUrl: 'https://wa.me/919665668952?text=Hello%20RDV%2C%20I%20saw%20your%20special%20offer%20and%20want%20details.',
   setActive: true,
 };
 
@@ -414,7 +414,7 @@ export default function AdminPage({ onNavigatePage }) {
       badgeText: b.badgeText || '',
       image: b.image || '',
       ctaLabel: b.ctaLabel || 'Claim Offer →',
-      ctaUrl: b.ctaUrl || 'https://wa.me/918378965139',
+      ctaUrl: b.ctaUrl || 'https://wa.me/919665668952',
       setActive: siteConfig?.promoBanner?.id === b.id,
     });
   };
@@ -464,7 +464,7 @@ export default function AdminPage({ onNavigatePage }) {
         badgeText: editingBanner.badgeText.trim(),
         image: editingBanner.image.trim(),
         ctaLabel: editingBanner.ctaLabel.trim() || 'Claim Offer →',
-        ctaUrl: editingBanner.ctaUrl.trim() || 'https://wa.me/918378965139',
+        ctaUrl: editingBanner.ctaUrl.trim() || 'https://wa.me/919665668952',
         setActive: Boolean(editingBanner.setActive),
       };
 

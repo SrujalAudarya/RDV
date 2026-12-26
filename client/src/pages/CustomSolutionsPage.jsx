@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MOTION_EASE } from '../components/motion/MotionPrimitives';
 import Product3DFocusModal from '../components/Product3DFocusModal';
 import { useSiteContent } from '../context/SiteContentContext';
-import { clientSuiteToFocusProduct } from '../data/clientSuites';
+import { clientSuiteToFocusProduct, VERIFIED_PRINT_BRANDS } from '../data/clientSuites';
 
 import bakeryImg from '../assets/visuals/sector-bakery.jpg';
 import banquetImg from '../assets/visuals/sector-banquet.jpg';
@@ -117,7 +117,7 @@ export default function CustomSolutionsPage({ onSelectProductForQuote, onOpenSam
       `Type: ${encodeURIComponent(customFormState.productType)}%0A` +
       `Volume: ${encodeURIComponent(customFormState.monthlyVolume)}%0A` +
       `Specs: ${encodeURIComponent(customFormState.brandingDetails)}`;
-    window.open(`https://wa.me/918378965139?text=${msg}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/919665668952?text=${msg}`, '_blank', 'noopener,noreferrer');
     setFormSubmitted(true);
   };
 
@@ -391,6 +391,15 @@ export default function CustomSolutionsPage({ onSelectProductForQuote, onOpenSam
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="rdv-brands-pill-wall" style={{ marginTop: 34 }}>
+            <span className="rdv-brands-wall-label">Cafes, restaurants, bakeries &amp; cloud kitchens we print for:</span>
+            <div className="rdv-brands-pills">
+              {VERIFIED_PRINT_BRANDS.map((brand) => (
+                <span key={brand} className="rdv-brand-pill">{brand}</span>
+              ))}
+            </div>
           </div>
         </div>
       </section>

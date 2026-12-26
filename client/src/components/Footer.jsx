@@ -17,13 +17,15 @@ export default function Footer({ onNavigatePage, onSelectCategory, onOpenSampleK
   const c = siteConfig?.contact || {};
   const phone1 = c.phonePrimary || '+91 8378965139';
   const phone2 = c.phoneSecondary || '+91 9860544366';
-  const waDigits = String(c.whatsappNumber || '918378965139').replace(/\D/g, '') || '918378965139';
+  const waDigits = String(c.whatsappNumber || '919665668952').replace(/\D/g, '') || '919665668952';
   const email = c.email || 'renukadesignersvilla@gmail.com';
   const gstin = c.gstin || '27AVPPT8792E1ZN';
-  const address = [c.addressLine1, c.addressLine2].filter(Boolean).join(', ') || '23/A Dev Nagar, Khamla, Nagpur – 440015';
+  const address = [c.addressLine1, c.addressLine2].filter(Boolean).join(', ') || '23/A, Dev Nagar, Khamla Road, opp. lane of Sanjay Traders, Nagpur – 440015';
   const hours = c.workingHours || 'Mon–Sat: 10 AM – 8 PM';
   const storeUrl = c.storeUrl || 'https://vyaparapp.in/store/smitadisposableandplastics';
   const instagramUrl = c.instagramUrl || 'https://www.instagram.com/renukadesignersvilla';
+  const youtubeUrl = c.youtubeUrl || 'https://www.youtube.com/@renukadesignersvilla';
+  const indiamartUrl = c.indiamartUrl || 'https://www.indiamart.com/renuka-designers-villa/';
 
   const [emailInput, setEmailInput] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -132,6 +134,8 @@ export default function Footer({ onNavigatePage, onSelectCategory, onOpenSampleK
               <div className="ft-social-row">
                 <a href={`https://wa.me/${waDigits}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <a href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href={indiamartUrl} target="_blank" rel="noopener noreferrer">IndiaMART</a>
               </div>
             </div>
           </div>

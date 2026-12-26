@@ -878,7 +878,7 @@ export default function ProductsPage({
                   </button>
 
                   <a
-                    href={`https://wa.me/918378965139?text=Hello%20RDV,%20I%20am%20inquiring%20about%20Wholesale%20Rates%20for%20${encodeURIComponent(quickViewProduct.name)}%20(Estimated%20Quantity:%20${calcQty}%20packs).`}
+                    href={`https://wa.me/919665668952?text=Hello%20RDV,%20I%20am%20inquiring%20about%20Wholesale%20Rates%20for%20${encodeURIComponent(quickViewProduct.name)}%20(Estimated%20Quantity:%20${calcQty}%20packs).`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-quickview-whatsapp"

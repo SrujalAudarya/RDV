@@ -362,7 +362,7 @@ export default function TestimonialsSection() {
               Request Wholesale Quote
             </a>
             <a
-              href="https://wa.me/918378965139?text=Hello%20RDV,%20I%20would%20like%20to%20know%20more%20about%20your%20commercial%20client%20references%20and%20pricing."
+              href="https://wa.me/919665668952?text=Hello%20RDV,%20I%20would%20like%20to%20know%20more%20about%20your%20commercial%20client%20references%20and%20pricing."
               target="_blank"
               rel="noopener noreferrer"
               className="btn-pill btn-pill-outline-dark"

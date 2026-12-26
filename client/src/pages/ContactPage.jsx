@@ -82,7 +82,7 @@ export default function ContactPage({ onOpenSampleKit }) {
                     <h4>Instant WhatsApp Quotation Desk</h4>
                     <p>Immediate pricing, product die-line drawings, and live photos of ready inventory.</p>
                     <a 
-                      href="https://wa.me/918378965139?text=Hello%20Renuka%20Designers%20Villa%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20tableware%20rates."
+                      href="https://wa.me/919665668952?text=Hello%20Renuka%20Designers%20Villa%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20tableware%20rates."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="c-whatsapp-link"
@@ -98,7 +98,7 @@ export default function ContactPage({ onOpenSampleKit }) {
                     <h4>Central Showroom & Distribution Hub</h4>
                     <p className="c-address">
                       <strong>Renuka Designers Villa (Smita Disposable & Plastics)</strong><br />
-                      Dev Nagar, Khamla, Nagpur &ndash; 440015, Maharashtra, India
+                      23/A, Dev Nagar, Khamla Road, opp. lane of Sanjay Traders, Nagpur &ndash; 440015, Maharashtra, India
                     </p>
                     <p className="c-hours">Working Hours: Monday to Saturday, 9:30 AM &ndash; 8:00 PM</p>
                     <a 
@@ -120,6 +120,13 @@ export default function ContactPage({ onOpenSampleKit }) {
                     <a href="mailto:renukadesignersvilla@gmail.com" className="c-email-link">
                       renukadesignersvilla@gmail.com
                     </a>
+                    <p style={{ marginTop: 8, fontSize: '0.84rem' }}>
+                      <a href="https://www.indiamart.com/renuka-designers-villa/" target="_blank" rel="noopener noreferrer" className="c-maps-link">IndiaMART ↗</a>
+                      {' '}&bull;{' '}
+                      <a href="https://www.youtube.com/@renukadesignersvilla" target="_blank" rel="noopener noreferrer" className="c-maps-link">YouTube ↗</a>
+                      {' '}&bull;{' '}
+                      <a href="https://rdvgroup.in/" target="_blank" rel="noopener noreferrer" className="c-maps-link">rdvgroup.in ↗</a>
+                    </p>
                   </div>
                 </div>
               </div>
@@ -171,7 +178,7 @@ export default function ContactPage({ onOpenSampleKit }) {
                         Submit Another Inquiry
                       </button>
                       <a 
-                        href={`https://wa.me/918378965139?text=Hello%20RDV,%20I%20have%20submitted%20an%20inquiry%20for%20${encodeURIComponent(formData.businessName)}%20and%20would%20like%20an%20instant%20quote.`}
+                        href={`https://wa.me/919665668952?text=Hello%20RDV,%20I%20have%20submitted%20an%20inquiry%20for%20${encodeURIComponent(formData.businessName)}%20and%20would%20like%20an%20instant%20quote.`}
                         target="_blank" 
                         rel="noopener noreferrer" 
                         className="btn-pill btn-pill-outline-dark"
