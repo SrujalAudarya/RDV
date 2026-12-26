@@ -7920,3 +7920,290 @@
     align-self: center !important;
   }
 }
+
+/* ---------- 27. Home Page CHUKPATA Award Spotlight (.awd-*) ---------- */
+.awd-section {
+  padding: 46px 0 60px;
+  background: var(--bg-cream, #FAF7F2);
+}
+
+.awd-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 38px;
+  align-items: center;
+  padding: 36px 40px;
+  border-radius: 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(245, 196, 81, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 92% 18%, rgba(240, 101, 84, 0.14) 0%, transparent 44%),
+    linear-gradient(140deg, #4A1120 0%, #2C0913 60%, #1C050C 100%);
+  border: 2px solid rgba(229, 184, 105, 0.55);
+  box-shadow: 0 32px 68px -28px rgba(44, 9, 19, 0.52);
+  color: #FFFFFF;
+}
+
+.awd-glow {
+  position: absolute;
+  inset: -40% auto auto -10%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.24) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.awd-frame-btn {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.awd-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 8px;
+  background: linear-gradient(145deg, #F5C451 0%, #A97920 50%, #FDE68A 100%);
+  box-shadow: 0 28px 54px -20px rgba(0, 0, 0, 0.65);
+  transform: perspective(900px) rotateY(6deg) rotateZ(-1deg);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease;
+}
+
+.awd-frame-btn:hover .awd-frame {
+  transform: perspective(900px) rotateY(0deg) rotateZ(0deg) scale(1.03);
+  box-shadow: 0 34px 62px -18px rgba(245, 196, 81, 0.4);
+}
+
+.awd-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 15px;
+}
+
+.awd-zoom-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 12, 14, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  color: #FDE68A;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.awd-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.awd-eyebrow {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 196, 81, 0.16);
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  color: #FDE68A;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.awd-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.06;
+  color: #FFFFFF;
+}
+
+.awd-title span {
+  color: #FDE68A;
+}
+
+.awd-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 244, 246, 0.88);
+  max-width: 560px;
+}
+
+.awd-desc strong {
+  color: #FFFFFF;
+}
+
+.awd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.awd-chips span {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FDE68A;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.awd-note {
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(229, 184, 105, 0.28);
+  color: rgba(253, 242, 244, 0.8);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  max-width: 560px;
+}
+
+.awd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.awd-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F5C451 0%, #D99B26 100%);
+  color: #260811;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 14px 26px -14px rgba(245, 196, 81, 0.65);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.awd-btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.awd-btn-ghost {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(253, 230, 138, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.awd-btn-ghost:hover {
+  background: rgba(253, 230, 138, 0.16);
+  border-color: #FDE68A;
+}
+
+/* Award Lightbox */
+.awd-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1550;
+  background: rgba(12, 8, 10, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.awd-lightbox-inner {
+  position: relative;
+  max-width: 620px;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #1C050C;
+  border: 2px solid rgba(245, 196, 81, 0.55);
+  box-shadow: 0 36px 80px -20px rgba(0, 0, 0, 0.72);
+}
+
+.awd-lightbox-inner img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  display: block;
+  background: #12080B;
+}
+
+.awd-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(18, 12, 14, 0.8);
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.awd-lightbox-cap {
+  padding: 14px 18px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: rgba(255, 244, 246, 0.86);
+}
+
+.awd-lightbox-cap strong {
+  color: #FDE68A;
+}
+
+@media (max-width: 900px) {
+  .awd-shell {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    text-align: center;
+    gap: 26px;
+  }
+
+  .awd-frame {
+    transform: none;
+  }
+
+  .awd-content,
+  .awd-eyebrow,
+  .awd-chips,
+  .awd-actions {
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+}

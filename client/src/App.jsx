@@ -14,6 +14,7 @@ import CoralWaveSection from './components/CoralWaveSection';
 import CaterStrip from './components/CaterStrip';
 import ProductCatalog from './components/ProductCatalog';
 import CertificationsShowcase from './components/CertificationsShowcase';
+import AwardSpotlight from './components/AwardSpotlight';
 import PillarsSection from './components/PillarsSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import ImpactCalculator from './components/ImpactCalculator';
@@ -218,6 +219,7 @@ function AppShell() {
                     onOpenSampleKit={() => setIsSampleKitOpen(true)}
                   />
                 )}
+                {sections.certifications !== false && <AwardSpotlight />}
                 {sections.testimonials !== false && <TestimonialsSection />}
                 {sections.impactCalculator !== false && <ImpactCalculator />}
                 {sections.showroom !== false && <ShowroomGallery />}
